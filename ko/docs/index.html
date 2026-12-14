@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="ko" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-dzew3k5z"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Quilt 매뉴얼 | Quilt 매뉴얼</title><link rel="canonical" href="https://quilt.tatters.io/ko/docs/"/><link rel="alternate" hreflang="en" href="https://quilt.tatters.io/docs/"/><link rel="alternate" hreflang="ko" href="https://quilt.tatters.io/ko/docs/"/><link rel="alternate" hreflang="ja" href="https://quilt.tatters.io/ja/docs/"/><link rel="alternate" hreflang="zh-Hans" href="https://quilt.tatters.io/zh/docs/"/><link rel="alternate" hreflang="es" href="https://quilt.tatters.io/es/docs/"/><link rel="alternate" hreflang="fr" href="https://quilt.tatters.io/fr/docs/"/><link rel="alternate" hreflang="x-default" href="https://quilt.tatters.io/docs/"/><link rel="sitemap" href="/sitemap-index.xml"/><script>document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.sl-markdown-content img').forEach((i)=>{if(i.closest('a'))return;const a=document.createElement('a');a.href=i.getAttribute('src');a.target='_blank';a.rel='noopener';a.className='q-shot';a.title=i.alt;i.replaceWith(a);a.append(i);});});</script><link rel="shortcut icon" href="/quilt.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.0"/><meta name="generator" content="Starlight v0.42.6"/><meta property="og:title" content="Quilt 매뉴얼"/><meta property="og:type" content="article"/><meta property="og:url" content="https://quilt.tatters.io/ko/docs/"/><meta property="og:locale" content="ko"/><meta property="og:description" content="Quilt를 처음 세우는 것부터 매일 쓰는 기능, 문제가 생겼을 때까지. 장마다 한 쪽입니다."/><meta property="og:site_name" content="Quilt 매뉴얼"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Quilt를 처음 세우는 것부터 매일 쓰는 기능, 문제가 생겼을 때까지. 장마다 한 쪽입니다."/><meta name="robots" content="noindex"/><meta name="theme-color" content="#14171c"/><script>
+  document.documentElement.dataset.theme = 'dark';
+  window.StarlightThemeProvider = { updatePickers() {} };
+</script><link rel="stylesheet" href="/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/_astro/pretendardvariable-dynamic-subset.BBTMaIEd.css"><link rel="stylesheet" href="/_astro/common.ah_kGSj9.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body class="astro-dzew3k5z"><a class="sl-skip-link astro-uk3rgkiq" href="#_top">콘텐츠로 이동</a><div class="page sl-flex astro-55dbylr2"><header class="header astro-55dbylr2"><div class="header astro-xnxkigks"><div class="title-wrapper sl-flex astro-xnxkigks"><div class="q-title"><a href="/ko/" class="q-home" translate="no"><img alt="" src="/_astro/quilt.YdrGhop4.svg" width="24" height="24"><span>Quilt</span></a><span class="q-seam" aria-hidden="true"></span><a href="/ko/docs/" class="q-manual" data-locale="ko">매뉴얼</a></div></div><div class="sl-flex print:hidden astro-xnxkigks"><site-search class="astro-xnxkigks astro-mwhel5it" data-translations="{&quot;placeholder&quot;:&quot;검색&quot;}"><button data-open-modal disabled aria-label="검색" aria-keyshortcuts="Control+K" class="astro-mwhel5it"><svg aria-hidden="true" class="astro-mwhel5it astro-uu2ssbb3" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-mwhel5it" aria-hidden="true">검색</span><kbd class="sl-hidden md:sl-flex astro-mwhel5it" style="display: none;"><kbd class="astro-mwhel5it">Ctrl</kbd><kbd class="astro-mwhel5it">K</kbd></kbd></button><dialog style="padding:0" aria-label="검색" class="astro-mwhel5it"><div class="dialog-frame sl-flex astro-mwhel5it"><button data-close-modal class="sl-flex md:sl-hidden astro-mwhel5it">취소</button><div class="search-container astro-mwhel5it"><div id="starlight__search" class="astro-mwhel5it"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.DiV5Kjf5.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group astro-xnxkigks"><div class="sl-flex social-icons astro-xnxkigks"></div><starlight-lang-select><label style="--sl-select-width: 7em" class="astro-vkd72sq5"><span class="sr-only astro-vkd72sq5">언어 선택</span><svg aria-hidden="true" class="icon label-icon astro-vkd72sq5 astro-uu2ssbb3" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg><select autocomplete="off" class="astro-vkd72sq5"><option value="/docs/" class="astro-vkd72sq5">English</option><option value="/ko/docs/" selected class="astro-vkd72sq5">한국어</option><option value="/ja/docs/" class="astro-vkd72sq5">日本語</option><option value="/zh/docs/" class="astro-vkd72sq5">简体中文</option><option value="/es/docs/" class="astro-vkd72sq5">Español</option><option value="/fr/docs/" class="astro-vkd72sq5">Français</option></select><svg aria-hidden="true" class="icon caret astro-vkd72sq5 astro-uu2ssbb3" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden astro-55dbylr2" aria-label="메인"><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden astro-3e444swp"><svg aria-hidden="true" class="open-menu astro-3e444swp astro-uu2ssbb3" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg aria-hidden="true" class="close-menu astro-3e444swp astro-uu2ssbb3" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only astro-3e444swp">메뉴</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane astro-55dbylr2"><div class="sidebar-content sl-flex astro-55dbylr2"><sl-sidebar-state-persist data-hash="0fuycfi" class="astro-tuvkcazj"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level astro-d3idoilg"><li class="astro-d3idoilg"><details open class="astro-d3idoilg"><summary class="astro-d3idoilg"><span class="group-label astro-d3idoilg"><span class="large astro-d3idoilg">시작하기</span></span><svg aria-hidden="true" class="caret astro-d3idoilg astro-uu2ssbb3" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul class="astro-d3idoilg"><li class="astro-d3idoilg"><a href="/ko/docs/" aria-current="page" class="astro-d3idoilg"><span class="astro-d3idoilg">Quilt 매뉴얼</span></a></li><li class="astro-d3idoilg"><a href="/ko/docs/getting-started/" class="astro-d3idoilg"><span class="astro-d3idoilg">시작하기</span></a></li></ul></details></li><li class="astro-d3idoilg"><details open class="astro-d3idoilg"><summary class="astro-d3idoilg"><span class="group-label astro-d3idoilg"><span class="large astro-d3idoilg">기능별 안내</span></span><svg aria-hidden="true" class="caret astro-d3idoilg astro-uu2ssbb3" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul class="astro-d3idoilg"><li class="astro-d3idoilg"><a href="/ko/docs/appliques/" class="astro-d3idoilg"><span class="astro-d3idoilg">아플리케와 리드 에이전트</span></a></li><li class="astro-d3idoilg"><a href="/ko/docs/pieces/" class="astro-d3idoilg"><span class="astro-d3idoilg">피스</span></a></li><li class="astro-d3idoilg"><a href="/ko/docs/local-models/" class="astro-d3idoilg"><span class="astro-d3idoilg">로컬 모델</span></a></li><li class="astro-d3idoilg"><a href="/ko/docs/terminals/" class="astro-d3idoilg"><span class="astro-d3idoilg">터미널</span></a></li><li class="astro-d3idoilg"><a href="/ko/docs/inbox/" class="astro-d3idoilg"><span class="astro-d3idoilg">인박스</span></a></li><li class="astro-d3idoilg"><a href="/ko/docs/gate-policy/" class="astro-d3idoilg"><span class="astro-d3idoilg">게이트 정책과 승인</span></a></li><li class="astro-d3idoilg"><a href="/ko/docs/handoffs/" class="astro-d3idoilg"><span class="astro-d3idoilg">일 넘기기와 허브 잇기</span></a></li><li class="astro-d3idoilg"><a href="/ko/docs/work-split/" class="astro-d3idoilg"><span class="astro-d3idoilg">일 나누기</span></a></li><li class="astro-d3idoilg"><a href="/ko/docs/files/" class="astro-d3idoilg"><span class="astro-d3idoilg">아플리케 사이 파일 보내기</span></a></li><li class="astro-d3idoilg"><a href="/ko/docs/documents/" class="astro-d3idoilg"><span class="astro-d3idoilg">Documents와 KB 검색</span></a></li><li class="astro-d3idoilg"><a href="/ko/docs/flows/" class="astro-d3idoilg"><span class="astro-d3idoilg">플로우와 플로우 공유</span></a></li><li class="astro-d3idoilg"><a href="/ko/docs/highfive/" class="astro-d3idoilg"><span class="astro-d3idoilg">HighFive와 Jobs</span></a></li><li class="astro-d3idoilg"><a href="/ko/docs/skills/" class="astro-d3idoilg"><span class="astro-d3idoilg">스킬과 플러그인</span></a></li><li class="astro-d3idoilg"><a href="/ko/docs/phone/" class="astro-d3idoilg"><span class="astro-d3idoilg">휴대폰과 기기</span></a></li></ul></details></li><li class="astro-d3idoilg"><details open class="astro-d3idoilg"><summary class="astro-d3idoilg"><span class="group-label astro-d3idoilg"><span class="large astro-d3idoilg">참고</span></span><svg aria-hidden="true" class="caret astro-d3idoilg astro-uu2ssbb3" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul class="astro-d3idoilg"><li class="astro-d3idoilg"><a href="/ko/docs/install/" class="astro-d3idoilg"><span class="astro-d3idoilg">설치 · 갱신 · 되돌리기</span></a></li><li class="astro-d3idoilg"><a href="/ko/docs/troubleshooting/" class="astro-d3idoilg"><span class="astro-d3idoilg">문제 해결과 자주 묻는 것</span></a></li><li class="astro-d3idoilg"><a href="/ko/docs/glossary/" class="astro-d3idoilg"><span class="astro-d3idoilg">용어</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex astro-mg6plhwo"><div class="social-icons astro-mg6plhwo"></div><starlight-lang-select><label style="--sl-select-width: 7em" class="astro-vkd72sq5"><span class="sr-only astro-vkd72sq5">언어 선택</span><svg aria-hidden="true" class="icon label-icon astro-vkd72sq5 astro-uu2ssbb3" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg><select autocomplete="off" class="astro-vkd72sq5"><option value="/docs/" class="astro-vkd72sq5">English</option><option value="/ko/docs/" selected class="astro-vkd72sq5">한국어</option><option value="/ja/docs/" class="astro-vkd72sq5">日本語</option><option value="/zh/docs/" class="astro-vkd72sq5">简体中文</option><option value="/es/docs/" class="astro-vkd72sq5">Español</option><option value="/fr/docs/" class="astro-vkd72sq5">Français</option></select><svg aria-hidden="true" class="icon caret astro-vkd72sq5 astro-uu2ssbb3" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div></div></div></sl-sidebar-pane></nav><div class="main-frame astro-55dbylr2"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-kygxhgac"><aside class="right-sidebar-container print:hidden astro-kygxhgac"><div class="right-sidebar astro-kygxhgac"><div class="lg:sl-hidden astro-ihs4iptw"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-ltvrjm2k"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-ltvrjm2k"><details id="starlight__mobile-toc" class="astro-ltvrjm2k"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-ltvrjm2k"><span class="toggle sl-flex astro-ltvrjm2k">목차<svg aria-hidden="true" class="caret astro-ltvrjm2k astro-uu2ssbb3" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-ltvrjm2k"></span></summary><div class="dropdown astro-ltvrjm2k"><ul class="isMobile astro-rxfouk5b" style="--depth: 0;"><li style="--depth: 0;" class="astro-rxfouk5b"><a href="#_top" style="--depth: 0;" class="astro-rxfouk5b"><span style="--depth: 0;" class="astro-rxfouk5b">개요</span></a></li><li style="--depth: 0;" class="astro-rxfouk5b"><a href="#이-매뉴얼을-읽는-법" style="--depth: 0;" class="astro-rxfouk5b"><span style="--depth: 0;" class="astro-rxfouk5b">이 매뉴얼을 읽는 법</span></a></li><li style="--depth: 0;" class="astro-rxfouk5b"><a href="#화면의-이름은-영문-그대로입니다" style="--depth: 0;" class="astro-rxfouk5b"><span style="--depth: 0;" class="astro-rxfouk5b">화면의 이름은 영문 그대로입니다</span></a></li><li style="--depth: 0;" class="astro-rxfouk5b"><a href="#quilt를-이루는-것" style="--depth: 0;" class="astro-rxfouk5b"><span style="--depth: 0;" class="astro-rxfouk5b">Quilt를 이루는 것</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-ihs4iptw"><div class="sl-container astro-ihs4iptw"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">목차</h2><ul class="astro-rxfouk5b" style="--depth: 0;"><li style="--depth: 0;" class="astro-rxfouk5b"><a href="#_top" style="--depth: 0;" class="astro-rxfouk5b"><span style="--depth: 0;" class="astro-rxfouk5b">개요</span></a></li><li style="--depth: 0;" class="astro-rxfouk5b"><a href="#이-매뉴얼을-읽는-법" style="--depth: 0;" class="astro-rxfouk5b"><span style="--depth: 0;" class="astro-rxfouk5b">이 매뉴얼을 읽는 법</span></a></li><li style="--depth: 0;" class="astro-rxfouk5b"><a href="#화면의-이름은-영문-그대로입니다" style="--depth: 0;" class="astro-rxfouk5b"><span style="--depth: 0;" class="astro-rxfouk5b">화면의 이름은 영문 그대로입니다</span></a></li><li style="--depth: 0;" class="astro-rxfouk5b"><a href="#quilt를-이루는-것" style="--depth: 0;" class="astro-rxfouk5b"><span style="--depth: 0;" class="astro-rxfouk5b">Quilt를 이루는 것</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane astro-kygxhgac"><main data-pagefind-body class="astro-dzew3k5z" lang="ko" dir="ltr"><div class="content-panel astro-vtwunpbk"><div class="sl-container astro-vtwunpbk"><h1 id="_top" class="astro-bztevm4h">Quilt 매뉴얼</h1></div></div><div class="content-panel astro-vtwunpbk"><div class="sl-container astro-vtwunpbk"><div class="sl-markdown-content"><p>Quilt는 내 구독으로 쓰는 AI 에이전트(Claude Code, Codex, Antigravity)를 기기마다 허브 하나에 묶어 돌리는 도구입니다. 허브가 에이전트 세션을 띄우고, 세션 사이에 일을 넘기고, 에이전트가 하려는 일을 정책으로 막거나 사람에게 묻습니다. 사람의 손이 필요한 것은 모두 인박스 하나에 모이고, 맥에서든 휴대폰에서든 거기서 정합니다.</p>
+<p><img src="/captures/guide/applique.webp" alt="아플리케의 Overview: 나를 기다리는 것, 리드 에이전트 claude-1과 codex-1, 피스와 그 상태, 열린 일이 함께 보이는 최근 작업, 잡."></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="이-매뉴얼을-읽는-법">이 매뉴얼을 읽는 법</h2><a class="sl-anchor-link" href="#이-매뉴얼을-읽는-법"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">섹션 제목: “이 매뉴얼을 읽는 법”</span></a></div>
+<p>처음이면 <a href="/ko/docs/getting-started/">시작하기</a>부터 읽습니다. 허브를 세우고, 에이전트를 잇고, 첫 일을 넘겨 인박스에서 승인하기까지 한 번에 따라갈 수 있습니다. 그 뒤로는 필요한 기능의 장을 골라 읽으면 됩니다.</p>
+<table>
+<thead>
+<tr>
+<th>장</th>
+<th>이럴 때 읽습니다</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/ko/docs/getting-started/">시작하기</a></td>
+<td>처음 설치하고 첫 일을 넘겨 볼 때</td>
+</tr>
+<tr>
+<td><a href="/ko/docs/appliques/">아플리케와 리드 에이전트</a></td>
+<td>콘솔의 화면 구성, 설정의 자리, 리드 에이전트를 바꾸고 싶을 때</td>
+</tr>
+<tr>
+<td><a href="/ko/docs/pieces/">피스</a></td>
+<td>에이전트가 일할 폴더 · 컨테이너 · 다른 기계 · 읽기 전용 서버를 더할 때</td>
+</tr>
+<tr>
+<td><a href="/ko/docs/terminals/">터미널</a></td>
+<td>앱 안에서 터미널을 열고, 닫아도 돌게 두고, 터미널의 에이전트를 허브에 붙이고, 대화가 차면 새 대화로 이어 갈 때</td>
+</tr>
+<tr>
+<td><a href="/ko/docs/inbox/">인박스</a></td>
+<td>승인 · 질문 · 넘겨받은 일 · 파일 · 제안을 처리하고, 지난 결정을 볼 때</td>
+</tr>
+<tr>
+<td><a href="/ko/docs/gate-policy/">게이트 정책과 승인</a></td>
+<td>에이전트가 묻지 않고 할 수 있는 일과 사람을 기다릴 일을 정할 때</td>
+</tr>
+<tr>
+<td><a href="/ko/docs/handoffs/">일 넘기기와 허브 잇기</a></td>
+<td>세션 사이, 그리고 내 다른 기계나 동료의 허브로 일과 메시지를 보낼 때</td>
+</tr>
+<tr>
+<td><a href="/ko/docs/work-split/">일 나누기</a></td>
+<td>큰 일을 여러 터미널에 나눠 맡길 때</td>
+</tr>
+<tr>
+<td><a href="/ko/docs/files/">아플리케 사이 파일 보내기</a></td>
+<td>다른 기계의 허브로 파일을 보내고 받을 때</td>
+</tr>
+<tr>
+<td><a href="/ko/docs/documents/">Documents와 KB 검색</a></td>
+<td>문서를 모아 찾고, 문서에 묻고, 세션의 제안을 검토할 때</td>
+</tr>
+<tr>
+<td><a href="/ko/docs/flows/">플로우와 플로우 공유</a></td>
+<td>되풀이하는 일을 그래프로 만들어 돌리고, 이은 허브와 나눌 때</td>
+</tr>
+<tr>
+<td><a href="/ko/docs/highfive/">HighFive와 Jobs</a></td>
+<td>자리를 비운 동안 대신 답하게 하거나 일정에 일을 돌릴 때</td>
+</tr>
+<tr>
+<td><a href="/ko/docs/skills/">스킬과 플러그인</a></td>
+<td>에이전트가 깔아 둔 플러그인 · 스킬을 보고 바꿀 때</td>
+</tr>
+<tr>
+<td><a href="/ko/docs/phone/">휴대폰과 기기</a></td>
+<td>휴대폰 앱이나 앱만 있는 다른 PC를 허브에 붙일 때</td>
+</tr>
+<tr>
+<td><a href="/ko/docs/install/">설치 · 갱신 · 되돌리기</a></td>
+<td>운영체제별 설치, 새 버전으로 올리기, 이전 버전으로 되돌리기</td>
+</tr>
+<tr>
+<td><a href="/ko/docs/troubleshooting/">문제 해결과 자주 묻는 것</a></td>
+<td>허브에 닿지 않거나 무언가 뜨지 않을 때</td>
+</tr>
+<tr>
+<td><a href="/ko/docs/glossary/">용어</a></td>
+<td>아플리케, 피스, 브리지 같은 말의 뜻</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="화면의-이름은-영문-그대로입니다">화면의 이름은 영문 그대로입니다</h2><a class="sl-anchor-link" href="#화면의-이름은-영문-그대로입니다"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">섹션 제목: “화면의 이름은 영문 그대로입니다”</span></a></div>
+<p>Quilt의 화면 제목, 메뉴, 단추, 상태 표시는 어느 언어에서나 영문입니다. 이 매뉴얼도 앱에 보이는 그대로 적습니다. 예를 들어 <code dir="auto">Settings › Safety › Piece gate policy</code>는 아플리케 설정의 Safety 쪽에 있는 Piece gate policy 절을 뜻합니다. 아플리케 설정은 데스크톱 앱에서는 따로 뜨는 설정 창(⌘, 또는 Ctrl+,)의 Appliqué 쪽들이고, 휴대폰과 브라우저에서는 아플리케 화면의 Settings 탭입니다. 설명하는 문장만 한국어로 옮겼습니다.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="quilt를-이루는-것">Quilt를 이루는 것</h2><a class="sl-anchor-link" href="#quilt를-이루는-것"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">섹션 제목: “Quilt를 이루는 것”</span></a></div>
+<ul>
+<li><strong>허브.</strong> 기기마다 하나씩 도는 백그라운드 서비스입니다. 에이전트 세션을 띄우고, 기록을 남기고, 다른 허브와 이어집니다.</li>
+<li><strong>콘솔.</strong> 허브를 보고 다루는 앱입니다. 맥과 리눅스 데스크톱 앱, 아이폰과 Android 앱, 브라우저가 같은 화면을 씁니다.</li>
+<li><strong>아플리케.</strong> 허브 하나와 그 피스들, 리드 에이전트를 묶은 것입니다. 콘솔의 사이드바에서 아플리케마다 상자 하나로 보입니다.</li>
+<li><strong>피스.</strong> 에이전트가 다른 것과 떨어져 일하는 자리입니다. 이 기계의 폴더, 컨테이너, 가상 기계, 다른 기계, 문서 폴더가 될 수 있습니다.</li>
+<li><strong>hubctl.</strong> 같은 일을 터미널에서 하는 명령입니다. 허브의 기계에서는 <code dir="auto">~/.quilt/bin/hubctl</code>이 설정 없이 그 허브에 닿습니다.</li>
+</ul>
+<p>말의 뜻은 <a href="/ko/docs/glossary/">용어</a>에 모아 두었습니다.</p>
+<p><em>화면은 콘솔의 종단 시험이 시험용 허브에서 찍은 것입니다. alpha, beta, dev 같은 이름은 시험 데이터이고, 기계 이름 · 경로 · 주소 · 코드는 가렸습니다.</em></p></div><footer class="sl-flex astro-ogpxhc5v"><div class="meta sl-flex astro-ogpxhc5v"></div><div class="pagination-links print:hidden astro-vygkptrd" dir="ltr"><a href="/ko/docs/getting-started/" rel="next" class="astro-vygkptrd"><svg aria-hidden="true" class="astro-vygkptrd astro-uu2ssbb3" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span class="astro-vygkptrd">다음 페이지<br class="astro-vygkptrd"><span class="link-title astro-vygkptrd">시작하기</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
