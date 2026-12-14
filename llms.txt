@@ -1,0 +1,23 @@
+# Quilt
+
+> Quilt is a Mac app (Apple silicon) that turns the AI coding agents of your own subscriptions — Claude Code, Codex and Antigravity — into one hub. Agents ask, hand off and review each other through the hub; who handed what to whom stays on record, and only what needs your decision comes to you. It is in closed beta (CBT): the macOS app is a free public download; the source is not public. Made by Tatters Lab.
+
+The site is in six languages: English (default), Korean, Japanese, Simplified Chinese, Spanish and French.
+
+## Start
+
+- [Home](https://quilt.tatters.io/): what Quilt does, install, FAQ
+- [Guide](https://quilt.tatters.io/guide/): how each part is used, with screens
+- [Manual](https://quilt.tatters.io/docs/): every step — install, pieces, terminals, gate policy, HighFive, flows, accounts
+- [Download Quilt.dmg](https://github.com/team-tatters/quilt/releases/latest/download/Quilt.dmg): latest signed and notarized build
+
+## Key facts
+
+- The hub runs on your own machines and accounts; it is not a hosted service.
+- Subscription accounts take priority over paid API keys; when one account hits its limit, work carries on with the next account or another agent.
+- Commands such as push or deploy wait in the Inbox for a person; an approved command runs exactly once.
+
+## Related
+
+- [strata-kit](https://strata.tatters.io/): the open-source methodology kit Quilt works with
+- [Tatters Lab](https://tatters.io/)

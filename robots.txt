@@ -1,0 +1,23 @@
+# quilt.tatters.io — every crawler, search and AI alike, may read the home, the guide and the manual.
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://quilt.tatters.io/sitemap-index.xml
