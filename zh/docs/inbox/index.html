@@ -139,7 +139,7 @@
 <li><code dir="auto">terminal · notes → gpu-server</code>：在 notes 文件夹中打开的终端里的代理，想要在 gpu-server 这个 piece 上运行命令。</li>
 <li>请求方如果是终端，显示为 <code dir="auto">terminal · &#x3C;文件夹></code>；如果是 piece 的会话，显示为 <code dir="auto">piece &#x3C;piece></code>；如果是主导代理，显示其名称（<code dir="auto">claude-1</code>）。</li>
 </ul>
-<p>选择某一行，右侧会显示完整命令以及 Where（piece）、Why（原因）和等待到什么时候（<code dir="auto">waits until …</code>）。用于决定的按钮有三个。</p>
+<p>选择某一行，右侧会显示完整命令以及 Why、Where、Asked by 和等待到什么时候（<code dir="auto">waits until …</code>）。Why 先用平白的话说明闸门策略把它归为哪一类行为（部署、推送、发布、删除），再给出代理自己的理由。Where 是 piece；如果是在中枢自己的机器上做的事，则是 <code dir="auto">&#x3C;appliqué> · this machine</code>。提出请求的会话显示在 Asked by 下。用于决定的按钮有三个。中枢没有响应期间，Approve 和 Deny 不可用，Home 的 Needs you 下方会有一行说明这一点。</p>
 <ul>
 <li><strong>Approve</strong>：批准该调用一次。获批的命令只会执行一次。</li>
 <li><strong>Deny</strong>：拒绝。在下方 note 栏中写的备注会传给代理。</li>

@@ -139,7 +139,7 @@
 <li><code dir="auto">terminal · notes → gpu-server</code>: el agente de la terminal abierta en la carpeta notes quiere ejecutar un comando en la pieza gpu-server.</li>
 <li>Quien lo pide es <code dir="auto">terminal · &#x3C;carpeta></code> si es una terminal, <code dir="auto">piece &#x3C;pieza></code> si es la sesión de una pieza, y su nombre (<code dir="auto">claude-1</code>) si es el agente principal.</li>
 </ul>
-<p>Al seleccionar la fila, a la derecha aparecen el comando completo, Where (la pieza), Why (el motivo) y hasta cuándo espera (<code dir="auto">waits until …</code>). Hay tres botones para decidir.</p>
+<p>Al seleccionar la fila, a la derecha aparecen el comando completo, Why, Where, Asked by y hasta cuándo espera (<code dir="auto">waits until …</code>). Why dice primero, con palabras sencillas, qué tipo de acto ve en ello la política de puerta (un despliegue, un push, una publicación, un borrado) y después el motivo del propio agente. Where es la pieza, o <code dir="auto">&#x3C;appliqué> · this machine</code> si se trata de algo en la propia máquina del hub; la sesión que lo pidió aparece en Asked by. Hay tres botones para decidir. Mientras el hub no responde, Approve y Deny están desactivados, y una línea bajo Needs you en Home lo indica.</p>
 <ul>
 <li><strong>Approve</strong>: permite esa llamada una vez. Un comando aprobado se ejecuta exactamente una vez.</li>
 <li><strong>Deny</strong>: la rechaza. La nota que escribas en el campo note de abajo le llega al agente.</li>

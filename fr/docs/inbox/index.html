@@ -139,7 +139,7 @@
 <li><code dir="auto">terminal · notes → gpu-server</code> : l’agent du terminal ouvert dans le dossier notes veut exécuter une commande sur la pièce gpu-server.</li>
 <li>Le demandeur s’écrit <code dir="auto">terminal · &#x3C;dossier></code> pour un terminal, <code dir="auto">piece &#x3C;pièce></code> pour la session d’une pièce, et par son nom (<code dir="auto">claude-1</code>) pour l’agent principal.</li>
 </ul>
-<p>Choisissez une ligne : à droite s’affichent la commande entière, Where (la pièce), Why (la raison) et jusqu’à quand elle attend (<code dir="auto">waits until …</code>). Il y a trois boutons de décision.</p>
+<p>Choisissez une ligne : à droite s’affichent la commande entière, Why, Where, Asked by et jusqu’à quand elle attend (<code dir="auto">waits until …</code>). Why dit d’abord, en mots simples, quel genre d’acte la politique de garde y voit (un déploiement, un push, une publication, une suppression), puis la raison donnée par l’agent. Where est la pièce, ou <code dir="auto">&#x3C;appliqué> · this machine</code> pour une action sur la machine du hub lui-même ; la session qui a demandé figure sous Asked by. Il y a trois boutons de décision. Tant que le hub ne répond pas, Approve et Deny sont désactivés, et une ligne sous Needs you dans Home le signale.</p>
 <ul>
 <li><strong>Approve</strong> — autorise cet appel une fois. Une commande approuvée s’exécute exactement une fois.</li>
 <li><strong>Deny</strong> — refuse. La note que vous écrivez dans le champ note en dessous est transmise à l’agent.</li>

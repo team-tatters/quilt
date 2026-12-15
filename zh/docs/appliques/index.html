@@ -51,7 +51,7 @@
 <li><strong>Terminals。</strong> 这个控制台所在机器的终端。在终端中启动的代理接入中枢后，其下方会出现一行 <strong>Terminal bridges</strong>（<a href="/zh/docs/terminals/">终端</a>）。</li>
 <li><strong>Appliqués。</strong> 这个控制台知道的 appliqué。只有正在查看的那个展开成框，其余各占一行，显示名称和状态。点击一行即切换到该 appliqué。标题旁的 <code dir="auto">+</code> 会打开 <code dir="auto">New appliqué here</code>，在这台机器上再放一个中枢（手机上是 <code dir="auto">Connect an appliqué</code>）。接入其他设备或其他机器上的中枢，要在 <code dir="auto">This device › Setup</code> 的第四个环节 <code dir="auto">Other devices &#x26; appliqués</code> 中进行（<a href="/zh/docs/phone/">手机与设备</a>、<a href="/zh/docs/handoffs/">传递工作与连接中枢</a>）。</li>
 <li><strong>应用行。</strong> 点击 Claude、Codex、LM Studio 这类带有 <code dir="auto">app</code> 的行，会弹出一个小菜单。在桌面应用中，当该应用在这台机器上时，<code dir="auto">Open &#x3C;应用></code> 会把它调到前台。LM Studio 的 <code dir="auto">Models and Helper Model…</code> 前往 <code dir="auto">Settings › Helper model</code>，代理的应用的 <code dir="auto">Connect Agents…</code> 前往已选中该代理的 Connect agents。应用内的对话 Quilt 看不到。</li>
-<li>最下方是 <strong>This device</strong>、问号（<strong>Guide</strong>）以及用量数字（例如 <code dir="auto">5h 59%</code>）。Guide 显示当前查看的中枢中哪些可用、缺少什么。用量数字是当前所用代理账号的限额，点击会打开 <code dir="auto">Settings › Usage</code>。</li>
+<li>最下方是 <strong>This device</strong>、问号（<strong>Guide</strong>）以及用量数字（例如 <code dir="auto">5h 59%</code>）。Guide 显示当前查看的中枢中哪些可用、缺少什么。用量数字是当前所用代理账号的限额，点击会打开 <code dir="auto">Settings › Account limits</code>。</li>
 </ul>
 <p>展开的 appliqué 框中有 Activity、主导代理（像 <code dir="auto">claude-1 · lead agent</code> 这样的一行）、<strong>Pieces</strong>（每个 piece 一行及其状态）、<strong>HighFive</strong>、<strong>Flows</strong>（Beta）、<strong>Documents</strong> 和文档集。Pieces 可以用 ▾ 折叠，等待人处理或启动失败的 piece 在折叠后仍会保留。</p>
 <p>画面底部的细条说明这个控制台如何连接到中枢。左边是中枢名称和权限，右边是重新读取（↻）、自动读取的间隔（auto refresh，默认 10 秒）和 <strong>connection</strong>。命令面板（⌘K）在画面任何位置都可以按名称查找画面、设置和会话。</p>
@@ -104,23 +104,27 @@
 <tbody>
 <tr>
 <td>General</td>
-<td>This hub、Terminal（终端的主题、字体、字号、边距，保存在中枢上，所有设备都相同。只让某一台设备使用不同字号，在 This device › Terminal 中设置）</td>
-</tr>
-<tr>
-<td>Usage</td>
-<td>Account limits（每个代理账号的限额窗口和重置时间，范围是整个账号，包括在 Quilt 之外的使用）、This hub’s sessions（这个中枢上 Quilt 会话使用的 token、轮次、费用 —— 费用是按 API 价格计算的估算，不是账单金额）</td>
+<td>This hub、Terminal（终端的主题、字体、字号、边距，保存在中枢上，所有设备都相同。只让某一台设备使用不同字号，在 This device › Terminal 中设置）、Built-in HUD（终端中代理下方的状态行：模式、布局、项目和预览）</td>
 </tr>
 <tr>
 <td>Agents and roles</td>
-<td>Roles and instructions、Lead agent、Sessions</td>
+<td>Roles and instructions、Lead agent</td>
 </tr>
 <tr>
-<td>Helper model</td>
-<td>帮你写草稿的模型（流程、HighFive 指令、Explain）</td>
+<td>Accounts and models</td>
+<td>Account limits（每个代理账号的限额窗口和重置时间，范围是整个账号，包括在 Quilt 之外的使用）、This hub’s sessions（这个中枢上 Quilt 会话使用的 token、轮次、费用 —— 费用是按 API 价格计算的估算，不是账单金额）、Accounts（账号池、账号接替的顺序、piece 的覆盖设置、可退回使用的本地模型）、Helper model（帮你写草稿的模型：流程、HighFive 指令、Explain）</td>
+</tr>
+<tr>
+<td>Continuity</td>
+<td>Sessions（写满的对话在新对话中继续；接近用量限额时暂停轮次）、Terminal continuity（终端代理的续接和邮件提醒 —— <a href="/zh/docs/terminals/">终端</a>）、Account switches（每一次由一个账号接替另一个账号的记录）</td>
+</tr>
+<tr>
+<td>While you’re away</td>
+<td>Jobs、HighFive（<a href="/zh/docs/highfive/">HighFive 与 Jobs</a>）、Flows（同时运行多少个）</td>
 </tr>
 <tr>
 <td>Pieces</td>
-<td>Pieces、Piece kinds</td>
+<td>Pieces、Piece kinds、Job templates</td>
 </tr>
 <tr>
 <td>Safety</td>
@@ -128,15 +132,7 @@
 </tr>
 <tr>
 <td>Connections</td>
-<td>Incoming: connected here、Received files（<a href="/zh/docs/files/">发送文件</a>）、Outgoing: other appliqués、Incoming: reach this one</td>
-</tr>
-<tr>
-<td>Terminal continuity</td>
-<td>终端代理的续接和邮件提醒（<a href="/zh/docs/terminals/">终端</a>）</td>
-</tr>
-<tr>
-<td>While you’re away</td>
-<td>Jobs、HighFive（<a href="/zh/docs/highfive/">HighFive 与 Jobs</a>）</td>
+<td>Incoming: connected here、Received files（<a href="/zh/docs/files/">发送文件</a>）、Outgoing: other appliqués、Incoming: reach this one、Hub key</td>
 </tr>
 <tr>
 <td>Backup</td>
@@ -148,8 +144,9 @@
 </tr>
 </tbody>
 </table>
+<p><strong>这些设置属于谁。</strong> appliqué 设置的标题会写明它的所有者和运行的地方：<code dir="auto">&#x3C;appliqué> settings · this machine</code>，从别处访问的 appliqué 则是 <code dir="auto">· on another machine</code>。这时，只有那台机器上的人才能修改的项目会被关闭，旁边写明原因。This device 的标题用一个标签 <code dir="auto">this machine</code> 标明所有者。</p>
 <p>保存按节进行，用该栏正下方的 <code dir="auto">save</code>。画面上方没有一次性全部保存的按钮。每次保存，旧版本都会保留在中枢上，可以在 Backup and moving 中恢复。修改只在中枢启动时读取的栏位时，按钮会变成 <code dir="auto">save and restart the hub</code>。可以用左上角的 Search settings 和命令面板查找节名称。</p>
-<p><strong>用量。</strong> 侧边栏底部的数字（例如 <code dir="auto">5h 59%</code>）与 Usage 部分的 Account limits 读取的是同一数据。切换账号时（例如从已用完每周限额的个人账号切换到工作账号），底部只留下当前使用的账号，Usage 中则按账号显示使用该账号的会话和最近的切换记录。不再使用的账号会以最后读取的数字留在下方折叠的 <code dir="auto">Other accounts seen on this hub</code> 中，可以从中看到该账号的限额何时解除。</p>
+<p><strong>用量。</strong> 侧边栏底部的数字（例如 <code dir="auto">5h 59%</code>）与 Accounts and models 部分的 Account limits 读取的是同一数据。切换账号时（例如从已用完每周限额的个人账号切换到工作账号），底部只留下当前使用的账号，Account limits 中则按账号显示使用该账号的会话和最近的切换记录。不再使用的账号会以最后读取的数字留在下方折叠的 <code dir="auto">Other accounts seen on this hub</code> 中，可以从中看到该账号的限额何时解除。</p>
 <p>已连接的 appliqué 的设置只有在该连接为 Full trust 时才能打开。否则，选中该 appliqué 时显示的不是各部分，而是一行原因，该 appliqué 的设置要在那台机器上修改。</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="主导代理">主导代理</h2><a class="sl-anchor-link" href="#主导代理"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “主导代理”</span></a></div>
 <p>主导代理是 <code dir="auto">claude.main</code>、<code dir="auto">codex.main</code>、<code dir="auto">antigravity.main</code> 之一。它不会在中枢启动时一起启动，而是由发往该会话的第一条消息启动。从控制台发送的话、<code dir="auto">hubctl send</code>、其他会话的转发、任务、HighFive 都会启动它，因此不需要另外点击启动。尚未启动的会话显示为空心圆环，输入框上方显示“not started yet — the first message starts it”。这是无需修复的正常状态。</p>

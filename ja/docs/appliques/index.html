@@ -51,7 +51,7 @@
 <li><strong>Terminals。</strong> このコンソールがあるマシンのターミナル。ターミナルで起動したエージェントがハブにつながっていると、その下に <strong>Terminal bridges</strong> の行がひとつ表示されます（<a href="/ja/docs/terminals/">ターミナル</a>）。</li>
 <li><strong>Appliqués。</strong> このコンソールが知っているアップリケ。表示中のものだけがボックスとして展開され、ほかは名前と状態の 1 行です。行を押すと、そのアップリケに切り替わります。見出しの横の <code dir="auto">+</code> は、このマシンにハブをもうひとつ置く <code dir="auto">New appliqué here</code> を開きます（スマートフォンでは <code dir="auto">Connect an appliqué</code>）。別のデバイスや別のマシンのハブを迎え入れるのは、<code dir="auto">This device › Setup</code> の 4 つ目のステップ <code dir="auto">Other devices &#x26; appliqués</code> で行います（<a href="/ja/docs/phone/">スマートフォンとデバイス</a>、<a href="/ja/docs/handoffs/">ハンドオフとハブの接続</a>）。</li>
 <li><strong>アプリの行。</strong> Claude、Codex、LM Studio のように <code dir="auto">app</code> が付いた行を押すと、小さなメニューが開きます。<code dir="auto">Open &#x3C;アプリ></code> は、デスクトップアプリで、そのアプリがこのマシンにあるときにそのアプリを前面に呼び出します。LM Studio では <code dir="auto">Models and Helper Model…</code> が <code dir="auto">Settings › Helper model</code> へ、エージェントのアプリでは <code dir="auto">Connect Agents…</code> がそのエージェントを選んだ Connect agents へ移動します。アプリの中の会話は Quilt からは見えません。</li>
-<li>最下部に <strong>This device</strong> と疑問符（<strong>Guide</strong>）、そして使用量の数字（例：<code dir="auto">5h 59%</code>）。Guide は、表示中のハブで何ができて何が足りないかを示します。使用量の数字はいま使っているエージェントアカウントの上限で、押すと <code dir="auto">Settings › Usage</code> が開きます。</li>
+<li>最下部に <strong>This device</strong> と疑問符（<strong>Guide</strong>）、そして使用量の数字（例：<code dir="auto">5h 59%</code>）。Guide は、表示中のハブで何ができて何が足りないかを示します。使用量の数字はいま使っているエージェントアカウントの上限で、押すと <code dir="auto">Settings › Account limits</code> が開きます。</li>
 </ul>
 <p>展開したアップリケのボックスには、Activity、リードエージェント（<code dir="auto">claude-1 · lead agent</code> のような行）、<strong>Pieces</strong>（ピースごとに 1 行と状態）、<strong>HighFive</strong>、<strong>Flows</strong>（Beta）、<strong>Documents</strong> とドキュメントのコレクションがあります。Pieces は ▾ で折りたためますが、人を待っているピースや起動に失敗したピースは折りたたんでも残ります。</p>
 <p>画面下部の細い帯は、このコンソールがハブにどうつながっているかを示します。左にハブの名前と権限、右に再読み込み（↻）、自動で読み込む間隔（auto refresh、既定は 10 秒）、<strong>connection</strong> があります。コマンドパレット（⌘K）は、画面のどこからでも画面・設定・セッションを名前で探せます。</p>
@@ -104,23 +104,27 @@
 <tbody>
 <tr>
 <td>General</td>
-<td>This hub、Terminal（ターミナルのテーマ・フォント・サイズ・余白。ハブに保存され、すべてのデバイスで同じ。1 台のデバイスだけ違う文字サイズにするには This device › Terminal）</td>
-</tr>
-<tr>
-<td>Usage</td>
-<td>Account limits（エージェントアカウントごとの上限のウィンドウとリセット時刻。Quilt の外で使った分も含むアカウント全体）、This hub’s sessions（このハブで Quilt のセッションが使ったトークン・ターン・費用 — 費用は API 価格で計算した見積もりで、請求額ではない）</td>
+<td>This hub、Terminal（ターミナルのテーマ・フォント・サイズ・余白。ハブに保存され、すべてのデバイスで同じ。1 台のデバイスだけ違う文字サイズにするには This device › Terminal）、Built-in HUD（ターミナルでエージェントの下に出るステータス行：モード、レイアウト、項目、プレビュー）</td>
 </tr>
 <tr>
 <td>Agents and roles</td>
-<td>Roles and instructions、Lead agent、Sessions</td>
+<td>Roles and instructions、Lead agent</td>
 </tr>
 <tr>
-<td>Helper model</td>
-<td>下書きを書くモデル（フロー、HighFive の指示、Explain）</td>
+<td>Accounts and models</td>
+<td>Account limits（エージェントアカウントごとの上限のウィンドウとリセット時刻。Quilt の外で使った分も含むアカウント全体）、This hub’s sessions（このハブで Quilt のセッションが使ったトークン・ターン・費用 — 費用は API 価格で計算した見積もりで、請求額ではない）、Accounts（アカウントプール、アカウントが引き継ぐ順番、ピースの上書き、切り替え先のローカルモデル）、Helper model（下書きを書くモデル：フロー、HighFive の指示、Explain）</td>
+</tr>
+<tr>
+<td>Continuity</td>
+<td>Sessions（いっぱいになった会話は新しい会話で続け、使用上限の近くではターンを止める）、Terminal continuity（ターミナルのエージェントの継続とメール通知 — <a href="/ja/docs/terminals/">ターミナル</a>）、Account switches（あるアカウントが別のアカウントから引き継いだすべての記録）</td>
+</tr>
+<tr>
+<td>While you’re away</td>
+<td>Jobs、HighFive（<a href="/ja/docs/highfive/">HighFive と Jobs</a>）、Flows（同時にいくつ動かすか）</td>
 </tr>
 <tr>
 <td>Pieces</td>
-<td>Pieces、Piece kinds</td>
+<td>Pieces、Piece kinds、Job templates</td>
 </tr>
 <tr>
 <td>Safety</td>
@@ -128,15 +132,7 @@
 </tr>
 <tr>
 <td>Connections</td>
-<td>Incoming: connected here、Received files（<a href="/ja/docs/files/">ファイルの送信</a>）、Outgoing: other appliqués、Incoming: reach this one</td>
-</tr>
-<tr>
-<td>Terminal continuity</td>
-<td>ターミナルのエージェントの継続とメール通知（<a href="/ja/docs/terminals/">ターミナル</a>）</td>
-</tr>
-<tr>
-<td>While you’re away</td>
-<td>Jobs、HighFive（<a href="/ja/docs/highfive/">HighFive と Jobs</a>）</td>
+<td>Incoming: connected here、Received files（<a href="/ja/docs/files/">ファイルの送信</a>）、Outgoing: other appliqués、Incoming: reach this one、Hub key</td>
 </tr>
 <tr>
 <td>Backup</td>
@@ -148,8 +144,9 @@
 </tr>
 </tbody>
 </table>
+<p><strong>誰の設定か。</strong> アップリケの設定の見出しには、持ち主と動いている場所が出ます。このマシンなら <code dir="auto">&#x3C;appliqué> settings · this machine</code>、別の場所から届くアップリケなら <code dir="auto">· on another machine</code> です。その場合、そのマシンの人だけが変えられるものはオフになり、横に理由が表示されます。This device の見出しは、持ち主をチップ <code dir="auto">this machine</code> で示します。</p>
 <p>保存はセクションごとに、その欄のすぐ下の <code dir="auto">save</code> で行います。画面上部にまとめて保存するボタンはありません。保存するたびに以前のバージョンがハブに残り、Backup and moving で復元できます。ハブの起動時にだけ読み込まれる欄を変更すると、ボタンが <code dir="auto">save and restart the hub</code> に変わります。左上の Search settings とコマンドパレットで、セクション名を検索できます。</p>
-<p><strong>使用量。</strong> サイドバー最下部の数字（例：<code dir="auto">5h 59%</code>）は、Usage の項目の Account limits と同じ読み取りです。アカウントを切り替えると（例：週の上限を使い切った個人アカウントから仕事用アカウントへ）、最下部にはいま使っているアカウントだけが残り、Usage にはアカウントごとに、そのアカウントを使うセッションと最近の切り替えの行が表示されます。使わなくなったアカウントは、下の折りたたまれた <code dir="auto">Other accounts seen on this hub</code> に最後に読み取った数字で残るので、そのアカウントの上限がいつ解除されるかを確認できます。</p>
+<p><strong>使用量。</strong> サイドバー最下部の数字（例：<code dir="auto">5h 59%</code>）は、Accounts and models の項目の Account limits と同じ読み取りです。アカウントを切り替えると（例：週の上限を使い切った個人アカウントから仕事用アカウントへ）、最下部にはいま使っているアカウントだけが残り、Account limits にはアカウントごとに、そのアカウントを使うセッションと最近の切り替えの行が表示されます。使わなくなったアカウントは、下の折りたたまれた <code dir="auto">Other accounts seen on this hub</code> に最後に読み取った数字で残るので、そのアカウントの上限がいつ解除されるかを確認できます。</p>
 <p>接続したアップリケの設定は、その接続が Full trust のときだけ開けます。そうでない場合、そのアップリケを選ぶと項目の代わりに理由が 1 行表示され、そのアップリケの設定はそのマシンで変更します。</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="リードエージェント">リードエージェント</h2><a class="sl-anchor-link" href="#リードエージェント"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “リードエージェント”</span></a></div>
 <p>リードエージェントは <code dir="auto">claude.main</code>、<code dir="auto">codex.main</code>、<code dir="auto">antigravity.main</code> のいずれかです。ハブの起動時には一緒に起動せず、そのセッションへの最初のメッセージで起動します。コンソールから送ったメッセージ、<code dir="auto">hubctl send</code>、ほかのセッションからのリレー、ジョブ、HighFive のどれでも起動するので、別途開始を押す必要はありません。起動していないセッションは空の輪で表示され、入力欄の上に「not started yet — the first message starts it」があります。これは直す必要のない正常な状態です。</p>

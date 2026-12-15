@@ -51,7 +51,7 @@
 <li><strong>Terminals.</strong> Les terminaux de la machine où se trouve cette console. Quand un agent lancé dans un terminal est rattaché au hub, une ligne <strong>Terminal bridges</strong> apparaît en dessous (<a href="/fr/docs/terminals/">Terminaux</a>).</li>
 <li><strong>Appliqués.</strong> Les appliqués que connaît cette console. Seul celui que vous regardez se déplie en bloc ; les autres tiennent sur une ligne, avec leur nom et leur état. Appuyez sur une ligne pour passer à cet appliqué. Le <code dir="auto">+</code> à côté du titre ouvre <code dir="auto">New appliqué here</code>, qui ajoute un hub de plus sur cette machine (sur le téléphone, <code dir="auto">Connect an appliqué</code>). Faire entrer un autre appareil ou le hub d’une autre machine se fait dans la quatrième étape de <code dir="auto">This device › Setup</code>, <code dir="auto">Other devices &#x26; appliqués</code> (<a href="/fr/docs/phone/">Téléphone et appareils</a>, <a href="/fr/docs/handoffs/">Passations et liaison de hubs</a>).</li>
 <li><strong>Lignes d’apps.</strong> Appuyer sur une ligne marquée <code dir="auto">app</code>, comme Claude, Codex ou LM Studio, ouvre un petit menu. <code dir="auto">Open &#x3C;app></code> fait passer cette app au premier plan, dans l’app de bureau, quand elle est installée sur cette machine. Pour LM Studio, <code dir="auto">Models and Helper Model…</code> mène à <code dir="auto">Settings › Helper model</code> ; pour l’app d’un agent, <code dir="auto">Connect Agents…</code> mène à Connect agents avec cet agent choisi. Quilt ne voit pas les conversations à l’intérieur de ces apps.</li>
-<li>Tout en bas, <strong>This device</strong>, le point d’interrogation (<strong>Guide</strong>) et un chiffre d’utilisation (par exemple <code dir="auto">5h 59%</code>). Guide montre ce qui fonctionne et ce qui manque sur le hub que vous regardez. Le chiffre d’utilisation est la limite du compte d’agent que vous utilisez en ce moment ; appuyez dessus pour ouvrir <code dir="auto">Settings › Usage</code>.</li>
+<li>Tout en bas, <strong>This device</strong>, le point d’interrogation (<strong>Guide</strong>) et un chiffre d’utilisation (par exemple <code dir="auto">5h 59%</code>). Guide montre ce qui fonctionne et ce qui manque sur le hub que vous regardez. Le chiffre d’utilisation est la limite du compte d’agent que vous utilisez en ce moment ; appuyez dessus pour ouvrir <code dir="auto">Settings › Account limits</code>.</li>
 </ul>
 <p>Dans le bloc d’un appliqué déplié se trouvent Activity, l’agent principal (une ligne comme <code dir="auto">claude-1 · lead agent</code>), <strong>Pieces</strong> (une ligne par pièce avec son état), <strong>HighFive</strong>, <strong>Flows</strong> (Beta), <strong>Documents</strong> et les collections de documents. Pieces se replie avec ▾, mais une pièce qui attend une personne ou qui n’a pas réussi à démarrer reste visible même repliée.</p>
 <p>La fine bande en bas de l’écran indique comment cette console est rattachée au hub. À gauche, le nom du hub et vos droits ; à droite, le rechargement (↻), l’intervalle de rechargement automatique (auto refresh, 10 secondes par défaut) et <strong>connection</strong>. La palette de commandes (⌘K) retrouve par leur nom les écrans, les réglages et les sessions, où que vous soyez.</p>
@@ -104,23 +104,27 @@
 <tbody>
 <tr>
 <td>General</td>
-<td>This hub, Terminal (thème · police · taille · marges du terminal, conservés sur le hub et identiques sur tous les appareils ; une taille de texte différente pour un seul appareil se règle dans This device › Terminal)</td>
-</tr>
-<tr>
-<td>Usage</td>
-<td>Account limits (les fenêtres de limite de chaque compte d’agent et leur heure de réinitialisation, pour tout le compte, y compris ce qui a été utilisé hors de Quilt), This hub’s sessions (les jetons, tours et coûts consommés par les sessions Quilt sur ce hub — le coût est une estimation aux tarifs de l’API, pas le montant facturé)</td>
+<td>This hub, Terminal (thème · police · taille · marges du terminal, conservés sur le hub et identiques sur tous les appareils ; une taille de texte différente pour un seul appareil se règle dans This device › Terminal), Built-in HUD (la ligne d’état sous un agent dans un terminal : mode, disposition, éléments et aperçu)</td>
 </tr>
 <tr>
 <td>Agents and roles</td>
-<td>Roles and instructions, Lead agent, Sessions</td>
+<td>Roles and instructions, Lead agent</td>
 </tr>
 <tr>
-<td>Helper model</td>
-<td>Le modèle qui rédige les brouillons (flux, instructions de HighFive, Explain)</td>
+<td>Accounts and models</td>
+<td>Account limits (les fenêtres de limite de chaque compte d’agent et leur heure de réinitialisation, pour tout le compte, y compris ce qui a été utilisé hors de Quilt), This hub’s sessions (les jetons, tours et coûts consommés par les sessions Quilt sur ce hub — le coût est une estimation aux tarifs de l’API, pas le montant facturé), Accounts (groupes de comptes, ordre dans lequel les comptes prennent le relais, exceptions par pièce, modèles locaux de repli), Helper model (le modèle qui rédige les brouillons : flux, instructions de HighFive, Explain)</td>
+</tr>
+<tr>
+<td>Continuity</td>
+<td>Sessions (une conversation pleine se poursuit dans une nouvelle ; les tours sont mis en pause près d’une limite d’utilisation), Terminal continuity (la continuation et le rappel de courrier des agents de terminal — <a href="/fr/docs/terminals/">Terminaux</a>), Account switches (chaque fois qu’un compte a pris le relais d’un autre)</td>
+</tr>
+<tr>
+<td>While you’re away</td>
+<td>Jobs, HighFive (<a href="/fr/docs/highfive/">HighFive et Jobs</a>), Flows (combien tournent à la fois)</td>
 </tr>
 <tr>
 <td>Pieces</td>
-<td>Pieces, Piece kinds</td>
+<td>Pieces, Piece kinds, Job templates</td>
 </tr>
 <tr>
 <td>Safety</td>
@@ -128,15 +132,7 @@
 </tr>
 <tr>
 <td>Connections</td>
-<td>Incoming: connected here, Received files (<a href="/fr/docs/files/">Envoyer des fichiers</a>), Outgoing: other appliqués, Incoming: reach this one</td>
-</tr>
-<tr>
-<td>Terminal continuity</td>
-<td>La continuation et le rappel de courrier des agents de terminal (<a href="/fr/docs/terminals/">Terminaux</a>)</td>
-</tr>
-<tr>
-<td>While you’re away</td>
-<td>Jobs, HighFive (<a href="/fr/docs/highfive/">HighFive et Jobs</a>)</td>
+<td>Incoming: connected here, Received files (<a href="/fr/docs/files/">Envoyer des fichiers</a>), Outgoing: other appliqués, Incoming: reach this one, Hub key</td>
 </tr>
 <tr>
 <td>Backup</td>
@@ -148,8 +144,9 @@
 </tr>
 </tbody>
 </table>
+<p><strong>À qui sont ces réglages.</strong> L’en-tête des réglages d’un appliqué indique son propriétaire et l’endroit où il tourne : <code dir="auto">&#x3C;appliqué> settings · this machine</code>, ou <code dir="auto">· on another machine</code> pour un appliqué que vous joignez d’ailleurs. Dans ce cas, ce que seule la personne de cette machine peut modifier est désactivé, avec la raison à côté. L’en-tête de This device indique son propriétaire par une étiquette, <code dir="auto">this machine</code>.</p>
 <p>L’enregistrement se fait section par section, avec le <code dir="auto">save</code> placé juste sous ses champs. Il n’y a pas de bouton en haut de l’écran pour tout enregistrer d’un coup. À chaque enregistrement, la version précédente reste sur le hub et peut être restaurée dans Backup and moving. Si vous modifiez un champ que le hub ne lit qu’au démarrage, le bouton devient <code dir="auto">save and restart the hub</code>. Search settings, en haut à gauche, et la palette de commandes retrouvent les sections par leur nom.</p>
-<p><strong>Utilisation.</strong> Le chiffre en bas de la barre latérale (par exemple <code dir="auto">5h 59%</code>) est la même lecture que Account limits dans la partie Usage. Si vous changez de compte (par exemple d’un compte personnel dont la limite hebdomadaire est épuisée vers un compte professionnel), seul le compte utilisé en ce moment reste en bas de la barre, et Usage montre pour chaque compte les sessions qui l’utilisent et les lignes des changements récents. Un compte que vous n’utilisez plus reste plus bas, dans <code dir="auto">Other accounts seen on this hub</code> (replié), avec les derniers chiffres lus, pour que vous voyiez quand sa limite se libère.</p>
+<p><strong>Utilisation.</strong> Le chiffre en bas de la barre latérale (par exemple <code dir="auto">5h 59%</code>) est la même lecture que Account limits dans la partie Accounts and models. Si vous changez de compte (par exemple d’un compte personnel dont la limite hebdomadaire est épuisée vers un compte professionnel), seul le compte utilisé en ce moment reste en bas de la barre, et Account limits montre pour chaque compte les sessions qui l’utilisent et les lignes des changements récents. Un compte que vous n’utilisez plus reste plus bas, dans <code dir="auto">Other accounts seen on this hub</code> (replié), avec les derniers chiffres lus, pour que vous voyiez quand sa limite se libère.</p>
 <p>Les réglages d’un appliqué relié ne s’ouvrent que si cette liaison est en Full trust. Sinon, quand vous choisissez cet appliqué, une ligne donnant la raison s’affiche à la place des parties, et les réglages de cet appliqué se modifient sur sa propre machine.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="lagent-principal">L’agent principal</h2><a class="sl-anchor-link" href="#lagent-principal"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section intitulée « L’agent principal »</span></a></div>
 <p>L’agent principal est l’un de <code dir="auto">claude.main</code>, <code dir="auto">codex.main</code> ou <code dir="auto">antigravity.main</code>. Il ne démarre pas avec le hub : c’est le premier message adressé à cette session qui le lance. Ce que vous envoyez depuis la console, <code dir="auto">hubctl send</code>, le relais d’une autre session, une tâche planifiée et HighFive le lancent tous : vous n’avez donc pas besoin d’appuyer sur un bouton de démarrage. Une session non démarrée apparaît comme un anneau vide, avec « not started yet — the first message starts it » au-dessus du champ de saisie. C’est un état normal, il n’y a rien à corriger.</p>

@@ -51,7 +51,7 @@
 <li><strong>Terminals.</strong> Terminals on the machine this console is on. When an agent started in a terminal is attached to the hub, a <strong>Terminal bridges</strong> row appears under it (<a href="/docs/terminals/">Terminals</a>).</li>
 <li><strong>Appliqués.</strong> The appliqués this console knows. Only the one you are looking at opens out as a box; the rest are one line each with name and state. Pressing a line switches to that appliqué. The <code dir="auto">+</code> beside the title opens <code dir="auto">New appliqué here</code>, which puts one more hub on this machine (on the phone, <code dir="auto">Connect an appliqué</code>). Bringing in a hub on another device or another machine happens at the fourth stop of <code dir="auto">This device › Setup</code>, <code dir="auto">Other devices &#x26; appliqués</code> (<a href="/docs/phone/">The phone and devices</a>, <a href="/docs/handoffs/">Handing off work and connecting hubs</a>).</li>
 <li><strong>App rows.</strong> Pressing a row marked <code dir="auto">app</code>, such as Claude, Codex or LM Studio, opens a small menu. In the desktop app, <code dir="auto">Open &#x3C;app></code> brings that app to the front when it is on this machine. For LM Studio, <code dir="auto">Models and Helper Model…</code> goes to <code dir="auto">Settings › Helper model</code>; for an agent’s app, <code dir="auto">Connect Agents…</code> goes to Connect agents with that agent chosen. Quilt cannot see the conversations inside the app.</li>
-<li>At the very bottom, <strong>This device</strong>, the question mark (<strong>Guide</strong>), and the usage number (for example <code dir="auto">5h 59%</code>). Guide shows what works and what is missing on the hub you are looking at. The usage number is the limit of the agent account in use now, and pressing it opens <code dir="auto">Settings › Usage</code>.</li>
+<li>At the very bottom, <strong>This device</strong>, the question mark (<strong>Guide</strong>), and the usage number (for example <code dir="auto">5h 59%</code>). Guide shows what works and what is missing on the hub you are looking at. The usage number is the limit of the agent account in use now, and pressing it opens <code dir="auto">Settings › Account limits</code>.</li>
 </ul>
 <p>Inside the open appliqué box are Activity, the lead agent (a row such as <code dir="auto">claude-1 · lead agent</code>), <strong>Pieces</strong> (one row and state per piece), <strong>HighFive</strong>, <strong>Flows</strong> (Beta), and <strong>Documents</strong> with the document collections. You can fold Pieces with ▾; pieces that are waiting for a person or failed to start stay visible when folded.</p>
 <p>The thin strip at the bottom of the screen says how this console is attached to the hub. On the left are the hub’s name and credentials; on the right are reload (↻), the interval at which it reloads by itself (auto refresh, 10 seconds by default), and <strong>connection</strong>. The command palette (⌘K) finds screens, settings and sessions by name from anywhere.</p>
@@ -104,23 +104,27 @@
 <tbody>
 <tr>
 <td>General</td>
-<td>This hub, Terminal (the terminal’s theme · font · size · padding, kept on the hub and the same on every device; a text size that differs on one device only is in This device › Terminal)</td>
-</tr>
-<tr>
-<td>Usage</td>
-<td>Account limits (each agent account’s limit windows and reset times, for the whole account including use outside Quilt), This hub’s sessions (the tokens · turns · cost that Quilt sessions on this hub used — the cost is an estimate at API prices, not a bill)</td>
+<td>This hub, Terminal (the terminal’s theme · font · size · padding, kept on the hub and the same on every device; a text size that differs on one device only is in This device › Terminal), Built-in HUD (the status line under an agent in a terminal: mode, layout, items and a preview)</td>
 </tr>
 <tr>
 <td>Agents and roles</td>
-<td>Roles and instructions, Lead agent, Sessions</td>
+<td>Roles and instructions, Lead agent</td>
 </tr>
 <tr>
-<td>Helper model</td>
-<td>The model that writes drafts (flows, HighFive guidance, Explain)</td>
+<td>Accounts and models</td>
+<td>Account limits (each agent account’s limit windows and reset times, for the whole account including use outside Quilt), This hub’s sessions (the tokens · turns · cost that Quilt sessions on this hub used — the cost is an estimate at API prices, not a bill), Accounts (account pools, the order accounts take over in, piece overrides, local models to fall back to), Helper model (the model that writes drafts: flows, HighFive guidance, Explain)</td>
+</tr>
+<tr>
+<td>Continuity</td>
+<td>Sessions (a full conversation goes on in a fresh one; turns pause near a usage limit), Terminal continuity (continuity and mail nudges for terminal agents — <a href="/docs/terminals/">Terminals</a>), Account switches (every time one account took over from another)</td>
+</tr>
+<tr>
+<td>While you’re away</td>
+<td>Jobs, HighFive (<a href="/docs/highfive/">HighFive and Jobs</a>), Flows (how many run at once)</td>
 </tr>
 <tr>
 <td>Pieces</td>
-<td>Pieces, Piece kinds</td>
+<td>Pieces, Piece kinds, Job templates</td>
 </tr>
 <tr>
 <td>Safety</td>
@@ -128,15 +132,7 @@
 </tr>
 <tr>
 <td>Connections</td>
-<td>Incoming: connected here, Received files (<a href="/docs/files/">Sending files</a>), Outgoing: other appliqués, Incoming: reach this one</td>
-</tr>
-<tr>
-<td>Terminal continuity</td>
-<td>Continuity and mail nudges for terminal agents (<a href="/docs/terminals/">Terminals</a>)</td>
-</tr>
-<tr>
-<td>While you’re away</td>
-<td>Jobs, HighFive (<a href="/docs/highfive/">HighFive and Jobs</a>)</td>
+<td>Incoming: connected here, Received files (<a href="/docs/files/">Sending files</a>), Outgoing: other appliqués, Incoming: reach this one, Hub key</td>
 </tr>
 <tr>
 <td>Backup</td>
@@ -148,8 +144,9 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Whose settings these are.</strong> The head of an appliqué’s settings says its owner and where it runs: <code dir="auto">&#x3C;appliqué> settings · this machine</code>, or <code dir="auto">· on another machine</code> for an appliqué you reach from elsewhere. There, what only that machine’s person may change is off, with the reason beside it. This device’s head says its owner with a chip, <code dir="auto">this machine</code>.</p>
 <p>You save each section with the <code dir="auto">save</code> right below its fields. There is no button at the top of the screen that saves everything at once. Each save keeps the previous version on the hub, and you can restore it in Backup and moving. If you change a field the hub reads only when it starts, the button changes to <code dir="auto">save and restart the hub</code>. Search settings at the top left and the command palette find sections by name.</p>
-<p><strong>Usage.</strong> The number at the bottom of the sidebar (for example <code dir="auto">5h 59%</code>) is the same reading as Account limits on the Usage page. When you switch accounts (for example, from a personal account that used up its weekly limit to a work account), only the account in use now stays at the bottom, and Usage shows, for each account, the sessions using it and the recent switch rows. An account no longer in use stays in the folded <code dir="auto">Other accounts seen on this hub</code> below with the last numbers read, so you can see when that account’s limit frees up.</p>
+<p><strong>Usage.</strong> The number at the bottom of the sidebar (for example <code dir="auto">5h 59%</code>) is the same reading as Account limits on the Accounts and models page. When you switch accounts (for example, from a personal account that used up its weekly limit to a work account), only the account in use now stays at the bottom, and Account limits shows, for each account, the sessions using it and the recent switch rows. An account no longer in use stays in the folded <code dir="auto">Other accounts seen on this hub</code> below with the last numbers read, so you can see when that account’s limit frees up.</p>
 <p>A connected appliqué’s settings open only when that connection is Full trust. Otherwise, choosing that appliqué shows one line with the reason instead of its pages, and you change that appliqué’s settings on its own machine.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="the-lead-agent">The lead agent</h2><a class="sl-anchor-link" href="#the-lead-agent"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The lead agent”</span></a></div>
 <p>The lead agent is one of <code dir="auto">claude.main</code>, <code dir="auto">codex.main</code> and <code dir="auto">antigravity.main</code>. It does not start when the hub starts; the first message to that session starts it. Messages from the console, <code dir="auto">hubctl send</code>, relays from other sessions, jobs and HighFive all start it, so there is no need to press start. A session that has not started shows as an empty ring, with “not started yet — the first message starts it” above the input. This is the normal state and nothing needs fixing.</p>

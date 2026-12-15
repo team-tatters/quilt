@@ -139,7 +139,7 @@
 <li><code dir="auto">terminal · notes → gpu-server</code>：notes フォルダで開いたターミナルのエージェントが、gpu-server ピースでコマンドを実行しようとしています。</li>
 <li>要求した側は、ターミナルなら <code dir="auto">terminal · &#x3C;フォルダ></code>、ピースのセッションなら <code dir="auto">piece &#x3C;ピース></code>、リードエージェントならその名前（<code dir="auto">claude-1</code>）です。</li>
 </ul>
-<p>行を選ぶと、右側にコマンド全体と Where（ピース）、Why（理由）、いつまで待つか（<code dir="auto">waits until …</code>）が表示されます。決めるボタンは 3 つです。</p>
+<p>行を選ぶと、右側にコマンド全体と Why、Where、Asked by、いつまで待つか（<code dir="auto">waits until …</code>）が表示されます。Why は、ゲートポリシーがそれをどんな種類の行為（デプロイ、プッシュ、公開、削除）と見なすかを平易な言葉でまず述べ、続いてエージェント自身の理由を示します。Where はピース、またはハブ自身のマシンでのことなら <code dir="auto">&#x3C;appliqué> · this machine</code> です。尋ねたセッションは Asked by に出ます。決めるボタンは 3 つです。ハブが応答しない間は Approve と Deny がオフになり、Home の Needs you の下の 1 行がそのことを伝えます。</p>
 <ul>
 <li><strong>Approve</strong> — その呼び出しを一度だけ許可します。承認したコマンドはちょうど一度だけ実行されます。</li>
 <li><strong>Deny</strong> — 拒否します。下の note 欄に書いたメモがエージェントに届きます。</li>
