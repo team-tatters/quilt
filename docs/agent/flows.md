@@ -1,0 +1,91 @@
+---
+title: Flows, for agents
+description: What a flow can and cannot do, the shape of its definition, the person approval step, and what an agent does inside one.
+---
+
+# Flows, for agents
+
+A flow (beta) is a graph of steps the hub runs in order: agents, people, short code (pipes), commands, HTTP and WebSocket requests, conditions and classification, joined by edges. It is for work that goes through the same steps every time. The definition format is in beta and may change.
+
+## What a flow can do
+
+- Run the same steps every time, in a set order, and repeat them on a schedule or a webhook (a job in Settings › Jobs, or `hubctl highfive` jobs).
+- Use agents only where something must be read and judged, check their results with a pipe or a command, and stop for a person before anything that cannot be undone.
+- Run another flow for each item of a list, many at once (the flow step), and gather the results in order.
+- Answer an HTTP request as a small API (`/api/<flow>` with a respond step).
+- Go to another hub: an approved version can be shared, and the receiving hub fills it in for its own machine.
+
+## What it cannot do
+
+- Run different branches at once inside one run and pass things between them. Only a flow step's items run at once.
+- Run without the person: a published version runs only after the person approves the publish, and every step goes through its node's approval rules. HighFive never answers a flow's publish or a step's question or command.
+- Be written by an MCP tool. A flow is saved from the console or with `hubctl flow save` on the hub's machine.
+- Call itself, loop back through other flows, or nest calls more than 3 deep: refused on save.
+
+## The definition
+
+A flow is YAML: a name, a start step, steps (`nodes`) and edges.
+
+```yaml
+name: devreview
+start: dev
+nodes:
+  - {id: dev, kind: agent, piece: dota, task: make the change}
+  - id: review
+    kind: agent
+    piece: dotb
+    task: review it
+    output: json
+    schema: {type: object, required: [verdict], properties: {verdict: {enum: [pass, fix]}}}
+  - id: check
+    kind: if
+    cases:
+      - {route: fix, when: {path: out.verdict, op: "==", value: fix}}
+      - {route: pass}
+  - {id: sign, kind: person, task: sign it off}
+edges:
+  - {from: dev, to: review}
+  - {from: review, to: check}
+  - {from: check, to: dev, route: fix}
+  - {from: check, to: sign, route: pass}
+```
+
+| Kind | What the step does |
+|---|---|
+| `agent` | One turn sent to a node's agent (`piece`, `agent`, `task`). output is text, json or state; schema is the JSON Schema a json output must fit |
+| `person` | A question to the person (task), answered in the Inbox. The run waits for it |
+| `ask` | A prompt to a model; its answer goes on |
+| `flow` | Another flow, once or for each item of a list |
+| `pipe` | One of this hub's pipes (short code) on what comes in |
+| `command` | A command line on the hub or in a node, under the approval rules |
+| `http`, `ws` | A request, or a WebSocket exchange |
+| `respond` | The answer to the request that started the run |
+| `if` | Picks a way by conditions (cases, each with a route) |
+| `classify` | A model sorts what comes in into categories |
+
+An edge with a route is one way on from a step with several. A step's timeout bounds it; on_error names handlers. `{{path}}` placeholders take values from earlier steps (`{{input.items}}`, `{{out.verdict}}`).
+
+## The person approval step
+
+A step that must wait for the person's approval is a `person` step: its task is the question, the person answers in the Inbox, and the run goes on by their answer (a person step with several edges goes on by the route they pick). Put one before anything that cannot be undone. A flow that must run to the end while the person is away should have no person step: it waits until they come back.
+
+Two more approvals are not steps: publishing a flow waits for the person's approval in the Inbox, and every command step that is not read-only waits for the person's yes under the approval rules, in a test run too.
+
+## Test, publish and run
+
+1. Save the draft: `hubctl flow save <flow.yaml>`.
+2. Test run: `hubctl flow run <flow> --draft --wait` runs the draft as it is; every command asks the person.
+3. Publish: `hubctl flow publish <flow>` builds it and puts a publish approval in the Inbox. Once approved, the version's hash is shown.
+4. Run: `hubctl flow run <flow> [--input JSON]` runs the approved published version. `hubctl flow runs` lists runs; `hubctl flow notebook <run>` shows one run's notebook.
+
+## Inside a flow step
+
+The session that runs an agent step has three more tools. `flow_read` reads the run's notebook: the input, the steps so far with their outputs, the notes and the run's state. `flow_next` picks the way on (route) and hands on a value, state or a note; it takes effect when your turn ends. `flow_note` adds a note under your step. Your final reply is still the step's text.
+
+## Many items: the flow step
+
+A flow step runs another flow (each: the list; at once: how many together, up to the hub's limit; when one fails: stop all or go on). The next step gets `{ items, done, failed, stopped, results }`, results in the items' order. The limits are 16 at once per step and 32 for the hub unless the person changed them; up to 500 items a step.
+
+## Sharing
+
+An approved version is shared with `hubctl flow share <flow> --to <hub>` (the person's). Secret values, working folders and hand-written header, environment and query values go empty. On the receiving hub the person may hand the offer to an attached terminal, which reads it with `hub_flow_offer_read` and fills it with `hub_flow_offer_place`; it stays a draft until that hub's person approves it.

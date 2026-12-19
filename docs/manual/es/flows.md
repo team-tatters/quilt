@@ -1,0 +1,128 @@
+---
+title: Flujos y compartir flujos
+description: Los flujos (Beta), que unen como pasos agentes, personas, código, comandos y peticiones. Cómo se dibujan, se prueban, se publican y se ejecutan, y cómo se comparten y se reciben con los hubs conectados.
+---
+
+# Flujos y compartir flujos
+
+Un **flujo** (Beta) es un grafo de pasos que el hub ejecuta en orden. Pones como pasos los agentes de los nodos, personas, código breve (pipe), comandos, peticiones HTTP · WebSocket, condiciones (if) y clasificaciones (classify), y los unes con caminos. El borrador se prueba con una ejecución de prueba y, cuando lo publicas y se aprueba en el Inbox, lo ejecutan una persona o una [tarea](highfive.md). Una versión aprobada se puede compartir con un hub conectado. El formato de definición está en beta y puede cambiar.
+
+## Para qué sirven los flujos
+
+Usa un flujo cuando un trabajo pasa por los mismos pasos cada vez: lo dibujas una vez y el hub lo repite. Lo que antes le decías a un agente paso a paso se vuelve una definición, y antes de un paso que no se puede deshacer el hub te pregunta.
+
+**Encajan bien**
+
+- **Trabajo repetido con un orden fijo** — los mismos pasos cada vez: elegir lo que cambió, que un agente lo trate, que una máquina lo compruebe, aprobarlo tú y luego registrarlo fuera.
+- **Separar juicio, ejecución y decisión** — agentes solo donde hay que leer y juzgar, sus resultados comprobados por un pipe o un comando, y un paso de persona antes de cualquier escritura.
+- **Muchos elementos** — decenas de pantallas, varias ejecuciones de una medición: el mismo trabajo por elemento. Un paso `flow` ejecuta tantos a la vez como indiques y reúne los resultados (ver Ejecutar otro flujo por cada elemento, más abajo).
+- **Trabajo que corre mientras no estás** — trabajos periódicos iniciados por calendario o webhook. Si debe llegar al final, no pongas pasos de persona.
+- **Una API pequeña** — recibir una petición, pasar por unos pasos y responder, con `/api/<flujo>` y un paso `respond`.
+- **El mismo procedimiento en otra máquina** — envíalo con `Share…`; el lado que recibe lo completa para su máquina.
+
+**No encajan**
+
+- Trabajo de una sola vez — es más rápido decírselo a un agente.
+- Exploración cuyo siguiente paso no se puede saber de antemano (depuración, pensar un diseño) — encaja mejor una sesión de agente.
+- Ejecutar ramas distintas a la vez dentro de una ejecución y pasarse cosas entre ellas — no está soportado. Solo se ejecuta a la vez elemento por elemento.
+- Trabajo que no tolera que cambie el formato de la definición — sigue en beta.
+
+| Ejemplo | Cómo dibujarlo |
+|---|---|
+| QA en cada versión | leer el commit desplegado → elegir las pantallas cambiadas (pipe) → por cada pantalla, un agente que extrae y una prueba de navegador (paso `flow`) → un agente que juzga → la persona aprueba → registrar en el gestor de defectos (`http`) |
+| Ejecutar una medición varias veces para comparar | varias ejecuciones del mismo montaje a la vez con un paso `flow` (ejecutar → calificar) → un pipe que reúne → la persona revisa |
+| Repetir hasta que un texto se lea bien | escribir → revisar → un `if` elige corregir · terminar · otra vez (el ejemplo de Tu primer flujo, más abajo) |
+| Revisión de PR | iniciado por un trabajo de webhook → un agente revisa → `classify` fija el riesgo → alto a una persona, bajo a un comentario por `http` |
+
+## Tu primer flujo
+
+Si no hay ningún flujo, la pantalla Flows muestra un ejemplo. La persona escribe un texto (generate) y lo revisa (check), y un `if` (route) elige el camino siguiente: por repair y de vuelta a la revisión si se puede corregir, a done si se lee bien o se ha intentado demasiadas veces, y si no, de vuelta al principio. Los nombres de los caminos van bajo el paso, y los caminos que vuelven hacia arriba pasan por el lado de los pasos. El ejemplo no se puede mover ni cambiar.
+
+![La pantalla Flows sin flujos: bajo la explicación, el flujo de ejemplo release-note-check con las etiquetas de sus caminos y los caminos que suben por el lado, y debajo Start from this, New flow… y Blank flow.](/captures/guide/flows-intro.webp)
+
+- **Start from this** — convierte el ejemplo, tal cual, en un borrador de este hub y abre el editor. Sus frases llegan en el idioma de la pantalla.
+- **New flow…** · **Blank flow** — empieza por tus propias palabras o por un lienzo vacío, como en Dibujar, más abajo.
+
+## Dibujar
+
+La fila **Flows** del recuadro del hub en la barra lateral abre la pantalla Flows. Si no hay flujos, empiezas de una de estas dos formas.
+
+- **New flow…**: escribes con palabras normales lo que quieres hacer y el [modelo auxiliar](highfive.md) dibuja un borrador en el lienzo. Los pasos son Find → Choose → Changes → Check. Al modelo auxiliar solo le llegan, junto con tus palabras, los nombres de los nodos y las sesiones; no se le envían valores secretos ni tokens. Si no hay modelo auxiliar, empiezas con un lienzo vacío.
+- **new flow**: solo le das un nombre a un lienzo vacío y lo dibujas tú.
+
+El botón de añadir paso del lienzo abre los tipos de paso.
+
+| Grupo | Pasos |
+|---|---|
+| work | `agent` (un turno enviado al agente de un nodo), `person` (una pregunta a una persona, que se responde en el Inbox), `ask` (un prompt a un modelo; su respuesta pasa al paso siguiente — [Modelos locales](local-models.md)), `flow` (otro flujo, una vez o por cada elemento de una lista — la sección de abajo) |
+| code | `pipe` (ejecuta un pipe de este hub sobre lo que entra), `command` (un comando que se ejecuta en el hub o en un nodo) |
+| network | `http`, `ws` (enviar, reunir lo que llega, preguntar y esperar), `respond` (la respuesta a la petición que inició la ejecución) |
+| decide | `if` (elige un camino según una condición), `classify` (un modelo clasifica lo que entra en categorías) |
+
+El paso elegido se edita en el panel de la derecha. `Save` escribe el borrador en el hub.
+
+## Probar, publicar y ejecutar
+
+- **Test run**: ejecuta el borrador tal como está. Todos los comandos se le preguntan a una persona.
+- **Publish**: compila el borrador y pone en el Inbox una aprobación de publicación. Cuando se aprueba, la cabecera muestra `published` y el hash de la versión.
+- **Run**: ejecuta la versión publicada y aprobada. Para ejecutarlo según un horario o un webhook, usa run a flow en `<hub> settings › Jobs` ([HighFive y Jobs](highfive.md)).
+- **Export**: exporta la versión aprobada como un ejecutable que funciona sin Quilt.
+
+Si eliges una ejecución en la lista de abajo, el lienzo muestra el camino que recorrió esa ejecución y dónde está ahora. Cada paso pasa por las reglas de aprobación de su nodo. HighFive no responde por ti a la publicación de un flujo ni a las preguntas y los comandos de los pasos de un flujo. No pongas pasos de persona en un flujo que tenga que ejecutarse hasta el final mientras no estás.
+
+## Ejecutar otro flujo por cada elemento: el paso flow
+
+Un paso `flow` ejecuta otro flujo de este hub (un subflujo). Cuando un paso anterior pasa una lista, lo ejecuta una vez por elemento, tantos a la vez como se indique, y cuando todos terminan pasa los resultados al paso siguiente, en el orden de los elementos. Volver a dibujar 94 pantallas una a una, o calificar muchas ejecuciones en paralelo, cabe en un paso.
+
+Lo que eliges en el inspector:
+
+| Campo | Qué es |
+|---|---|
+| flow | El flujo que ejecuta. Al lado se ve su versión aprobada, y `Open` abre ese flujo. Un flujo no puede ejecutarse a sí mismo |
+| each | El lugar que contiene la lista (`{{input.items}}`, el `{{out.screens}}` de un agente anterior). Vacío, se ejecuta una vez. Hasta 500 elementos por paso |
+| input of each run | La entrada de cada ejecución, en filas clave = valor. Las fichas `{{item}}` · `{{index}}` ponen el elemento y su número. Vacío, la entrada es el elemento mismo |
+| at once | Cuántas ejecuciones van a la vez, de 1 al límite de este hub |
+| when one fails | `Stop all` (no se inician más, se detienen las que corren y este paso falla) o `Go on` (se ejecutan todas y los fallos van en el resultado) |
+
+- El paso siguiente recibe `{ items, done, failed, stopped, results }`; `results` guarda la última salida de cada hijo en el orden de los elementos. Para tomar otro camino cuando alguno falló, pon un `if` detrás y mira `out.failed`. Un resultado de más de 1MB guarda solo el id de la ejecución en lugar de la salida.
+- Los pasos de un hijo siguen las reglas de aprobación y las aprobaciones del flujo hijo; la aprobación del padre no las sustituye. Los agentes de ejecuciones simultáneas comparten los límites de su suscripción.
+- **Test run** ejecuta los borradores de los hijos como prueba. **Publish** fija en la versión publicada del padre la versión del hijo aprobada en ese momento, y el What it runs de la aprobación de publicación muestra los flujos que llama y sus versiones bajo `Flows it calls`. Si un hijo no tiene versión aprobada, la publicación se rechaza.
+- Un flujo que se llama a sí mismo, un ciclo de llamadas que vuelve y las llamadas de más de 3 niveles se rechazan al guardar, y la lista de problemas da el mismo motivo.
+- Al elegir una ejecución, la cabecera del paso y la lista de ejecuciones muestran `37 of 94 · 2 failed`, con una tabla de las ejecuciones hijas (número · elemento · estado · tiempo) debajo, para cada paso. `failed only` deja solo las fallidas; una fila abre esa ejecución hija en el lienzo, y `← <padre> run <id>, item N` en su cabecera vuelve.
+- Las preguntas y comandos de los hijos de una ejecución padre se juntan en el Inbox en una línea, `<flujo padre> · N questions`, que se abre al pulsarla.
+- Detener el padre, o el límite de tiempo del padre, detiene los hijos que corren. Cuando el hub vuelve a arrancar, sigue desde los elementos aún no iniciados. Un paso `flow` no se puede exportar con Export.
+
+Los dos límites están en `<hub> settings › Flows`: el de un paso (16 si está vacío) y el de todo el hub (32 si está vacío). Las ejecuciones que pasan del límite esperan a que haya sitio, y su paso lo indica. En la terminal, `hubctl flow runs` muestra la misma línea y `hubctl flow children <run> [--failed]` la tabla de los hijos.
+
+## En una máquina nueva para cada ejecución: fresh
+
+Un paso que corre en un nodo (un paso agent, un paso command que corre `in a node`, un paso pipe cuyo lugar es un nodo) muestra **A fresh copy for each run** en el inspector cuando ese nodo es una plantilla. Actívalo y cada ejecución recibe su propia copia del nodo, compartida por los pasos fresh de esa ejecución. Dos ejecuciones a la vez tienen dos máquinas, así que sus archivos nunca se mezclan; los hijos de un subflujo (paso flow) también son ejecuciones, así que cada elemento tiene su copia.
+
+- La aprobación de publicación muestra en What it runs una línea `Fresh machines`: qué plantillas se copian y cuántas como mucho a la vez.
+- La copia de una ejecución que sale bien se borra en el acto; la de una que falla se guarda 24 horas para que puedas mirar dentro (→ Template en [Nodos](pieces.md)).
+- Un paso marcado fresh en un nodo que no es plantilla corre en el propio nodo, y el resumen de publicación lo dice.
+
+**Un pipe en un nodo.** Elige `a node` como lugar de un paso pipe y escoge el nodo: el pipe se construye y corre dentro de ese nodo con sus propias herramientas (un venv para python, node_modules para node, go build para go). La misma versión no se vuelve a construir. Si al nodo le falta el runtime, el paso falla con, por ejemplo, `python3 is not in piece <nodo>`. Un paso pipe que corre en un nodo queda fuera de un Export.
+
+## Compartir con un hub conectado: Share…
+
+Un flujo con una versión publicada y aprobada se puede enviar a un hub conectado con `Share…`, en la cabecera. Si no lo has publicado o la versión espera aprobación, el botón está desactivado y el motivo aparece debajo.
+
+1. El panel que abre `Share…` muestra la versión que se envía (el hash), el hub que la recibe (To) y lo que irá vacío, por grupos. Las conexiones que no permiten Send work siguen en la lista con su motivo, pero no se pueden elegir.
+2. Los lugares de los valores secretos (archivos de clave, nombres de variables de entorno, tokens), la carpeta de trabajo de los comandos, las cabeceras, los comandos y los valores de entorno escritos a mano, y los valores de consulta de las peticiones solo envían su nombre; el valor siempre va vacío. No hay nada que elegir. El código de un pipe va tal cual.
+3. Pulsa `Send to <hub>`. En la tarjeta **Shared** del flujo queda, por cada versión enviada, el estado del lado que recibe (waiting, accepted, declined, not received, refused con su motivo).
+
+Los flujos que llama un paso `flow` no van con él: `Share…` los nombra primero, y solo se ejecuta en el lado que recibe si allí hay flujos aprobados con esos nombres. Si después publicas una versión nueva y la vuelves a enviar, es una propuesta nueva. El flujo del lado que recibe no cambia siguiendo al lado que envía. En la terminal, `hubctl flow share <flujo> --to <hub>` muestra primero lo que irá vacío y, con `--yes`, lo envía.
+
+## Colocar un flujo recibido
+
+Un flujo que envía otro hub aparece en el Inbox como una fila `flow`. Aunque lo envíe otra máquina tuya con Full trust, siempre espera a una persona, y no se escribe nada en la carpeta del hub hasta que lo colocas. La fila muestra quién lo envió y por qué conexión, el flujo y la versión, si aquí hay un flujo con el mismo nombre, el número de campos que llegaron vacíos y What it runs, en el mismo orden que la aprobación de publicación. El código de un pipe se lee al desplegarlo.
+
+- **Accept**: se abre el panel **Place … with a terminal**, donde eliges cómo colocarlo.
+  - Encargárselo a una terminal de este hub: eliges la terminal adecuada y su motivo, el prompt (que puedes editar) y cómo termina (`Let me check before it's saved`, por defecto, hace que lo colocado vuelva al Inbox para que lo revises; o `Save as draft directly`, con el que la terminal lo guarda directamente como borrador), y pulsas `Send to <terminal>`. El agente de la terminal rellena los valores que llegaron vacíos para que encajen con esta máquina, y los valores secretos no se los inventa: te los pregunta. No se pueden elegir terminales de otros hubs.
+  - `Fill it in myself`: abre la pantalla de recepción y rellenas tú los campos que llegaron vacíos. Los campos que se rellenaron de antemano porque coincidía el nombre llevan la marca `check needed`. Si hay un flujo con el mismo nombre, lo colocas con otro nombre o como un borrador nuevo de ese flujo.
+- **Decline**: lo cierra sin dejar nada. Si no se decide en un día, se cierra solo.
+
+Para revisar lo que colocó una terminal, mira la tabla de la fila (qué rellenó y cómo) y elige entre `Approve`, `Send back…` (lo devuelve a la misma terminal con una nota), `Fill it in myself` y `Later`. Sea cual sea el camino, lo que se coloca es solo un borrador: tiene que pasar por la aprobación de publicación de este hub para ejecutarse, y cada paso sigue las reglas de aprobación de este hub. HighFive no responde a las propuestas de flujos.
+
+En la terminal, `hubctl flow offers` muestra las propuestas que esperan, y `offers accept <id> --map <archivo>` y `offers decline <id> --note <texto>` las deciden.

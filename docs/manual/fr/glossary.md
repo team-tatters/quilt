@@ -1,0 +1,41 @@
+---
+title: Glossaire
+description: Le sens des mots utilisés dans Quilt, comme hub, nœud, agent par défaut, pont de terminal ou HighFive.
+---
+
+# Glossaire
+
+Quilt réunit sur un hub par appareil les lieux où travaillent les agents (les nœuds) et relie les hubs entre eux. Les noms d'écrans restent en anglais dans toutes les langues, sauf les réglages et l'assistant de configuration, affichés dans la langue de l'écran. La deuxième colonne de ce tableau donne le nom anglais, qui sert aussi à chercher dans les réglages.
+
+| Terme | À l'écran | Signification |
+|---|---|---|
+| Hub | hub | Un service d'arrière-plan qui tourne à raison d'un par appareil. Il lance les sessions d'agent, transmet le travail, garde l'historique et se relie aux autres hubs |
+| Nœud | node | Un lieu où un agent travaille à l'écart du reste : un dossier sur cette machine, un conteneur, une machine virtuelle, une autre machine, un dossier de documents, un serveur en lecture seule. À l'écran, l'ensemble des nœuds s'appelle Nodes |
+| Agent par défaut | default agent | La session propre du hub, et non celle d’un nœud (`claude.main`, `codex.main`, `antigravity.main`). Il reste toujours lancé, reçoit le travail et démarre au premier message. À l'écran, il apparaît sous un nom comme `claude-1` |
+| Session | session | Une session d'agent (Claude Code · Codex · Antigravity lancé par le hub), une session shell (chaque tour est une commande et la sortie est la réponse), ou une conversation qu'une personne mène dans un terminal |
+| Console | console | L'app qui permet de voir et de piloter le hub. Les apps Mac · Linux, l'app du téléphone et le navigateur ont les mêmes écrans |
+| Appareil | device | Un écran qui voit et pilote le hub depuis ailleurs : un téléphone, un PC qui fait tourner l'app sans hub. Il se rattache avec un code de connexion |
+| Inbox | Inbox | L'endroit où arrive tout ce qui demande l'intervention d'une personne : approbations, questions, propositions, travail reçu, notifications |
+| Approbation | approval | Une personne autorise ou refuse ce qu'un agent veut faire. Elle attend dans l'Inbox |
+| Règles d’approbation | Node approval rules | Le tableau de règles qui décide allow · ask · deny pour chaque appel d'un agent |
+| Passation | handoff | Une session confie du travail à une autre session, et le destinataire la clôt avec un résultat. Avec envoyer (send) et demander (ask), c'est l'une des trois façons de transmettre du travail |
+| Pont de terminal | terminal bridge | La place sur le hub d'un agent qu'une personne a lancé dans un terminal (`term.<dossier>`). Les requêtes y passent, et c'est l'agent de ce terminal qui les lit et y répond |
+| Processus gardien | quilt-term | Le processus qui tient les terminaux de l'app. Il les fait continuer de tourner même quand l'app ou le hub redémarre |
+| HighFive | HighFive | Un mode du hub qui, pendant votre absence, répond à votre place aux approbations et aux questions, dans la portée, la liberté et le délai que vous avez fixés |
+| Tâche planifiée | Jobs | Envoie un prompt ou exécute un flux selon un calendrier ou un webhook |
+| Flux | Flows | Un graphe qui relie sous forme d’étapes des agents, des personnes, du code et des requêtes (Beta). Une version approuvée peut être partagée avec un hub relié |
+| Répartition du travail | work split | Un plan de répartition par lequel l'agent d'un terminal (le builder) divise un travail entre plusieurs terminaux. Rien ne part tant qu'une personne ne l'a pas vérifié et n'a pas appuyé sur Run |
+| Builder | builder | L'agent de terminal qui soumet le plan d'une répartition du travail |
+| Continuation | Terminal continuity | Faire passer un agent dont la conversation est pleine dans une nouvelle conversation, avec un fichier de passation. Pour un terminal, c'est une personne ou HighFive qui décide de la proposition |
+| Rappel de courrier | New hub mail | Quand la boîte aux lettres d'un terminal au repos contient du courrier, le hub tape une ligne dans le terminal pour le signaler |
+| Collection de documents | collection | Un ensemble de documents dans Documents. Un dossier désigné, ou des fichiers téléversés |
+| Modèle d'assistance | Helper model | Le modèle qui rédige les brouillons des flux, des instructions de HighFive et d'Explain. Il ne décide de rien |
+| Nœud serveur de modèles | model server | Un nœud qui contient un serveur LM Studio, Ollama ou SGLang. Les nœuds d'agent et les agents par défaut travaillent avec ses modèles au lieu d'un compte ([Modèles locaux](local-models.md)) |
+| Skills et plugins | Skills and plugins | Les plugins · marketplaces · skills installés par les agents. Seule une personne hub les changements ; les agents ne font que proposer |
+| Code de connexion | connection code | Un code à usage unique qui relie un appareil ou un hub. Il ne sert qu'une fois, dans les 10 minutes |
+| Carte de connexion | connection card | La carte qui montre un hub relié et les autorisations dans chaque sens. Elle se trouve dans `<hub> settings › Incoming: connected here` |
+| Full trust | Full trust, both ways | Une liaison de hubs où chacun ouvre les écrans et les terminaux de l'autre, et où le travail envoyé s'exécute aussitôt |
+| Send work | Send work, ask first | Une liaison de hubs où chacun ne fait que confier du travail à l'autre, et où ce travail attend que l'autre le laisse entrer |
+| Nœud en lecture seule | Read-only | Un serveur Linux qui ne fait qu'envoyer son propre environnement. Le hub n'y ouvre rien |
+| hubctl | hubctl | La commande qui pilote le hub depuis un terminal |
+| Dossier du hub | `~/.quilt` | Le dossier qui contient les réglages, les jetons et l'historique qu'utilise le hub |

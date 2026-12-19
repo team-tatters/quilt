@@ -1,0 +1,41 @@
+---
+title: Glossary
+description: What the words used in Quilt mean. Hub, node, default agent, terminal bridge, HighFive and so on.
+---
+
+# Glossary
+
+Quilt gathers the places where agents work (nodes) under one hub on each device, and connects hubs to each other. Screen names are in English in every language, except the settings and the setup wizard, which are shown in the screen's language. Each term below is the word you see on screen.
+
+| Term | Meaning |
+|---|---|
+| hub | The background service on a device, together with its nodes and its default agent. It starts agent sessions, hands off work, keeps records, and connects to other hubs. One runs on each device, and several on one machine also work |
+| node | A place where an agent works apart from everything else: a folder on this machine, a container, a virtual machine, another machine, a folder of documents, or a read-only server. On screen, the group of nodes is Nodes |
+| default agent | The hub's own session rather than a node's (`claude.main`, `codex.main`, `antigravity.main`). It is always up and receives work, and starts on the first message. On screen it shows by a name such as `claude-1` |
+| session | An agent session (Claude Code · Codex · Antigravity run by the hub), a shell session (a turn is a command and the output is the answer), or a conversation a person uses in a terminal |
+| console | The app for seeing and working the hub. The Mac · Linux app, the phone app and the browser have the same screens |
+| device | A screen for seeing and working the hub from elsewhere: a phone, or a PC running only the app with no hub. It attaches with a connection code |
+| Inbox | Where everything that needs a person's hand gathers: approvals, questions, proposals, work handed to you, and notices |
+| approval | A person allowing or refusing what an agent wants to do. It waits in the Inbox |
+| Approval rules | The table of rules that sets allow · ask · deny for each agent call |
+| handoff | A session handing work to another session. The receiver closes it with a result. Together with send and ask, it is one of the three ways to pass work |
+| terminal bridge | Where an agent a person started in a terminal is attached to the hub (`term.<folder>`). Requests pass through it; the agent in that terminal is what reads and answers them |
+| quilt-term | The keeper process that holds the terminals in the app. It keeps terminals running when the app or the hub restarts |
+| HighFive | The hub's mode that answers approvals and questions for you while you are away, within the scope · freedom · time you set |
+| Jobs | Sending a prompt or running a flow on a set schedule or webhook |
+| Flows | A graph that joins agents · people · code · requests as steps (Beta). An approved version can be shared with connected hubs |
+| work split | A plan in which an agent in a terminal (the builder) splits work across several terminals. It goes out only when a person checks it and presses Run |
+| builder | The agent in a terminal that puts up a work split plan |
+| Terminal continuity | Moving an agent whose conversation is full into a new conversation, together with a handoff file. For terminals, a person or HighFive decides on the proposal |
+| New hub mail | The hub typing one line into an idle terminal to let it know there is mail in its mailbox (the mail nudge) |
+| collection | A collection of documents in Documents. Either a folder you point at or files you upload |
+| Helper model | The model that drafts flows, HighFive guidance and Explain. It decides nothing |
+| Model server node | A node that holds one LM Studio, Ollama or SGLang server. Agent nodes and default agents work with its models instead of an account ([Local models](local-models.md)) |
+| Skills and plugins | The plugins · marketplaces · skills agents have installed. Only a person applies changes; agents only propose |
+| connection code | A one-time code that connects a device or a hub. It can be used only once, within 10 minutes |
+| connection card | The card that shows a connected hub and the permissions in each direction. It is in `<appliqué> settings › Incoming: connected here` |
+| Full trust, both ways | A hub connection where each side opens the other's screens and terminals, and work sent runs at once |
+| Send work, ask first | A hub connection where each side only passes work, and that work waits until the other side lets it in |
+| Read-only | A Linux server that only sends its own environment. The hub opens nothing on it |
+| hubctl | The command for working the hub from a terminal |
+| `~/.quilt` | The hub's home folder, holding the settings, tokens and records the hub uses |

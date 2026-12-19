@@ -1,0 +1,147 @@
+---
+title: Terminaux
+description: "Des terminaux ouverts dans l'app, qui continuent de tourner une fois fermés : icônes et indicateurs d'état, barre de touches du téléphone, et pont de terminal qui rattache au hub l'agent d'un terminal."
+---
+
+# Terminaux
+
+**Terminals**, dans la barre latérale, ouvre dans la console un terminal sur la machine où tourne le hub. Ce terminal est tenu par un processus gardien (`quilt-term`) qui tourne indépendamment du hub : fermer l'onglet, quitter l'app ou relancer le hub laisse le programme qu'il contient tourner. Quand vous le rouvrez, l'écran de tout ce qui s'est passé entre-temps revient. Seul un redémarrage de la machine y met fin. Un agent lancé dans un terminal se rattache au hub comme **pont de terminal** et échange du travail avec les autres sessions.
+
+## Ouvrir un terminal
+
+1. Appuyez sur le `+` de Terminals dans la barre latérale : le panneau new terminal s'ouvre.
+2. Choisissez le **dossier**. Choisissez-le dans l'arborescence de la machine où tourne le hub, ou tapez `~/…` dans la ligne du chemin. Les dossiers récents et les nœuds dossier de cette machine apparaissent en haut comme raccourcis.
+3. Dans **what to run**, choisissez ce qu'il faut lancer : Shell, Claude Code, Codex ou Antigravity. Un agent absent de cette machine est désactivé avec `not found on <nom du hub>`. La ligne du dessous permet de modifier les arguments de lancement (par exemple `claude --resume`).
+4. Appuyez sur `open terminal` : le terminal s'ouvre dans un onglet.
+
+Même lancé avec une ligne de commande, il tourne dans un shell de connexion : le PATH est donc le même que dans votre terminal habituel, et le shell reste quand vous quittez l'agent. `new terminal` dans la palette de commandes (⌘K) ouvre le même panneau, et `new shell in home` ouvre un shell dans le dossier personnel sans rien demander.
+
+![Ouvrir un nouveau terminal : choisissez un dossier de la machine où tourne le hub, puis ce qui doit y tourner (shell, Claude Code, Codex, Antigravity).](/captures/topic-new-checked.webp)
+
+## Il continue de tourner une fois fermé
+
+Fermer un onglet, c'est seulement en détacher l'écran. Le terminal reste dans la liste de la barre latérale ; appuyez dessus pour vous y rattacher, et l'écran actuel ainsi que la sortie précédente (5 000 lignes par défaut) reviennent. Plusieurs écrans (le Mac et le téléphone) peuvent être rattachés au même terminal, et ce que vous tapez d'un côté s'affiche aussitôt de l'autre.
+
+Il y a deux façons de mettre fin à un terminal. Quand le programme qu'il contient se termine (`exit` dans le shell), il disparaît de lui-même de la liste. Ou bien, appuyez sur `close terminal` dans le panneau Name and icon qu'ouvre le `…` de sa ligne : le programme est arrêté et le terminal fermé (une confirmation vous est demandée une fois).
+
+## Icônes et indicateurs d'état
+
+C'est là que vous repérez, parmi plusieurs terminaux ouverts, ceux où c'est votre tour. Les onglets et les lignes de la barre latérale montrent la même chose. L'**icône** devant le nom indique ce qui tourne (le symbole de Claude Code, Codex ou Antigravity, sinon une icône de terminal), et l'**indicateur** après le nom indique ce qui s'est passé.
+
+| Indicateur | Nom | Signification |
+|---|---|---|
+| Anneau qui tourne | working | En train de travailler |
+| Point plein | needs you | C'est votre tour. Ce qui travaillait s'est arrêté et vous n'avez pas regardé depuis, ou le pont de ce terminal a des éléments non lus |
+| Anneau vide (couleur d'accent) | new output | Une courte sortie ou une sonnerie a eu lieu depuis que vous avez regardé |
+| Anneau vide (couleur atténuée) | ended | Le programme s'est terminé normalement |
+| Anneau vide (couleur d'erreur) | ended with an error | Terminé avec un code différent de 0. Le code figure dans l'infobulle |
+
+Un onglet en needs you ou new output passe à la couleur d'accent, et revient à la normale quand vous le mettez au premier plan. Ce que vous avez vu est mémorisé séparément pour chaque console.
+
+**Quelle part de la conversation est utilisée.** Pour un terminal où tourne Claude Code · Codex · Antigravity, la part de la conversation déjà utilisée s'affiche devant l'indicateur, en chiffre et en courte barre (onglet, en-tête du panneau). À partir de 80 %, elle passe à la couleur d'avertissement. Sur la ligne de la barre latérale, c'est à la place un petit anneau : l'arc est le remplissage de la conversation, vert sous 60 %, couleur d'avertissement dès 60 % et couleur d'erreur dès 80 %, et les chiffres sont dans son infobulle. La ligne de l'agent par défaut montre sa session, celle d’un nœud sa session la plus remplie, et une ligne sans valeur lue n'a pas d'anneau. L'infobulle dit où et quand la valeur a été lue ; si aucune valeur n'a été lue ou si elle date de plus de 5 minutes, un tiret et la raison s'affichent à la place de 0 %. C'est d'après ce pourcentage que la continuation ci-dessous est proposée.
+
+**Changer le nom et l'icône.** Faites un clic droit sur un onglet ou une ligne, ou appuyez sur le `…` de la ligne : le panneau **Name and icon** s'ouvre. Saisissez un nom, choisissez une icône dans la grille ou mettez un seul caractère (un emoji fonctionne aussi) dans Or type, puis appuyez sur `Save`. C'est utile pour distinguer plusieurs terminaux ouverts dans le même dossier. Si vous videz les deux et enregistrez, la valeur automatique revient. Les modifications sont enregistrées sur le hub et sont identiques sur les autres appareils.
+
+**Changer le dessin des icônes.** Les icônes de la grille sont des fichiers SVG placés dans `console/src/assets/terminal-icons/` du dépôt. Remplacez un fichier par un autre du même nom ou ajoutez-en un nouveau, puis recompilez la console. Trois règles : un fichier SVG, avec `viewBox="0 0 24 24"`, et un nom de fichier de 2 à 32 caractères en lettres minuscules non accentuées, chiffres et traits d'union. Dessiné avec `currentColor`, il prend la couleur du texte qui l'entoure. Cela concerne les personnes qui compilent l'app elles-mêmes ; les autres se contentent de choisir dans Name and icon.
+
+## L'apparence du terminal
+
+Le thème, la police, la taille de police (8 à 32) et les marges (0 à 40) se choisissent dans `<hub> settings › Terminal look` (partie General). Ces réglages restent sur le hub : le Mac et le téléphone rattachés à ce hub voient donc la même apparence. Il y a six thèmes de base (Quilt, Catppuccin Frappe · Mocha · Latte, TokyoNight, GitHub Light Default), et vous pouvez ajouter votre propre thème en collant un texte au format de thème Ghostty dans add a theme. Une police ne s'affiche que si elle est installée sur l'appareil. La taille de texte choisie ici est la valeur par défaut que voient tous les appareils de ce hub ; pour qu'elle diffère sur un seul appareil, choisissez text size dans `This device › Copy and paste` sur cet appareil (vide, elle suit cette taille). La copie, le collage et les liens sont propres à chaque appareil : la dernière ligne de Terminal look y mène donc, et la dernière ligne de Terminal links ramène à Terminal look.
+
+## Cliquer sur les chemins et les URL
+
+Les URL et les chemins de fichiers et de dossiers affichés dans le terminal sont soulignés et cliquables. Une URL s'ouvre dans le navigateur ou se copie ; un fichier s'ouvre avec l'app par défaut, s'affiche dans le Finder ou voit son chemin copié ; un dossier s'ouvre dans le Finder ou ouvre un nouveau terminal à cet endroit. Avec ⌘ enfoncé, l'action par défaut s'exécute directement, sans panneau. L'action par défaut se choisit dans `This device › Terminal links`. Un fichier exécutable n'est jamais ouvert, quel que soit votre choix : il est seulement affiché dans le Finder.
+
+![Un terminal gardé par le hub. Cliquer sur un chemin de la sortie ouvre le dossier, ouvre un nouveau terminal à cet endroit ou copie le chemin.](/captures/terminal-link-folder.webp)
+
+**Insérer un fichier sous forme de chemin (app de bureau).** Faites glisser un fichier du Finder dans le terminal, ou collez un fichier copié avec Cmd+V : son chemin est saisi. Si le presse-papiers ne contient qu'une image, comme une capture d'écran, elle est enregistrée en PNG et son chemin est saisi. C'est utile pour montrer un écran à un agent. Si vous le déposez dans le terminal d'une autre machine, le fichier est envoyé vers cette machine et le chemin reçu est saisi ([Envoyer des fichiers](files.md)).
+
+**Copier.** Sur Mac, Cmd+C copie le texte sélectionné ; sous Linux · Windows, c'est Ctrl+Shift+C. Ctrl+C appartient toujours au terminal. Le menu du clic droit contient Copy, Copy as shown, Paste, Select All et Clear. Ce qu'un programme du terminal copie de lui-même (OSC 52, par exemple le texte sélectionné à la souris dans l'écran de Claude Code, ou tmux · vim au-delà de ssh) arrive aussi dans le presse-papiers si c'est le terminal où vous venez de cliquer ou de taper. La copie dès la sélection s'active dans `This device › Copy and paste` (désactivée au départ).
+
+## Lignes enregistrées
+
+Les lignes que vous tapez souvent peuvent être enregistrées sur le hub, et servent alors sur tous les écrans rattachés à ce hub. Dans le panneau de nouveau terminal, choisissez-en une comme ce qu'il faut lancer ; dans un terminal ouvert, insérez-la depuis commands. Pour chaque ligne, vous décidez si Entrée est aussi envoyée, et vous les modifiez dans edit saved lines…. Jusqu'à 50 lignes.
+
+## Sur le téléphone
+
+À la largeur d'un téléphone, une **barre de touches** apparaît sous le terminal. Elle contient le crayon (champ de saisie), le trombone (joindre un fichier), Esc, Tab, ⇧Tab, Ctrl et les flèches ; en la faisant glisser sur le côté, `/ - | ~` apparaissent. Le bouton à l'extrémité droite déplie les lignes enregistrées, l'agent (liste des commandes slash), le shell, vim et les touches F.
+
+- Le **crayon** ouvre un champ de saisie ordinaire au-dessus de la barre. Écrivez-y le texte qui demande une composition, comme le coréen, ou un texte long, puis appuyez sur `insert` (insérer seulement) ou `send ↵` (insérer puis Entrée).
+- Le **trombone** téléverse une photo ou un fichier sur la machine du hub et insère son chemin dans la ligne de saisie. Jusqu'à 25 Mo par fichier, supprimé au bout d'un jour.
+- Appuyez longuement pour sélectionner du texte, puis appuyez sur Copy. Copy recolle les lignes coupées par la largeur de l'écran ; si vous voulez le texte exactement tel qu'il s'affiche, utilisez Copy as shown.
+
+![Écrire dans un terminal sur le téléphone. Les touches absentes du clavier du téléphone sont dans la barre de touches en bas.](/captures/android-phone-terminal-write-412.webp)
+
+Les autres appareils (téléphone, console d'un autre PC) doivent recevoir une autorisation pour utiliser les terminaux de cette machine. Sur la machine du hub, activez machine terminals pour cet appareil dans `<hub> settings › Incoming: connected here`. Ces terminaux sont des shells hors de tout nœud, c'est-à-dire la machine elle-même : ne les accordez qu'aux appareils de confiance. Pour les détails, voyez [Téléphone et appareils](phone.md).
+
+## Rattacher au hub l'agent d'un terminal
+
+Les Claude Code et Codex que vous lancez comme d'habitude dans un terminal peuvent être rattachés au hub. Il suffit de le configurer une fois, avec l'assistant `Connect agents` ([Premiers pas](getting-started.md)) ou avec une commande dans le terminal.
+
+```bash
+hubctl mcp install          # Claude Code et Codex de cette machine (claude ou codex pour un seul)
+hubctl mcp remove           # annuler
+```
+
+Ensuite, quand vous lancez un agent dans un terminal, ce terminal se rattache au hub comme session `term.<nom du dossier>`. C'est ce qu'on appelle un **pont de terminal**. Ce qui est envoyé au pont attend dans la boîte aux lettres de cette session que l'agent du terminal vienne le lire. Si l'agent est au repos sans regarder son courrier, le hub tape une ligne dans le terminal pour le prévenir (voir le rappel de courrier plus bas).
+
+- **Recevoir.** Ce que vous envoyez depuis l'app, les questions et les tâches des autres sessions attendent sur le pont. L'agent les lit avec `hub_inbox` et répond avec `hub_reply`.
+- **Demander.** Quand l'agent appelle `hub_send` avec ask et wait, la réponse revient dans le même appel.
+- **Noms approximatifs.** Vous pouvez dire par exemple « trouve hello.txt dans le nœud dev de l'app Quilt ». Le hub indique à l'agent les nœuds, les collections de documents et les hubs reliés, et si un nom ne correspond qu'à un seul, il est accepté.
+- **Réveil immédiat (Claude Code seulement).** Lancé avec `claude --dangerously-load-development-channels server:quilt`, un tour commence dès qu'un envoi arrive. Sinon, l'envoi attend que l'agent regarde sa boîte aux lettres, ou que le rappel de courrier du hub tape sa ligne.
+
+### L'écran Terminal bridges
+
+Dès qu'il existe au moins un pont, une ligne **Terminal bridges** apparaît sous Terminals dans la barre latérale. Appuyez dessus : à gauche, un tableau avec une ligne par pont (dossier, agent, terminal concerné, état here · away · left, nombre de non-lus) ; à droite, l'historique de ce qui est passé par le pont choisi. Les lignes entrantes de l'historique indiquent leur état avec `waiting · not read`, `read 14:02` ou `answered`.
+
+- **Send a message** envoie un message à ce pont.
+- **Go to terminal** vous amène au terminal, si c'est Quilt qui l'a ouvert.
+- **Forget** retire du hub un pont qui est parti. Un pont parti sans rien de non lu disparaît de lui-même au bout de 7 jours.
+
+![L'écran Terminal bridges : une ligne par agent lancé dans un terminal (état et nombre de non-lus), et l'historique de ce qui est passé par le pont choisi. Les chemins de dossier sont masqués.](/captures/guide/terminals.webp)
+
+Un terminal rattaché suit les mêmes règles que les autres sessions du hub. Une commande qui n'est pas de la lecture (`hub_exec`) passe par les règles d’approbation et le consentement d'une personne.
+
+## Continuation : Terminal continuity
+
+Les Claude Code · Codex · Antigravity que vous avez lancés dans un terminal peuvent eux aussi passer dans une nouvelle conversation quand la leur est pleine. Le hub propose, et une personne (ou HighFive) choisit. Le renouvellement des sessions que lance le hub (70 %) est une chose distincte ([HighFive et Jobs](highfive.md)).
+
+1. **Proposition.** Quand la conversation dépasse 80 % et que le terminal est au repos (ni sortie ni frappe pendant 20 secondes), une ligne « <nom> is at N% and idle » (pastille `handoff`) apparaît dans Needs you de l'Inbox, et une notification part. Elle n'apparaît qu'une fois par conversation ; si le pourcentage monte, seul le chiffre change.
+2. **Décider.** `Hand off now` procède, `Not now` ne redemande pas avant que cette conversation atteigne 90 %, et `Later` ne fait que mettre la ligne de côté. Sans réponse dans les 10 minutes et si HighFive est activé, HighFive décide. Tant que vous êtes devant la console, ce compte à rebours s'arrête.
+3. **Le passage.** Le hub avance d'un pas chaque fois que le terminal est au repos : il demande d'écrire un fichier de passation ; une fois le fichier créé, il tape la commande de nouvelle conversation (`/clear` pour Claude Code · Antigravity, `/new` pour Codex), puis demande de lire ce fichier et de continuer. Une bande sous l'en-tête du panneau montre les trois pas et `Stop`.
+4. **Quand il s'arrête.** Si vous tapez entre-temps, il s'arrête (`Resume`, `Cancel handoff`) ; si le fichier n'apparaît pas dans les 3 minutes, il s'arrête sans changer de conversation. Il ne traite qu'un terminal à la fois, et ne fait rien pendant que les tours automatiques sont suspendus par la limite d'utilisation.
+
+**Réglages.** Dans `<hub> settings › Terminal continuity`, réglez `Propose at` (80 % par défaut, désactivable), `Wait for an answer` (10 minutes par défaut, ensuite HighFive s'il est activé), `While you type` (s'arrête quand quelqu'un tape, ne peut pas être désactivé) et `New hub mail` (le rappel de courrier ci-dessous). **Signals** indique où le pourcentage est lu : chaque agent d'un terminal dit à Quilt à quel point sa conversation est remplie, et c'est ce chiffre qui déclenche la proposition ci-dessus. Regardez ici quand un terminal plein ne reçoit jamais de proposition. Claude Code et Antigravity le signalent par leur ligne d'état : il faut donc faire `Install` ici. Avant le changement, l'avant et l'après du statusLine du fichier de réglages s'affichent ; la sortie de la ligne d'état d'origine reste visible, et `Remove` rétablit la commande d'origine telle quelle. Pour Codex, il n'y a rien à installer : le hub lit l'historique de ce terminal.
+
+### Autorisations et questions
+
+Quand Claude Code dans un terminal demande une autorisation ou vous pose une question, et que vous êtes devant une console (utilisée dans les 5 dernières minutes) ou venez de taper dans ce terminal (dans les 2 minutes), il demande dans le terminal comme avant. Quand personne n’est là, la demande attend dans l’Inbox, et votre réponse depuis une console ou un téléphone revient à l’agent. Une autorisation a `Allow` et `Deny` ; une question a ses choix et une case pour vos propres mots, et plusieurs questions se répondent dans un seul élément. Sans réponse en 5 minutes, HighFive décide s’il est activé ; sinon la demande attend jusqu’à 10 minutes et le terminal redemande. Codex ne transmet que les autorisations ; Antigravity ne transmet rien. Faites `Install` par agent dans `<hub> settings › Terminal continuity › Permissions & questions`. Les hooks du fichier de réglages sont d’abord montrés avant et après, vos propres hooks restent, et `Remove` ne retire que ce que Quilt a mis. Hub arrêté, le hook ne fait rien et le terminal demande.
+
+### Rappel de courrier
+
+Quand la boîte aux lettres du pont contient du courrier pas encore signalé et que le terminal est au repos (ni sortie ni frappe pendant 20 secondes), le hub tape une ligne dans ce terminal et appuie sur Entrée : `[Quilt] N new messages wait in your hub mailbox — read it with hub_inbox and handle it (answer each with hub_reply).` Il ne tape rien pour un agent qui ouvre lui-même un tour à l'arrivée du courrier, comme un Claude Code lancé avec le réveil immédiat. Il ne prévient jamais deux fois pour le même courrier, et passe son tour si vous êtes en train de taper dans ce terminal. Désactivez-le avec `New hub mail` dans `<hub> settings › Terminal continuity`.
+
+## Changer de compte
+
+Quand l'agent d'un terminal (Claude Code ou Codex) a un groupe de comptes avec deux comptes ou plus, une étiquette de compte apparaît dans l'en-tête du terminal. Appuyez dessus pour voir les comptes du groupe avec leur usage sur 5 heures et sur 7 jours ; le compte actuel et un compte arrivé à sa limite ne peuvent pas être choisis. Choisissez-en un : il montre d'abord ce qui va changer (le terminal, le compte d'après, la conversation), et ne change que si vous appuyez sur `Switch`. `Cancel` ne change rien.
+
+- Si l'agent tournait dans un shell, Quilt tape `/exit`, relance l'agent avec ce compte dans le même terminal et, une fois l'invite revenue, tape une phrase pour qu'il continue. Un terminal qui a ouvert l'agent directement, sans shell, continue dans un nouveau terminal dans le même dossier.
+- Si vous tapez pendant le changement, il s'arrête là.
+- Seul un terminal où Claude Code ou Codex tourne au premier plan et qui est relié au hub peut changer de compte. Un terminal avec seulement un shell, ou un autre programme, dit pourquoi en une ligne.
+- À une limite, Quilt ne passe pas tout seul à un autre compte du même agent. L'Inbox vous prévient et propose d'attendre ou de confier le travail à un autre agent (voir la section sur plusieurs comptes dans [Nœuds](pieces.md)). Les changements sont inscrits dans Account switches, sur la page Continuity des réglages.
+
+## Ce qui ne fonctionne pas
+
+- Si la machine redémarre, les terminaux et les programmes qu'ils contiennent disparaissent.
+- Les terminaux des nœuds (serveurs distants, conteneurs) ne sont pas conservés.
+- Un hub Windows n'a pas cette fonction. Sous Linux, elle est incluse dans la version, mais aucun essai n'a été enregistré.
+- La ligne entière est visible dans le `ps` de la machine : n'y mettez pas de secrets.
+
+
+## HUD intégré : Built-in HUD
+
+`hub-mcp --statusline` embarque un moteur de rendu Go sans dépendance externe. Les barres d'état de Claude Code et Antigravity restent synchronisées avec `TerminalHead` dans la console en un seul aller-retour `terminal_context` (modèle, contexte, compte, quota 5h/7j, courrier, approbations et HighFive).
+
+- **Trois modes** : `Built-in` (par défaut en Go, en conservant la commande existante pour une restauration à l'octet près via `Remove`), `Fallback` (exécute votre commande avec un délai de 1,5 s puis bascule sur le HUD intégré en cas d'échec ou de sortie vide) et `Wrap existing`.
+- **Disposition et options** : Configurez `Two lines`, `Compact` ou `Auto` (<96 colonnes sur une ligne) ainsi que chaque segment (coût et lignes modifiées désactivés par défaut) dans `<hub> settings › Built-in HUD` ou via `hubctl hud status|preview|set`. Les budgets non bloquants (200 ms hub, 80 ms Git) et `~/.quilt/hud-cache.json` garantissent que la TUI ne se fige jamais.
+- **Outil MCP (`hub_hud_status`)** : Codex et les autres clients MCP peuvent interroger le même HUD intégré via `hub_hud_status`.

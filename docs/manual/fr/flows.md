@@ -1,0 +1,128 @@
+---
+title: Flux et partage de flux
+description: "Les flux (Beta), qui relient sous forme d’étapes des agents · des personnes · du code · des commandes · des requêtes. Comment les dessiner, les essayer, les publier et les exécuter, et comment partager et recevoir des flux avec des hubs reliés."
+---
+
+# Flux et partage de flux
+
+Un **flux** (Beta) est un graphe d'étapes que le hub exécute l'une après l'autre. Vous y placez sous forme d’étapes les agents des nœuds, des personnes, du code court (pipe), des commandes, des requêtes HTTP · WebSocket, des conditions (if) et des classements (classify), et vous les reliez par des chemins. Un brouillon s'essaie avec un essai ; une fois publié et approuvé dans l'Inbox, une personne ou une [tâche planifiée](highfive.md) l'exécute. Une version approuvée peut être partagée avec un hub relié. Le format de définition est en bêta et peut changer.
+
+## À quoi servent les flux
+
+Utilisez un flux quand un travail passe chaque fois par les mêmes étapes : vous le dessinez une fois et le hub le répète. Ce que vous disiez à un agent étape par étape devient une définition, et avant une étape irréversible le hub vous demande.
+
+**Bien adaptés**
+
+- **Travail répété dans un ordre fixe** — les mêmes étapes chaque fois : choisir ce qui a changé, le confier à un agent, le faire vérifier par une machine, l'approuver vous-même, puis l'enregistrer à l'extérieur.
+- **Séparer jugement, exécution et décision** — des agents seulement là où il faut lire et juger, leurs résultats vérifiés par un pipe ou une commande, et une étape de personne avant toute écriture.
+- **Beaucoup d'éléments** — des dizaines d'écrans, plusieurs exécutions d'une mesure : le même travail pour chaque élément. Une étape `flow` en exécute autant à la fois que demandé et rassemble les résultats (voir Exécuter un autre flux pour chaque élément, plus bas).
+- **Travail qui tourne pendant votre absence** — tâches régulières lancées par un calendrier ou un webhook. S'il doit aller jusqu'au bout, n'y mettez pas d'étape de personne.
+- **Une petite API** — recevoir une requête, passer par quelques étapes et répondre, avec `/api/<flux>` et une étape `respond`.
+- **La même procédure sur une autre machine** — envoyez-la avec `Share…` ; le destinataire la complète pour sa machine.
+
+**Peu adaptés**
+
+- Un travail ponctuel — le dire directement à un agent est plus rapide.
+- Une exploration dont la prochaine étape ne se connaît pas d'avance (débogage, réflexion de conception) — une session d'agent convient mieux.
+- Exécuter des branches différentes en même temps dans une exécution et faire passer des choses entre elles — non pris en charge. On n'exécute à la fois qu'élément par élément.
+- Un travail qui ne supporte pas que le format de définition change — il est encore en bêta.
+
+| Exemple | Comment le dessiner |
+|---|---|
+| QA à chaque version | lire le commit déployé → choisir les écrans modifiés (pipe) → pour chaque écran, un agent qui extrait et un test navigateur (étape `flow`) → un agent qui juge → la personne approuve → enregistrer dans le suivi des défauts (`http`) |
+| Exécuter une mesure plusieurs fois pour comparer | plusieurs exécutions de la même configuration à la fois avec une étape `flow` (exécuter → noter) → un pipe qui rassemble → la personne relit |
+| Recommencer jusqu'à ce qu'un texte se lise bien | rédiger → vérifier → un `if` choisit corriger · terminé · encore (l'exemple de Votre premier flux, plus bas) |
+| Revue de PR | lancé par une tâche webhook → un agent relit → `classify` fixe le risque → élevé vers une personne, faible vers un commentaire via `http` |
+
+## Votre premier flux
+
+Quand il n’y a aucun flux, l’écran Flows montre un exemple. La personne rédige un texte (generate) et le vérifie (check), et un `if` (route) choisit la suite : par repair puis retour à la vérification s’il peut être corrigé, vers done s’il se lit bien ou a été essayé trop souvent, sinon retour au début. Les noms des chemins sont sous l’étape, et les chemins qui remontent passent sur le côté des étapes. L’exemple ne peut être ni déplacé ni modifié.
+
+![L’écran Flows sans flux : sous l’explication, le flux d’exemple release-note-check avec les étiquettes de ses chemins et les chemins qui remontent sur le côté, et dessous Start from this, New flow… et Blank flow.](/captures/guide/flows-intro.webp)
+
+- **Start from this** — fait de l’exemple, tel quel, un brouillon sur ce hub et ouvre l’éditeur. Ses phrases arrivent dans la langue de l’écran.
+- **New flow…** · **Blank flow** — partez de vos propres mots ou d’un canevas vide, comme dans Dessiner ci-dessous.
+
+## Dessiner
+
+La ligne **Flows** du bloc du hub, dans la barre latérale, ouvre l'écran Flows. S'il n'y a pas encore de flux, vous commencez de l'une de ces deux façons.
+
+- **New flow…** — écrivez en langage courant ce que vous voulez faire : le [modèle d'assistance](highfive.md) dessine un brouillon sur le canevas. Les étapes sont Find → Choose → Changes → Check. Seuls les noms des nœuds et des sessions partent vers l'assistant avec votre texte ; les secrets et les jetons ne sont pas envoyés. Sans modèle d'assistance, vous partez d'un canevas vide.
+- **new flow** — donnez seulement un nom et dessinez vous-même sur un canevas vide.
+
+Le bouton d'ajout d'étape du canevas ouvre les types d'étapes.
+
+| Groupe | Étapes |
+|---|---|
+| work | `agent` (un tour envoyé à l'agent d’un nœud), `person` (une question posée à une personne, qui répond dans l'Inbox), `ask` (un prompt envoyé à un modèle ; sa réponse passe à l'étape suivante — [Modèles locaux](local-models.md)), `flow` (un autre flux, une fois ou pour chaque élément d'une liste — la section plus bas) |
+| code | `pipe` (exécute un pipe de ce hub sur ce qui arrive), `command` (une commande qui tourne sur le hub ou sur un nœud) |
+| network | `http`, `ws` (envoyer, rassembler ce qui arrive, demander et attendre), `respond` (la réponse à la requête qui a lancé l'exécution) |
+| decide | `if` (choisir un chemin selon une condition), `classify` (un modèle range ce qui arrive dans des catégories) |
+
+L’étape choisie se modifie dans le panneau de droite. `Save` écrit le brouillon sur le hub.
+
+## Essayer, publier, exécuter
+
+- **Test run** — exécute le brouillon tel qu'il est. Toutes les commandes sont soumises à une personne.
+- **Publish** — compile le brouillon et place dans l'Inbox une approbation de publication. Une fois approuvé, l'en-tête porte `published` et l'empreinte (hash) de la version.
+- **Run** — exécute la version publiée approuvée. Pour l'exécuter selon un calendrier ou un webhook, utilisez run a flow dans `<hub> settings › Jobs` ([HighFive et Jobs](highfive.md)).
+- **Export** — exporte la version approuvée sous forme d'exécutable qui tourne sans Quilt.
+
+Choisissez une exécution dans la liste du bas : le canevas montre le chemin qu'elle a suivi et où elle en est. Chaque étape passe par les règles d’approbation de son nœud. HighFive ne répond pas à votre place à la publication d'un flux, ni aux questions et aux commandes de ses étapes. Un flux qui doit aller jusqu'au bout pendant votre absence ne doit donc pas contenir d'étape humaine.
+
+## Exécuter un autre flux pour chaque élément : l’étape flow
+
+Une étape `flow` exécute un autre flux de ce hub (un sous-flux). Quand une étape précédente transmet une liste, elle l'exécute une fois par élément, autant à la fois que demandé, et quand tous ont fini elle transmet les résultats à l'étape suivante, dans l'ordre des éléments. Redessiner 94 écrans un par un, ou noter de nombreuses exécutions côte à côte, tient en une étape.
+
+Ce que vous choisissez dans l'inspecteur :
+
+| Champ | Ce que c'est |
+|---|---|
+| flow | Le flux qu'il exécute. Sa version approuvée s'affiche à côté, et `Open` ouvre ce flux. Un flux ne peut pas s'exécuter lui-même |
+| each | L'emplacement qui contient la liste (`{{input.items}}`, le `{{out.screens}}` d'un agent précédent). Vide, il s'exécute une fois. Jusqu'à 500 éléments par étape |
+| input of each run | L'entrée de chaque exécution, en lignes clé = valeur. Les pastilles `{{item}}` · `{{index}}` insèrent l'élément et son numéro. Vide, l'entrée est l'élément lui-même |
+| at once | Combien d'exécutions à la fois, de 1 à la limite de ce hub |
+| when one fails | `Stop all` (plus aucune ne démarre, celles en cours s'arrêtent et cette étape échoue) ou `Go on` (toutes s'exécutent et les échecs figurent dans le résultat) |
+
+- L'étape suivante reçoit `{ items, done, failed, stopped, results }` ; `results` contient la dernière sortie de chaque enfant dans l'ordre des éléments. Pour prendre un autre chemin quand certains ont échoué, placez un `if` après et regardez `out.failed`. Un résultat de plus de 1MB ne garde que l'id de l'exécution au lieu de la sortie.
+- Les étapes d'un enfant suivent les règles d’approbation et les approbations du flux enfant ; l'approbation du parent ne les remplace pas. Les agents des exécutions simultanées se partagent les limites de leur abonnement.
+- **Test run** exécute les brouillons des enfants comme essais. **Publish** fige dans la version publiée du parent la version de l'enfant approuvée à ce moment, et le What it runs de l'approbation de publication montre les flux appelés et leurs versions sous `Flows it calls`. La publication est refusée tant qu'un enfant n'a pas de version approuvée.
+- Un flux qui s'appelle lui-même, une boucle d'appels qui revient et des appels de plus de 3 niveaux sont refusés à l'enregistrement, et la liste des problèmes donne la même raison.
+- Choisissez une exécution : l'en-tête de l'étape et la liste des exécutions montrent `37 of 94 · 2 failed`, avec en dessous, pour chaque étape, un tableau des exécutions enfants (numéro · élément · état · durée). `failed only` ne garde que les échecs ; une ligne ouvre cette exécution enfant sur le canevas, et `← <parent> run <id>, item N` dans son en-tête permet de revenir.
+- Les questions et commandes des enfants d'une même exécution parente se regroupent dans l'Inbox en une ligne, `<flux parent> · N questions`, qui s'ouvre d'un clic.
+- Arrêter le parent, ou atteindre sa limite de temps, arrête les enfants en cours. Au redémarrage du hub, il reprend à partir des éléments pas encore lancés. Une étape `flow` ne peut pas être exportée avec Export.
+
+Les deux limites se trouvent dans `<hub> settings › Flows` : celle d'une étape (16 si vide) et celle de tout le hub (32 si vide). Les exécutions au-delà attendent une place, et leur étape le signale. Dans le terminal, `hubctl flow runs` affiche la même ligne et `hubctl flow children <run> [--failed]` le tableau des enfants.
+
+## Sur une machine neuve à chaque exécution : fresh
+
+Une étape qui tourne dans un nœud (une étape agent, une étape command qui tourne `in a node`, une étape pipe dont le lieu est un nœud) affiche **A fresh copy for each run** dans l’inspecteur quand ce nœud est un modèle. Activez-le : chaque exécution reçoit sa propre copie du nœud, partagée par ses étapes fresh. Deux exécutions simultanées ont deux machines, leurs fichiers ne se mélangent donc jamais ; les enfants d’un sous-flux (étape flow) sont aussi des exécutions, chaque élément a donc sa copie.
+
+- L’approbation de publication montre dans What it runs une ligne `Fresh machines` : quels modèles sont copiés, et combien au plus à la fois.
+- La copie d’une exécution réussie est supprimée aussitôt ; celle d’une exécution échouée est gardée 24 heures pour que vous puissiez regarder dedans (→ Template dans [Nœuds](pieces.md)).
+- Une étape marquée fresh sur un nœud qui n’est pas un modèle tourne sur le nœud lui-même, et le résumé de publication le dit.
+
+**Un pipe dans un nœud.** Choisissez `a node` comme lieu d’une étape pipe et désignez le nœud : le pipe est construit et exécuté dans ce nœud avec ses propres outils (un venv pour python, node_modules pour node, go build pour go). La même version n’est pas reconstruite. S’il manque le runtime dans le nœud, l’étape échoue avec par exemple `python3 is not in piece <nœud>`. Une étape pipe qui tourne dans un nœud est laissée hors d’un Export.
+
+## Partager avec un hub relié : Share…
+
+Un flux qui a une version publiée approuvée peut être envoyé à un hub relié avec `Share…`, en tête. Si la version n'est pas publiée ou attend encore son approbation, le bouton est désactivé et la raison s'affiche en dessous.
+
+1. Le panneau qu'ouvre `Share…` montre la version à envoyer (son empreinte), le hub destinataire (To), et ce qui partira vide, groupe par groupe. Les liaisons qui n'autorisent pas Send work restent dans la liste avec leur raison, mais ne peuvent pas être choisies.
+2. Les emplacements des secrets (fichiers de clés, noms de variables d'environnement, jetons), le dossier de travail des commandes, les en-têtes · commandes · valeurs d'environnement écrits à la main et les valeurs de requête (query) des requêtes ne partent que par leur nom : leur valeur part toujours vide. Il n'y a rien à choisir. Le code des pipes part tel quel.
+3. Appuyez sur `Send to <hub>`. La carte **Shared** du flux garde, pour chaque version envoyée, l'état côté destinataire (waiting, accepted, declined, not received, refused, avec la raison).
+
+Les flux qu'appelle une étape `flow` ne partent pas avec elle : `Share…` les nomme d'abord, et elle ne s'exécute chez le destinataire que si des flux approuvés de ces noms s'y trouvent. Si vous publiez ensuite une nouvelle version et l'envoyez de nouveau, c'est une nouvelle proposition. Le flux du destinataire ne suit pas de lui-même celui de l'expéditeur. Dans le terminal, `hubctl flow share <flux> --to <hub>` montre d'abord ce qui partira vide, et l'envoie si vous ajoutez `--yes`.
+
+## Mettre en place un flux reçu
+
+Un flux envoyé par un autre hub arrive dans l'Inbox comme ligne `flow`. Même s'il vient d'une autre de vos machines reliée en Full trust, il attend toujours une personne, et rien n'est écrit dans le dossier du hub avant sa mise en place. La ligne indique qui l'a envoyé et par quelle liaison, le flux et sa version, si un flux du même nom existe ici, le nombre de champs arrivés vides, et What it runs, dans le même ordre que pour l'approbation de publication. Le code des pipes se lit en le dépliant.
+
+- **Accept** — ouvre le panneau **Place … with a terminal**, où vous choisissez comment le mettre en place.
+  - Le confier à un terminal de ce hub : choisissez le terminal adapté (avec la raison de ce choix), le prompt modifiable et la façon de finir (`Let me check before it's saved`, par défaut, renvoie le résultat mis en place dans l'Inbox pour que vous le vérifiiez ; avec `Save as draft directly`, le terminal l'enregistre directement en brouillon), puis appuyez sur `Send to <terminal>`. L'agent du terminal remplit les valeurs arrivées vides selon cette machine ; il n'invente pas les secrets, il vous les demande. Les terminaux d'un autre hub ne peuvent pas être choisis.
+  - `Fill it in myself` : ouvre l'écran de réception, où vous remplissez vous-même les champs arrivés vides. Les champs préremplis parce que les noms correspondent sont marqués `check needed`. Si un flux du même nom existe déjà, vous le mettez en place sous un autre nom ou comme nouveau brouillon de ce flux.
+- **Decline** — ferme sans rien garder. Sans décision dans la journée, il se ferme de lui-même.
+
+Pour vérifier ce qu'un terminal a mis en place, regardez le tableau de la ligne (ce qui a été rempli et comment), puis choisissez `Approve`, `Send back…` (le renvoie au même terminal avec une note), `Fill it in myself` ou `Later`. Quel que soit le chemin, seul un brouillon est mis en place : il ne s'exécute qu'après l'approbation de publication de ce hub, et chaque étape suit les règles d’approbation de ce hub. HighFive ne répond pas aux propositions de flux.
+
+Dans le terminal, `hubctl flow offers` montre les propositions en attente, et `offers accept <id> --map <fichier>` et `offers decline <id> --note <texte>` en décident.

@@ -1,0 +1,118 @@
+---
+title: Téléphone et appareils
+description: Associer les apps iPhone et Android au hub, approuver depuis une notification push, et rattacher un Mac ou un PC qui n'a que l'app. Les autorisations de chaque appareil.
+---
+
+# Téléphone et appareils
+
+Un téléphone est un écran qui affiche les sessions, l'Inbox et les terminaux du hub auquel il est associé. Même l'app fermée, les approbations et les questions arrivent par notification push : appuyez sur la notification et décidez du pouce. Un Mac, un PC Windows ou un PC Linux qui fait tourner l'app sans hub est, de la même façon, un **appareil** qui se rattache au hub d'une autre machine. Un appareil se rattache avec un QR ou un lien à usage unique, puis utilise son propre jeton, sans mot de passe.
+
+## Obtenir l'app
+
+- **iPhone.** Obtenez-la par TestFlight. Acceptez l'invitation dans l'app TestFlight et installez-la ; sur l'écran d'accueil, elle apparaît sous le nom Quilt (son nom dans App Store Connect est Quilt Agent Hub).
+- **Android.** Transférez le fichier APK signé sur le téléphone et ouvrez-le (Android 10 ou ultérieur). Si Android vous demande d'autoriser l'installation d'applis inconnues, autorisez-la. Pour une nouvelle version, installez par-dessus un APK signé avec la même clé : l'association et les réglages sont conservés.
+- Installez aussi Tailscale sur le téléphone et connectez-vous.
+
+## À la première ouverture
+
+Une app de téléphone qui n'est pas encore rattachée à un hub s'ouvre sur son propre premier écran : une phrase sur ce qu'est Quilt, une autre qui dit que le hub tourne sur un Mac ou un PC, et trois étapes.
+
+1. Installez Quilt sur le Mac ou le PC où tournent vos agents.
+2. Sur cette machine, ouvrez Add a device. Un QR s'affiche.
+3. Pointez l'app appareil photo du téléphone vers le QR. Quilt s'ouvre et demande de quel hub il s'agit avant de se connecter. Un lien envoyé depuis le Mac et ouvert sur le téléphone fonctionne aussi.
+
+L'app n'a pas de scanner de QR intégré. Quand l'app Appareil photo lit le QR, Quilt s'ouvre par un lien `quilt://`, et l'app demande de quel hub il s'agit avant de se connecter (voir « Associer un téléphone » plus bas). Ouverte par un lien, elle va droit à cette question, sans passer par le premier écran.
+
+Avant la connexion, Inbox · Home · Terminals dans la barre du bas disent chacun en une phrase ce que l'onglet montrera une fois connecté, avec un bouton `Connect to a hub` qui ramène au premier écran. `no hub`, au bout de la barre du haut, ouvre aussi le premier écran. Le premier écran dit aussi que, pour joindre le Mac hors de chez vous, le Mac et le téléphone ont besoin de Tailscale, connecté avec le même compte, avec `Get Tailscale`, et avertit de l'usage sur le même Wi-Fi seulement. Si vous ne pouvez pas viser le QR, ouvrez `Advanced — paste a link` et collez le lien copié sur la machine du hub. `This device › Connect to a hub`, dans Settings, est le même endroit.
+
+Quand un lien ne se connecte pas, une phrase dit quoi corriger, et les mots du hub lui-même sont repliés dessous, dans `the hub's words`.
+
+- Lien incomplet : recopiez-le en entier depuis la machine du hub.
+- Déjà utilisé ou expiré : un QR et son lien ne servent qu'une fois, dans les 10 minutes. Créez un nouveau QR sur la machine du hub.
+- Le hub n'a pas répondu : vérifiez que sa machine est éveillée et que le téléphone est sur le même réseau (ou Tailscale).
+
+### Aperçu : regarder sans hub
+
+`Look around`, au pied du premier écran, montre Inbox · Home · Terminals avec des données fictives fournies par l'app. Chaque écran porte en haut un bandeau « Aperçu — pas un vrai hub », et les boutons qui décideraient, comme Approve, sont désactivés et disent pourquoi. L'aperçu n'envoie rien à un hub ni au réseau. `Leave preview` revient au premier écran.
+
+### Se reconnecter
+
+Quand le hub n'accepte plus un téléphone qui y était rattaché (l'appareil a été supprimé sur la machine du hub, ou son jeton a expiré), le téléphone affiche **Reconnect**, pas le premier écran : quel hub c'était et une phrase sur ce qui ne marche pas. Créez un nouveau QR sur ce hub (Add a device) et reconnectez-vous. `Connect to another hub` oublie ce hub et va au premier écran. Quand le hub ne répond simplement plus un moment (le Mac s'est mis en veille, le réseau a changé), la connexion reste, et l'avis sous la barre du haut avec `retry` est le chemin.
+
+## D'abord : laisser le hub accepter d'autres appareils
+
+Sur la machine du hub, appuyez sur `let other devices in` dans le groupe Other devices de `This device › Install and update`. Le hub écoute alors sur l'adresse Tailscale de cette machine et redémarre une fois. Si vous l'avez activé lors de la première installation, c'est déjà fait.
+
+**Une machine sans Tailscale.** `let other devices in` propose l'adresse de réseau privé de cette machine (par exemple `192.168.0.12:7788`) au lieu d'une adresse Tailscale, avec un avertissement : n'importe qui sur ce réseau peut joindre ce port. C'est vrai aussi sur un Wi-Fi public, celui d'un café ou d'un hôtel. Un appareil a quand même besoin d'un QR ou d'un lien créé ici pour entrer. Sans adresse de réseau privé non plus, l'option ne peut pas être activée et dit pourquoi. Le plus sûr est d'installer Tailscale.
+
+### Choisir comment on le joint : Reach
+
+`Choose how it is reached…`, dans `<hub> settings › Incoming: reach this one`, ouvre la fenêtre Reach.
+
+1. **Find** montre l'adresse d'écoute actuelle et le profil réseau utilisé. `Scan` lit seulement les adresses de cette machine et n'écrit rien.
+2. **Choose** place Tailscale en tête, comme recommandé. Les adresses IPv4 et les noms DNS n'apparaissent qu'avec `Also offer IPv4 addresses and DNS names` activé, et en choisir un ajoute un avertissement sur qui peut joindre ce port. Cochez `I understand who can reach this port` pour continuer. Les profils enregistrés auparavant sont sous `Saved profiles`.
+3. **Changes** montre chaque réglage qui change, avant et après, côte à côte.
+4. Le chemin choisi est enregistré comme profil réseau et utilisé aussitôt. Le hub déplace son adresse d'écoute sans redémarrer et donne sa nouvelle adresse aux hubs reliés. `Undo`, dans **Check**, revient au profil utilisé auparavant.
+
+Enregistrez comme profils les lieux entre lesquels vous passez, comme le réseau local de la maison, le tailnet A et le tailnet B ; quand vous changez, choisissez-en un dans Reach. Un profil ne change que lorsqu'une personne le choisit. Vous pouvez aussi modifier directement `hub.network_profiles` dans le fichier de réglages.
+
+## Associer un téléphone
+
+1. Sur la machine du hub, ouvrez **Add a device**. La même station s'ouvre depuis `This device › Hubs here`, l'en-tête de `<hub> settings › Connections`, la palette de commandes ou la station Other devices & hubs de `This device › Setup`. Ouverte depuis l'un d'eux, son en-tête indique d'où (`opened from …`) et le bouton de retour y ramène. Tant que le hub n'accepte pas encore d'autres appareils, une étape **Réseau** vient d'abord : trois paragraphes sur ce qu'est Tailscale et pourquoi il faut l'avoir, puis le chemin à choisir. `Use Tailscale` coche trois choses d'après leur état réel — installé sur le Mac, connecté, le téléphone visible sur le même tailnet — et les relit quand vous revenez dans l'app ; `Continue` s'active une fois le Mac sur le tailnet. `Same Wi-Fi only` dit que le téléphone ne joindra pas le Mac hors de chez vous et avertit sur les Wi-Fi publics ; cochez l'avertissement pour continuer. Un hub qui accepte déjà des appareils montre les mêmes vérifications depuis `How a phone reaches this Mac`, à l'étape **Quoi**.
+2. Choisissez le téléphone comme type d'appareil, et l'étape **Connexion** montre un QR. Au-dessus figurent le nom sous lequel le téléphone affichera ce hub (son alias) et `Rename` ; en dessous, `Copy link`, et le texte à coller quand l'appareil photo ne peut pas servir est replié sous `Advanced — paste on the phone instead`.
+3. Pointez l'app appareil photo du téléphone (celle de l'iPhone, par exemple) vers le QR et Quilt s'ouvre. Sinon, collez le lien ou le texte sur le premier écran du téléphone ou sous Advanced dans `This device › Connect to a hub`. Cet endroit indique où le QR se crée : `On the hub's machine: Settings › Setup › Other devices & hubs.` Avant la connexion, le téléphone ne peut pas savoir sur quelle machine (Mac · Linux · Windows) se trouve le hub, il dit donc seulement « la machine du hub ».
+4. L'app ne se connecte pas tout de suite : elle montre d'abord de quel hub il s'agit, avec son nom, son adresse et le début de la clé épinglée. Si c'est bien votre hub, `connect` ; sinon, `cancel`.
+5. Sur la machine du hub, la même fenêtre attend que le QR soit utilisé, puis affiche `What <appareil> may do`, avec au-dessus les deux noms, celui du hub et celui de l'appareil, chacun avec `Rename`. Un nom n'est pas un secret, et changé d'un côté ou de l'autre, il s'affiche de la même façon dans la liste des appareils et les notifications de l'autre côté. En dessous : les terminaux de cette machine, les nœuds dont il peut ouvrir les terminaux, et où se choisissent ses notifications (sur le téléphone, dans `This device › Notifications`). Tout commence désactivé ; `Done` enregistre ce que vous avez activé et ferme, `Keep the defaults` ferme sans rien enregistrer. Si le QR expire sans être utilisé, elle indique que vous pourrez le régler plus tard dans `<hub> settings › Connections`.
+
+![Quilt sur un téléphone après avoir scanné un code QR : le nom, l'adresse et la clé épinglée du hub, avec connect et cancel.](/captures/guide/phone.webp)
+
+Un QR et son lien ne servent qu'une fois, dans les 10 minutes. Si vous scannez un QR déjà utilisé ou expiré, l'app vous dit pourquoi et ne fait rien : créez-en un nouveau. Le téléphone ne détient le jeton que d'un seul hub, et les autres hubs reliés à ce hub apparaissent dans la barre latérale en passant par lui.
+
+## Quand le réseau change
+
+Un téléphone, ou un PC qui n'a que l'app, reconnaît son hub à sa clé, pas à son adresse. Il garde les adresses du code de connexion et celles que le hub lui donne ; quand l'adresse qu'il détient ne répond plus, il salue les autres avec la même clé. Si le hub n'est à aucune d'elles, il demande l'adresse de cette clé aux autres hubs que cet appareil joint directement. Une fois le hub trouvé, il passe à cette adresse sans bruit et continue : inutile d'associer de nouveau.
+
+Si une adresse répond avec une autre clé, ce hub n'est pas utilisé et la ligne de connexion le dit en une ligne (`… answered with another key`). Cela veut dire que ce n'est pas le hub associé. Si vous avez remis le hub en place, associez de nouveau avec un nouveau QR.
+
+## Utiliser le téléphone
+
+Le téléphone affiche la même console à la largeur d'un téléphone. La barre du bas contient Inbox · Home · Terminals · Settings, et le bouton de menu ouvre la liste des cartes de hubs.
+
+- **Inbox.** Ce qui demande votre intervention d'abord, ce qu'il suffit de lire en dessous. Les approbations se décident avec Approve, Deny (avec une note) ou Later.
+- **Terminaux.** Il y a la barre de touches, un champ de saisie de texte, et l'envoi de photos ou de fichiers ([Terminaux](terminals.md)).
+- **Réglages.** Vous y voyez les réglages du hub. Les étapes qui ne peuvent se faire que sur la machine du hub l'indiquent avec « Applies on <machine> ». Exception : les changements de skills et de plugins s'appliquent aussi depuis un téléphone associé ([Skills et plugins](skills.md)).
+
+![Sur le téléphone : codex-1 veut exécuter une commande. Approuvez-la, refusez-la avec une note, ou remettez-la à plus tard.](/captures/android-phone-approval-412.webp)
+
+## Notifications push
+
+Un téléphone associé sonne même quand l'app est fermée. Le hub envoie directement, par le service de notifications push d'Apple (APNs) pour l'iPhone, et par Firebase Cloud Messaging (FCM) pour Android. Aucun autre serveur ne se trouve entre les deux.
+
+- Ce qui est notifié se choisit dans `This device › Notifications` sur le téléphone. Le hub conserve ce choix pour ce téléphone.
+- La ligne `push`, tout en haut de la section, indique la situation actuelle : `on (APNs production)` ou `on (FCM)` signifie que l'envoi fonctionne ; `off` indique ce qui manque.
+- Le texte d'une notification ne contient que ce qui se passe et qui est concerné (par exemple `claude.main asks to run a tool`). Les arguments et la sortie des outils n'y figurent pas, car ils passeraient par les serveurs d'Apple ou de Google. Pour le contenu, ouvrez l'app.
+- Quand quelqu'un est devant la console du Mac, le hub retient la notification push.
+- Le hub associé suit aussi les approbations des hubs reliés et les envoie au téléphone, avec le nom de ce hub devant le titre.
+- La même notification n'arrive jamais deux fois. Associé à plusieurs hubs, le téléphone ne sonne qu'une fois pour un même événement, et une demande qui attend une réponse et une approbation n'est qu'une notification. Quand l'app est au premier plan, le téléphone n'affiche pas de bannière ; l'app la montre une fois, à l'intérieur.
+
+Ce qui active les notifications push, ce sont des fichiers de clés que la personne qui gère le hub place dans le dossier du hub (`~/.quilt`). Pour l'iPhone, la clé d'Apple (`apns/AuthKey_<Key ID>.p8` et la section `push` de `hub.json`) ; pour Android, la clé de compte de service Firebase (`fcm/service-account.json`). L'app iPhone installée par TestFlight a besoin de la clé de production (`production_key_id`). Certains téléphones Android retardent les notifications des apps fermées pour économiser la batterie. Si elles arrivent en retard, autorisez l'exécution en arrière-plan dans les réglages de batterie de Quilt sur ce téléphone.
+
+## Rattacher un Mac ou un PC qui n'a que l'app
+
+Un Mac, un PC Windows ou un PC Linux qui fait tourner l'app sans hub est un écran qui affiche le hub d'une autre machine.
+
+1. Sur ce PC, connectez-vous à Tailscale, puis installez et ouvrez Quilt. Comme il n'y a pas de hub, la fenêtre d'accueil s'ouvre d'abord. Si vous ne mettez pas de hub en place sur ce PC, fermez-la avec `Later`.
+2. Sur la machine du hub, choisissez ce type dans Add a device ; un texte à coller s'affiche.
+3. Collez-le dans `This device › Connect to a hub` sur ce PC (la ligne A hub on another machine, tout en bas d'Install and update, mène au même endroit).
+
+Une machine qui a son propre hub n'est pas un appareil, mais un hub. Ces machines se relient entre elles avec Connect, décrit dans [Passations et liaison de hubs](handoffs.md).
+
+## Les autorisations de chaque appareil
+
+Les appareils rattachés apparaissent dans `<hub> settings › Incoming: connected here`, avec l'heure à laquelle ils ont été vus pour la dernière fois et leur chemin.
+
+![Les réglages Connections d'un hub : les consoles et téléphones associés, les nœuds dont chaque appareil peut ouvrir les terminaux, et si le travail envoyé par d'autres hubs s'exécute aussitôt ou attend dans l'Inbox.](/captures/devices.webp)
+
+- **machine terminals.** Les terminaux de la machine où tourne le hub elle-même. Désactivés au départ, ils ne s'activent que depuis la machine du hub. Chaque appui part aussitôt vers le hub : il n'y a rien à enregistrer. Une fois désactivés, l'écran de terminal de cet appareil se détache en moins d'une seconde, mais les terminaux et leurs programmes restent.
+- **Terminaux et fichiers des nœuds.** Ils s'autorisent nœud par nœud. Un nœud en lecture seule ne s'ouvre depuis aucun appareil.
+- `cut off` déconnecte ce seul appareil. L'adresse de notification push du téléphone disparaît aussi.

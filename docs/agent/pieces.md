@@ -1,0 +1,51 @@
+---
+title: Nodes, for agents
+description: The kinds of node, how a node wakes and sleeps, how to reach its agents and shell, and what read-only nodes refuse.
+---
+
+# Nodes, for agents
+
+A node is a place where agents work apart from everything else: a folder on the hub's machine, a container, a virtual machine, a remote machine, a knowledge base, a read-only server, a model server or an artifact host. `hub_here` lists the nodes with their kind, sessions, shell, read-only flag and state. (Tool arguments and session names keep the old spelling: `piece`, `<piece>.shell`, quilt-piece.)
+
+## Kinds and how to reach them
+
+| Kind | Sessions | How you reach it |
+|---|---|---|
+| Local folder | agents and a shell (`<piece>.shell`) | `hub_send` to an agent; a command line to the shell with kind ask |
+| Container | agents, a browser and a desktop | `hub_send` to an agent; no shell session |
+| Virtual machine | agents | `hub_send` to an agent; slowest to wake |
+| Remote machine | agents and a shell, on a machine running quilt-piece | `hub_send`; `hub_exec` runs a command there |
+| Knowledge base | none | `kb_search`, `kb_read`, `kb_node`, `kb_spec` |
+| Read-only server | none | its records only; `hub_exec` only when it has ssh |
+| Model server | none | used by agent nodes, default agents and flows |
+| Artifact host | none, never woken | `hub_artifact_publish`, `hub_artifact_read` |
+
+A session's name is `<piece>.<agent>`: `<piece>.claude`, `<piece>.codex`, `<piece>.shell`.
+
+## Waking a node
+
+A node wakes when work arrives and sleeps when it has not been used for a while. You do not wake it yourself: `hub_send` to its agent or shell wakes it, and the work waits until it is up. `hub_here` shows its state: sleeping or stopped (a send wakes it), booting, running, stopping. A virtual machine takes longest; a local folder starts at once.
+
+The person can also wake, sleep and stop a node from its screen in the console, or with `hubctl dot wake <piece>` on the hub's machine. A node the person turned off does not wake for work: tell them.
+
+## Commands in a node
+
+- A shell session runs what it is sent as one command line, exactly as written. Send a complete command, not a request in words.
+- `hub_exec` runs one command in a remote node, or in a read-only node that has ssh.
+- Look before you change: commands that only read run at once; anything more waits for the person's yes under the node's approval rules, and one the rules deny is refused. Do not look for a way around either.
+- A remote node is a machine other people may depend on: do not install, restart, stop or delete anything there unless the person asked.
+- `hub_screen` reads what the node's terminal shows now.
+
+## Read-only nodes
+
+A read-only node is a Linux server that only sends its system, packages, containers and records (network, logins, privilege escalation). The hub refuses any terminal, command or file request to it (`read-only piece: it only sends`). Read its state through the person's tools or what the hub reports; `hub_exec` works only when the person gave it an SSH shell.
+
+## Accounts and limits
+
+Each agent of a node uses its own account: the node's way, a token file, or a model server. When an account nears its limit or expires, the hub proposes a switch in the Inbox (HighFive may decide it while the person is away). Agents running at once share their subscription's limits.
+
+## What a node's agent cannot do
+
+- Reach other sessions or nodes by ssh or by your agent's own messaging: use the hub's tools.
+- Open terminals, change settings or add nodes: those are the person's.
+- Bypass the approval rules: a refused command stays refused.

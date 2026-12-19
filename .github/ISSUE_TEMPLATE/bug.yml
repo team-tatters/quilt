@@ -1,0 +1,61 @@
+name: Bug report
+description: Something in Quilt does not work as the manual says, or stopped working after an update.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time. Please do not paste tokens, pairing codes, key pins, host names or addresses of your machines — this repository is public.
+        A security problem goes through the private form instead (see SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Quilt version
+      description: This device › Install and update shows it (for example 1.0.0-beta.20).
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it happened
+      multiple: true
+      options:
+        - Mac app
+        - Linux desktop app
+        - Windows
+        - Linux server (no screen)
+        - Phone app
+        - Browser
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+      placeholder: macOS 15.5 (Apple silicon)
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, step by step, and what you saw. A screenshot helps; hide names and addresses first.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: dropdown
+    id: again
+    attributes:
+      label: Does it happen again
+      options:
+        - Every time
+        - Sometimes
+        - Once so far
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+      description: The lead agent (Claude Code, Codex, Antigravity), the kind of piece involved, and whether it started after an update.

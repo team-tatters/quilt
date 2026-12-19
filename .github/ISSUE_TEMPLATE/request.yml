@@ -1,0 +1,30 @@
+name: Request
+description: Something Quilt could do, or do better.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the work you are trying to get done; that helps more than a finished design. Please check the manual first (https://quilt.tatters.io/docs/) — it may already be there under another name.
+  - type: textarea
+    id: need
+    attributes:
+      label: What you are trying to do
+      description: The situation and the work, in your own words.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How you do it today
+      description: What you do instead now, and where it gets in the way.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like
+      description: How it could work, if you have an idea. Screens, commands, or a sketch are all welcome.
+  - type: input
+    id: version
+    attributes:
+      label: Quilt version
+      description: This device › Install and update shows it.

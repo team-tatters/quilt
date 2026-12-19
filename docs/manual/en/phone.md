@@ -1,0 +1,118 @@
+---
+title: The phone and devices
+description: How to pair the iPhone and Android apps with a hub, approve from a push, and attach a Mac or PC that has only the app. Permissions per device.
+---
+
+# The phone and devices
+
+The phone is a screen that shows the sessions, Inbox and terminals of the hub it is paired with. Even with the app closed, approvals and questions come as pushes; tap the notification and decide with your thumb. A Mac, Windows or Linux PC running only the app, with no hub, is likewise a **device** that attaches to a hub on another machine. A device attaches with a one-time QR or link, and once attached it uses its own token without a password.
+
+## Getting the app
+
+- **iPhone.** Get it through TestFlight. Accept the invitation in the TestFlight app and install it; on the home screen it shows as Quilt (its name in App Store Connect is Quilt Agent Hub).
+- **Android.** Move the signed APK file to the phone and open it (Android 10 or later). If Android asks whether to allow installing unknown apps, allow it. For a new version, install an APK signed with the same key over it, and the pairing and settings remain.
+- Install Tailscale on the phone too, and log in.
+
+## When you first open it
+
+A phone app not attached to a hub yet opens on its own first screen: one sentence on what Quilt is, one saying the hub runs on a Mac or PC, and three steps.
+
+1. Install Quilt on the Mac or PC where your agents run.
+2. On that machine, open Add a device. It shows a QR.
+3. Point the phone's camera app at the QR. Quilt opens and asks which hub it is before it connects. A link sent from the Mac and opened on the phone works too.
+
+There is no QR scanner inside the app. When the built-in camera app reads the QR, Quilt opens through a `quilt://` link, and the app asks which hub it is before it connects (see "Pairing a phone" below). Opened by a link, it goes straight to that question, not by the first screen.
+
+Before it is connected, Inbox · Home · Terminals in the bar at the foot each say in one sentence what that tab shows once connected, with a `Connect to a hub` button that goes back to the first screen. `no hub` at the end of the top bar opens the first screen too. The first screen also says that to reach the Mac away from home, the Mac and the phone both need Tailscale, logged in with the same account, with `Get Tailscale`, and warns about using the same Wi-Fi only. If you cannot point the camera at the QR, open `Advanced — paste a link` and paste the link copied on the hub's machine. `This device › Connect to a hub` in Settings is the same place.
+
+When a link does not connect, one sentence says what to fix, and the hub's own words are folded under it in `the hub's words`.
+
+- Not a whole link: copy it again from the hub's machine, all of it.
+- Already used or expired: a QR and its link work once, within 10 minutes. Make a new QR on the hub's machine.
+- The hub did not answer: check that its machine is awake and that the phone is on the same network (or Tailscale).
+
+### Preview: looking around without a hub
+
+`Look around` at the foot of the first screen shows Inbox · Home · Terminals with made-up data the app carries. Every screen has a "Preview — not a real hub" band at the top, and buttons that would decide, such as Approve, are off and say why. The preview sends nothing to a hub or to the network. `Leave preview` goes back to the first screen.
+
+### Reconnect
+
+When the hub no longer takes a phone that was attached (the device was removed on the hub's machine, or its token expired), the phone shows **Reconnect**, not the first screen: which hub it was and one sentence on what does not work. Make a new QR on that hub (Add a device) and connect again. `Connect to another hub` forgets this hub and goes to the first screen. When the hub only does not answer for a while (the Mac went to sleep, the network changed), the connection stays, and the notice under the top bar with `retry` is the way.
+
+## First: let the hub accept other devices
+
+On the hub's machine, press `let other devices in` in the Other devices group of `This device › Install and update`. The hub listens at this machine's Tailscale address and restarts once. If you turned it on at first install, it is already done.
+
+**A machine without Tailscale.** `let other devices in` offers this machine's private-network address (for example `192.168.0.12:7788`) instead of a Tailscale address, with a warning that anyone on that network can reach this port. The same holds on a public Wi-Fi such as a café's or a hotel's. A device still needs a QR or link made here to get in. With no private-network address either, it cannot be turned on and says why. Installing Tailscale is the safest way.
+
+### Choosing how it is reached: Reach
+
+`Choose how it is reached…` in `<appliqué> settings › Incoming: reach this one` opens the Reach window.
+
+1. **Find** shows the address it listens on now and the network profile in use. `Scan` only reads this machine's addresses and writes nothing.
+2. **Choose** puts Tailscale first, as recommended. IPv4 addresses and DNS names appear only with `Also offer IPv4 addresses and DNS names` on, and choosing one adds a warning of who can reach that port. Tick `I understand who can reach this port` to go on. Profiles saved before are under `Saved profiles`.
+3. **Changes** shows each setting that changes, now and after, side by side.
+4. The way you chose is saved as a network profile and used at once. The hub moves its listening address without restarting and tells the connected hubs its new address. `Undo` in **Check** goes back to the profile used before.
+
+Save the places you move between, such as a home LAN, tailnet A and tailnet B, as profiles; when you move, pick one in Reach. A profile changes only when a person picks it. You can also edit `hub.network_profiles` in the settings file directly.
+
+## Pairing a phone
+
+1. On the hub's machine, open **Add a device**. The same station opens from any of `This device › Hubs here`, the head of `<appliqué> settings › Connections`, the command palette, or the Other devices & hubs station of `This device › Setup`. Opened from one of them, its head says where it was opened from (`opened from …`), and the button back returns there. While the hub does not accept other devices yet, a **Network** step comes first: three paragraphs on what Tailscale is and why it is needed, then the way to choose. `Use Tailscale` ticks three things from their real state — installed on the Mac, logged in, the phone seen on the same tailnet — and reads them again when you come back to the app; `Continue` turns on once the Mac is on the tailnet. `Same Wi-Fi only` says that the phone will not reach the Mac away from home and warns about public Wi-Fi; you tick the warning to go on. A hub that already accepts devices shows the same checks from `How a phone reaches this Mac` on the **What** step.
+2. Choose phone as the device kind, and the **Connect** step shows a QR. Above it are the name the phone will show this hub by (its alias) and `Rename`; below it is `Copy link`, and the text to paste when the camera cannot be used is folded under `Advanced — paste on the phone instead`.
+3. Point the phone's camera app (the iPhone's built-in camera, for instance) at the QR and Quilt opens. If you cannot, paste the link or the text on the phone's first screen or under Advanced in `This device › Connect to a hub`. That place names where the QR is made: `On the hub's machine: Settings › Setup › Other devices & hubs.` Before it connects, the phone cannot know which machine (Mac · Linux · Windows) the hub is on, so it says only "the hub's machine".
+4. The app does not connect at once; it first shows which hub it is: the hub's name, address and the start of its key pin. If it is your hub, `connect`; if not, `cancel`.
+5. Back on the hub's machine, the same window waits for the QR to be used and then shows `What <device> may do`, with the two names, the hub's and the device's, above it, each with `Rename`. A name is not a secret, and renamed on either side it shows the same in the other side's device list and notifications. Below are this machine's terminals, the nodes whose terminals it may open, and where its notifications are chosen (on the phone, in `This device › Notifications`). Everything starts off; `Done` saves what you turned on and closes, and `Keep the defaults` closes without saving. If the QR runs out unused, it says you can set this later in `<appliqué> settings › Connections`.
+
+![Quilt on the phone after scanning the QR code: the hub's name, address and key pin, with connect and cancel.](/captures/guide/phone.webp)
+
+A QR and its link work only once, within 10 minutes. If you scan one already used or expired, the app says why and does nothing, so make a new one. The phone holds the token of one hub only, and other hubs that hub is connected to show in the sidebar through it.
+
+## When the network changes
+
+A phone, or a PC with only the app, knows its hub by its key, not by its address. It keeps the addresses in the connection code and the ones the hub tells it, and when the address it holds stops answering, it greets the others with the same key. If the hub is at none of them, it asks the other hubs this device reaches directly for that key's address. Once found, it moves to that address quietly and carries on, so there is no need to pair again.
+
+If an address answers with another key, that hub is not used and the connection line says so in one line (`… answered with another key`). It means that is not the hub you paired with. If you set the hub up anew, pair again with a new QR.
+
+## Using it on the phone
+
+The phone shows the same console at phone width. The bottom bar has Inbox · Home · Terminals · Settings, and the menu button opens the list of hub cards.
+
+- **Inbox.** What needs your hand comes first, and what you only need to read is below it. Decide approvals with Approve, Deny (with a note) or Later.
+- **Terminals.** There are a key bar, a text input field, and attaching photos · files ([Terminals](terminals.md)).
+- **Settings.** Shows that hub's settings. Steps that can be done only on the hub's machine say "Applies on <machine>". The exception is changes to skills and plugins, which you can also apply from a paired phone ([Skills and plugins](skills.md)).
+
+![On the phone: codex-1 wants to run a command. Approve it, deny it with a note, or put it off until later.](/captures/android-phone-approval-412.webp)
+
+## Push
+
+A paired phone rings even with the app closed. The hub sends directly, to the iPhone through Apple's push service (APNs) and to Android through Firebase Cloud Messaging (FCM). There is no other server in between.
+
+- Choose what to be notified about in `This device › Notifications` on the phone. The hub keeps this choice for that phone.
+- The `push` row at the very top of the section says how things stand now: `on (APNs production)` or `on (FCM)` means it is sending; `off` says what is missing.
+- A push's text holds only what happened and who (for example `claude.main asks to run a tool`). A tool's arguments and output are not included, because they would pass through Apple's or Google's servers. Open the app to see the content.
+- When a person is at the console on the Mac, the hub holds back and does not send a push.
+- Approvals from connected hubs are also followed and sent to the phone by the paired hub. That hub's name appears before the title.
+- The same notification never comes twice. Paired with several hubs, one event still rings once, and a request that waits for input and for approval is one notification. While the app is in front, the phone shows no banner; the app shows it once inside.
+
+What turns pushes on is a key file that the person running the hub places in the hub's home folder (`~/.quilt`). For the iPhone, it is Apple's key (`apns/AuthKey_<Key ID>.p8` and the `push` section of `hub.json`); for Android, a Firebase service account key (`fcm/service-account.json`). An iPhone app installed through TestFlight needs the production key (`production_key_id`). Some Android phones delay notifications from closed apps to save battery. If they arrive late, allow background activity in that phone's battery settings for Quilt.
+
+## Attaching a Mac or PC that has only the app
+
+A Mac, Windows or Linux PC running only the app, with no hub, is a screen for looking at a hub on another machine.
+
+1. Log in to Tailscale on that PC, then install and open Quilt. Since it has no hub, the onboarding window opens first. If you are not setting up a hub on this PC, close it with `Later`.
+2. On the hub's machine, choose that kind in Add a device; it shows a text to paste.
+3. Paste it into `This device › Connect to a hub` on that PC (the A hub on another machine row at the bottom of Install and update is the same place).
+
+A machine with its own hub is not a device but a hub. Connect such machines to each other with Connect in [Handing off work and connecting hubs](handoffs.md).
+
+## Permissions per device
+
+Attached devices show in `<appliqué> settings › Incoming: connected here`, with the time each was last seen and its route.
+
+![A hub's Connections settings: the paired consoles and phones, the nodes where each device may open terminals, and whether work other hubs send runs at once or waits in the Inbox.](/captures/devices.webp)
+
+- **machine terminals.** Terminals on the machine the hub runs on itself. Off at first, and turned on only on the hub's machine. Each press goes to the hub at once, so there is nothing separate to save. When turned off, that device's terminal screens drop within 1 second, and the terminals and the programs in them remain.
+- **A node's terminals and files.** Allowed per node. A read-only node does not open from any device.
+- `cut off` disconnects that one device only. The phone's push address goes with it.
