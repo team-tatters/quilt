@@ -9,7 +9,7 @@ description: 终端中的代理担任构建者，提交把工作分给多个终�
 
 ## 构建者做的事
 
-1. 用 strata-kit 的 `strata.order` 把工单写入 vault。分配方案必须指向该工单文件（`_order.yaml`），中枢不知道 vault 时只接受绝对路径。
+1. 按中枢为智能体提供的工单模板（`hub_docs` 中的 `orders`），把工单文件（`_order.yaml`）写进项目的 KB。不需要插件或技能；使用 strata-kit 的项目也可以用该套件写出同样的文件。分配方案必须指向该工单文件，中枢不知道 vault 时只接受绝对路径。
 2. 向候选对象询问情况。候选对象是这台机器上的代理终端，其次是已连接中枢的终端。默认代理和节点不是候选对象。
 3. 用 `hub_plan_propose` 提交分配方案。每项任务都有层级、要改动的文件、确认方法、完整文字和对象。中枢只接收并保存分配方案，不会发往任何地方。
 
@@ -27,6 +27,6 @@ description: 终端中的代理担任构建者，提交把工作分给多个终�
 ## 须知
 
 - 发往其他中枢终端的任务，取决于该连接以及那个终端是否对其他中枢开放，会直接送达，或在那边的 Inbox 中等待人处理（[传递工作与连接中枢](handoffs.md)）。
-- 分配方案必须有工单。找不到工单时，中枢会拒绝，并要求先用 strata.order 写出工单。
+- 分配方案必须有工单。找不到或读不了工单文件时，中枢会拒绝，并告诉构建者工单模板在哪里（`hub_docs` 中的 `orders`）。
 - 工单的任务写了 `model_tier`（deep、standard、light）时，中枢会读取它，在方案的每个任务上显示 tier 和模型（deep 为 opus，standard 和 light 为 sonnet）。没写时显示 `No tier written`，是中枢不认识的值时显示 `Tier not known` 及原因。终端按那个人自己的 Claude 设置运行，所以不改它的模型（`Runs on that terminal’s model`），而是在交接内容的第一行写上 `tier: standard (sonnet)` 这样的一行。分开使用的效果，在 Usage 的 `each model, the last 30 days` 中比较每个模型的 token 和轮次。
 - 移动、决定、检出方式、取消和 Run 只能由人进行。用代理的令牌会被拒绝。

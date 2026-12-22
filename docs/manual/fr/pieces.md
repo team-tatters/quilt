@@ -84,6 +84,16 @@ Même à un nœud qui n'a qu'un shell, sans agent, vous pouvez confier du travai
 
 La liste **sent**, à droite de l'écran d'une session, accumule ce que cette session a envoyé à d'autres sessions, avec leur état (queued, waiting, answered).
 
+## Les commandes que les agents envoient : console commands
+
+Sur la carte d'un nœud dans `<hub> settings › Nodes`, **console commands** choisit qui décide des commandes que les agents envoient au nœud (`hub_exec`, une commande envoyée à sa session shell, l'étape de commande d'un flux). Une commande que vous tapez vous-même n'attend jamais, quel que soit le choix.
+
+- **Toujours demander** (par défaut) — tout ce qui fait plus que lire attend l'accord d'une personne.
+- **Selon les règles d'approbation** — elle s'exécute quand les [règles d'approbation](gate-policy.md) l'autorisent (allow) et attend quand elles demandent (ask).
+- **Envoyer tout de suite — ne demander que pour les commandes sensibles** — elle s'exécute sans demander. Les commandes sensibles attendent toujours une personne : supprimer (`rm -rf` et semblables), git forcé (`push --force`, `reset --hard`), disques et systèmes de fichiers, permissions en masse, alimentation, arrêt de processus en masse, retrait de paquets, de conteneurs ou de ressources Kubernetes, et toute forme que le hub ne peut pas lire, comme `sh -c`, `eval`, `$(…)` ou `curl … | sh`. Une commande qui correspond à une règle ask attend aussi, et une qui correspond à une règle deny est toujours refusée. Une demande d'un autre hub connecté attend comme avec Toujours demander. Les commandes exécutées tout de suite sont aussi enregistrées.
+
+Envoyer tout de suite est une protection contre les erreurs, pas une limite de sécurité : bloquez ce qui ne doit jamais s'exécuter avec une règle deny dans les règles d'approbation. Les nœuds en lecture seule n'ont pas ce réglage.
+
 ## Nœud en lecture seule : un serveur qui ne fait qu'envoyer
 
 Un nœud en lecture seule est un serveur Linux qui ne fait qu'envoyer au hub son système d'exploitation, ses paquets, ses conteneurs et des journaux comme les connexions réseau, les ouvertures de session et les élévations de privilèges. Aucun terminal, aucune commande, aucune requête de fichier ne part vers ce serveur. Le hub les refuse avec une raison (`read-only node: it only sends`), et le `quilt-piece` du serveur les refuse aussi de lui-même. Utilisez-le quand vous voulez qu'un agent lise l'état d'un serveur de production sans pouvoir y toucher.

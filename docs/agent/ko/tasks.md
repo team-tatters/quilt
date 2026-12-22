@@ -19,7 +19,7 @@ description: 에이전트가 Quilt에서 하는 일을 하나씩, 부를 도구�
 | 노드 깨우기 | `hub_here` → 그 에이전트나 셸로 `hub_send` |
 | 플로우 만들고 실행 | `hub_here` → YAML 쓰기 → hubctl flow save · run · publish |
 | 플로우 스텝 안에서 일하기 | `flow_read` → 일 → `flow_next` |
-| 일 나누기 제안 | `hub_plan_read` → `hub_send`(ask) → `hub_plan_propose` |
+| 일 나누기 제안 | 오더 쓰기(orders.md) → `hub_plan_read` → `hub_send`(ask) → `hub_plan_propose` |
 | 아티팩트 게시 | `hub_artifact_publish` → `hub_artifact_read` |
 | 메시지와 함께 파일 보내기 | files를 넣은 `hub_send` |
 | 지난 기록 찾기 | `hub_read`(query, 또는 since · until) |
@@ -86,7 +86,7 @@ kind ask로 `hub_send`. 연결된 터미널에서는 wait(초, 최대 1800)를 �
 
 ## 일 나누기 제안
 
-빌더(연결된 터미널)로서: 먼저 vault에 오더를 쓰고, `hub_plan_read`로 후보 터미널을 보고, 쓸 터미널마다 `hub_send`(kind ask, 짧은 wait)로 자기 상태를 묻고, 오더와 태스크로 `hub_plan_propose`. 사람이 배치하고 정하고 실행한다. 계획 id로 `hub_plan_read`를 부르면 어디까지 진행됐는지 보인다.
+빌더(연결된 터미널)로서: 먼저 오더를 KB에 `_order.yaml`로 쓰고(자리와 틀은 orders.md, `hub_docs`에서 read orders), `hub_plan_read`로 후보 터미널을 보고, 쓸 터미널마다 `hub_send`(kind ask, 짧은 wait)로 자기 상태를 묻고, 오더 경로와 태스크로 `hub_plan_propose`. 사람이 배치하고 정하고 실행한다. 계획 id로 `hub_plan_read`를 부르면 어디까지 진행됐는지 보인다.
 
 ## 아티팩트 게시
 

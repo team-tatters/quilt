@@ -84,6 +84,16 @@ También a un nodo que solo tiene una shell, sin agente, puedes encargarle traba
 
 En la lista **sent**, a la derecha de la pantalla de la sesión, se acumula lo que esa sesión ha enviado a otras sesiones, con su estado (queued, waiting, answered).
 
+## Comandos que envían los agentes: console commands
+
+En la tarjeta de un nodo en `<hub> settings › Nodes`, **console commands** elige quién decide los comandos que los agentes envían al nodo (`hub_exec`, un comando enviado a su sesión de shell, el paso de comando de un flujo). Un comando que escribes tú nunca espera, elijas lo que elijas.
+
+- **Preguntar siempre** (predeterminado) — todo lo que hace más que leer espera el sí de una persona.
+- **Según las reglas de aprobación** — se ejecuta cuando las [reglas de aprobación](gate-policy.md) lo permiten (allow) y espera cuando preguntan (ask).
+- **Enviar al momento — preguntar solo por comandos sensibles** — se ejecuta sin preguntar. Los comandos sensibles siguen esperando a una persona: borrar (`rm -rf` y similares), git forzado (`push --force`, `reset --hard`), discos y sistemas de archivos, permisos en bloque, apagado, terminar procesos en bloque, quitar paquetes, contenedores o recursos de Kubernetes, y cualquier forma que el hub no puede leer, como `sh -c`, `eval`, `$(…)` o `curl … | sh`. Un comando que coincide con una regla ask también espera, y uno que coincide con una regla deny siempre se rechaza. Una petición de otro hub conectado espera como con Preguntar siempre. Los comandos que se ejecutaron al momento también quedan registrados.
+
+Enviar al momento es una protección contra errores, no un límite de seguridad: bloquea lo que nunca debe ejecutarse con una regla deny en las reglas de aprobación. Los nodos de solo lectura no tienen este ajuste.
+
 ## Nodo de solo lectura: un servidor que solo envía
 
 Un nodo de solo lectura es un servidor Linux que solo envía al hub su sistema operativo, sus paquetes y contenedores, y registros como las conexiones de red, los inicios de sesión y las elevaciones de privilegios. A ese servidor no le llega ni una terminal, ni un comando, ni una petición de archivo. El hub las rechaza con un motivo (`read-only node: it only sends`), y el `quilt-piece` del servidor tampoco las acepta por su cuenta. Úsalo cuando quieras que un agente lea el estado de un servidor en producción sin poder tocarlo.

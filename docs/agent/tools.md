@@ -21,6 +21,7 @@ Relay a message from this agent session to a target Hub session (a node's agent,
 |---|---|---|---|
 | `message` | string | yes |  |
 | `target` | string | yes |  |
+| `card` | string |  | for a handoff from the terminal that leads a HighFive board: the board's card the work belongs to (the hub asks for one; it goes with the work) |
 | `files` | array of string |  | Up to 10 text files from your working folder to go with the message, as paths relative to it (each at most 256 KB, 512 KB together). Hidden files and folders, symbolic links and anything outside the folder are refused. The target finds them in its inbox folder; the message names the paths. |
 | `kind` | string |  | handoff (default): a task the target closes with hub_close. ask: a question; the target's last message comes back to you as a reply turn automatically. |
 | `reply_to` | string |  | handoff_id this message answers; the Hub closes that handoff as answered. |
@@ -33,6 +34,7 @@ Relay one message from this agent session to multiple Hub sessions.
 |---|---|---|---|
 | `message` | string | yes |  |
 | `targets` | array of string | yes |  |
+| `card` | string |  | for a handoff from the terminal that leads a HighFive board: the board's card the work belongs to |
 | `kind` | string |  |  |
 
 ### hub_read
@@ -71,7 +73,7 @@ Approve or deny another session's pending action. Only works for approvals the H
 
 ### hub_exec
 
-Run a shell command in a remote node (a machine elsewhere running quilt-piece or reached over ssh), or in a read-only node that has ssh (its command goes over that ssh; a read-only node without ssh refuses it). A local node's commands go to its shell session instead (hub_send to <node>.shell with kind ask); a vm or container node has no shell session: ask its agent. Commands that only read run at once unless the node's approval rules denies them. Anything else waits here for a person's yes (or HighFive's while they are away): the call returns when it is decided, with the output, or with why nothing ran (refused, or withdrawn when nobody was there). Denied commands are refused at once. Loose names work ("dev" for dev-server); an unknown or unclear name returns the current names; call hub_here when unsure.
+Run a shell command in a remote node (a machine elsewhere running quilt-piece or reached over ssh), or in a read-only node that has ssh (its command goes over that ssh; a read-only node without ssh refuses it). A local node's commands go to its shell session instead (hub_send to <node>.shell with kind ask); a vm or container node has no shell session: ask its agent. Commands that only read run at once unless the node's approval rules denies them. Anything else waits here for a person's yes (or HighFive's while they are away), unless the node is set to send commands directly: then only sensitive ones wait (deleting, a forced push, disk writes, or a shape the hub cannot read). The call returns when it is decided, with the output, or with why nothing ran (refused, or withdrawn when nobody was there). Denied commands are refused at once. Loose names work ("dev" for dev-server); an unknown or unclear name returns the current names; call hub_here when unsure.
 
 | Argument | Type | Required | What it is |
 |---|---|---|---|
@@ -131,6 +133,7 @@ Relay a message from this terminal to a hub session: a node's agent (<node>.clau
 |---|---|---|---|
 | `message` | string | yes |  |
 | `target` | string | yes |  |
+| `card` | string |  | for a handoff from the terminal that leads a HighFive board: the board's card the work belongs to (the hub asks for one; it goes with the work) |
 | `files` | array of string |  | Up to 10 text files from your working folder to go with the message, as paths relative to it (each at most 256 KB, 512 KB together). Hidden files and folders, symbolic links and anything outside the folder are refused. The target finds them in its inbox folder; the message names the paths. |
 | `kind` | string |  | ask: a question the target answers (pair it with wait). handoff (default): a task the target closes when done. |
 | `reply_to` | string |  | handoff_id this message answers; the Hub closes that handoff as answered. |
@@ -168,12 +171,13 @@ Set this terminal's topic: one line saying what you are working on here, so the 
 
 ### hub_plan_propose
 
-Propose a work split to the person, as its builder: this terminal. First write the order in the vault with strata.order and give its _order.yaml as order_path (a project with no strata-kit order cannot be split). Read the candidates with hub_plan_read, ask each target you mean to use about itself (keys, SDKs, its project folder) with hub_send kind ask and a short wait, and mark asked_no_answer where none came. Give every task its layer, files, verify command, whole text and target: an agent terminal here or on a connected hub, never a default agent (claude.main, codex.main) or a node. Name decisions the person must make and, for one checkout more than one task works in, how its tasks run (parallel only with a worktree proposal: why, branches, cleanup). The hub shows the plan in the Quilt app; only the person runs it (Run), and nothing is sent before. To revise, propose again with the same plan_id: targets the person moved stay, and what you change is shown.
+Propose a work split to the person, as its builder: this terminal. First write the order as an _order.yaml in the KB (where it goes and a template: hub_docs orders) and give its path as order_path, absolute or from the vault; a plan with no order file cannot be split. Read the candidates with hub_plan_read, ask each target you mean to use about itself (keys, SDKs, its project folder) with hub_send kind ask and a short wait, and mark asked_no_answer where none came. Give every task its layer, files, verify command, whole text and target: an agent terminal here or on a connected hub, never a default agent (claude.main, codex.main) or a node. Name decisions the person must make and, for one checkout more than one task works in, how its tasks run (parallel only with a worktree proposal: why, branches, cleanup). The hub shows the plan in the Quilt app; only the person runs it (Run), and nothing is sent before. To revise, propose again with the same plan_id: targets the person moved stay, and what you change is shown.
 
 | Argument | Type | Required | What it is |
 |---|---|---|---|
 | `order_path` | string | yes | the order's _order.yaml, absolute or from the vault |
 | `tasks` | array of object | yes |  |
+| `card` | string |  | when this terminal leads a HighFive board: the board's card the split belongs to (an order on the board is its own card; the hub asks for one and puts each task's card in its text) |
 | `checkouts` | array of object |  |  |
 | `decisions` | array of object |  |  |
 | `plan_id` | string |  | to revise a proposed plan; leave out for a new one |
@@ -295,11 +299,11 @@ Before changing code, find the specs that own it: give the repository paths you 
 
 ### hub_board_read
 
-Read a HighFive board of this hub (a goal's cards in the KB: decisions, orders, tasks, issues, with what blocks them). By default you get a short summary: your first read gives the counts, the decisions waiting on the person and the open blocks; every later read gives only the cards that changed since your last read, then the decisions waiting and the blocks again, and is one line when nothing changed. For one card whole — its fields, blocks, evidence, relations both ways, chain to done and the card to free first — give card (HF-12, task-03, order:<order>/<task>). full gives every card of the board and is large: use it only when the summary and a card are not enough. With no board and several on the hub, the answer lists them; give board then.
+Read a HighFive board of this hub or of a connected hub that lets this one read its boards (a goal's cards in the KB: decisions, orders, tasks, issues, with what blocks them). By default you get a short summary: your first read gives the counts, the decisions waiting on the person and the open blocks; every later read gives only the cards that changed since your last read, then the decisions waiting and the blocks again, and is one line when nothing changed. For one card whole — its fields, blocks, evidence, relations both ways, chain to done and the card to free first — give card (HF-12, task-03, order:<order>/<task>). full gives every card of the board and is large: use it only when the summary and a card are not enough. With no board and several on the hub, the answer lists them; give board then. A connected hub's board has its hub in the key (<hub>/<project>/<board>) and the answer's first line names that hub and says when it was read there if the hub is not reached now; it is written on that hub only. Read boards with this tool: don't read or change the board files in the vault, a copy there may be behind.
 
 | Argument | Type | Required | What it is |
 |---|---|---|---|
-| `board` | string |  | the board's key (<project>/<board>) or its name; leave it out when the hub has one board |
+| `board` | string |  | the board's key (<project>/<board> on this hub, <hub>/<project>/<board> on a connected hub) or its name (this hub's first, else the one connected hub's that has it); leave it out when there is one board |
 | `card` | string |  | one card to read whole: its id, or the end of one (task-03) |
 | `full` | boolean |  | the whole board, every card (large; prefer the summary and card) |
 
@@ -326,6 +330,7 @@ Change a HighFive board (Drive). action: card_new (kind research, fact, decision
 | `board` | string |  | the board's key (<project>/<board>) or name; leave it out when the hub has one board |
 | `card` | string |  | the card the act is on |
 | `done_if` | string |  | board_new: when the goal is done, in one sentence the person can check |
+| `draft` | string |  | card_new: the request draft (rq-…) this card is made of; hub_board_read full lists them |
 | `end` | string |  | end: knowledge |
 | `kind` | string |  | card_new: the card's kind |
 | `link` | object |  |  |

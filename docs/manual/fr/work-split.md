@@ -9,7 +9,7 @@ description: "Comment l'agent d'un terminal devient le builder et soumet un plan
 
 ## Ce que fait le builder
 
-1. Il écrit une commande (order) dans le vault avec `strata.order` de strata-kit. Le plan de répartition doit désigner ce fichier de commande (`_order.yaml`) ; si le hub ne connaît pas le vault, il ne l'accepte que sous forme de chemin absolu.
+1. Il écrit un fichier de commande (`_order.yaml`) dans la KB du projet, en suivant le modèle de commande que le hub fournit aux agents (`orders` dans `hub_docs`). Aucun plugin ni skill n'est nécessaire ; un projet qui utilise strata-kit peut écrire le même fichier avec le kit. Le plan de répartition doit désigner ce fichier de commande ; si le hub ne connaît pas le vault, il ne l'accepte que sous forme de chemin absolu.
 2. Il interroge les candidats sur leur situation. Les candidats sont les terminaux d'agent de cette machine, puis les terminaux des hubs reliés. L'agent par défaut et les nœuds ne sont pas candidats.
 3. Il soumet le plan de répartition avec `hub_plan_propose`. Chaque tâche a sa couche, les fichiers qu'elle touche, la façon de la vérifier, son texte complet et sa cible. Le hub ne fait que garder le plan reçu et ne l'envoie nulle part.
 
@@ -27,6 +27,6 @@ Après Run, le même panneau devient un panneau de suivi, qui montre pour chaque
 ## À savoir
 
 - Une tâche destinée au terminal d'un autre hub part directement ou attend une personne dans l'Inbox de l'autre côté, selon cette liaison et selon que ce terminal est ouvert aux autres hubs ([Passations et liaison de hubs](handoffs.md)).
-- Un plan de répartition exige une commande (order). Si le hub ne la trouve pas, il refuse en demandant de l'écrire d'abord avec strata.order.
+- Un plan de répartition exige une commande (order). Si le hub ne trouve pas ou ne peut pas lire le fichier de commande, il refuse et indique au builder le modèle de commande (`orders` dans `hub_docs`).
 - Quand les tâches de la commande portent un `model_tier` (deep, standard, light), le hub le lit et le plan montre pour chaque tâche son tier et son modèle (deep est opus ; standard et light, sonnet). S'il n'y en a pas, il affiche `No tier written` ; pour une valeur que le hub ne connaît pas, `Tier not known` et pourquoi. Un terminal tourne avec les réglages Claude de sa personne : son modèle n'est pas changé (`Runs on that terminal’s model`), et la première ligne de la passation indique le tier, par exemple `tier: standard (sonnet)`. Pour voir ce que la répartition par tier a économisé, comparez les jetons et les tours de chaque modèle dans Usage, sous `each model, the last 30 days`.
 - Les déplacements, les décisions, le mode d'extraction, l'annulation et Run sont réservés à une personne. Avec le jeton d'un agent, ils sont refusés.

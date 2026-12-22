@@ -9,7 +9,7 @@ Use this to hand a large node of work to several terminals (on this machine and 
 
 ## What the builder does
 
-1. It writes an order to the vault with strata-kit's `strata.order`. The plan must point to that order file (`_order.yaml`), and if the hub does not know the vault, it accepts only an absolute path.
+1. It writes an order file (`_order.yaml`) into the project's KB, following the order template the hub carries for agents (`orders` in `hub_docs`). No plugin or skill is needed; a project that uses strata-kit can write the same file with the kit. The plan must point to that order file, and if the hub does not know the vault, it accepts only an absolute path.
 2. It asks the candidate targets about their situation. Candidates are the agent terminals on this machine, then the terminals on connected hubs. Default agents and nodes are not candidates.
 3. It puts up the plan with `hub_plan_propose`. Each task has a layer, the files it touches, how to check it, its full text, and a target. The hub only keeps the plan; it sends nothing anywhere.
 
@@ -27,6 +27,6 @@ After you press Run, the same panel becomes a progress panel, showing for each t
 ## Good to know
 
 - A task going to a terminal on another hub goes straight through or waits for a person in that side's Inbox, depending on the connection and on whether that terminal is open to other hubs ([Handing off work and connecting hubs](handoffs.md)).
-- A plan needs an order. If the hub cannot find the order, it refuses and says to write one with strata.order first.
+- A plan needs an order. If the hub cannot find or read the order file, it refuses and points the builder to the order template (`orders` in `hub_docs`).
 - When the order's tasks carry a `model_tier` (deep, standard, light), the hub reads it and the plan shows each task's tier and model (deep is opus, standard and light are sonnet). With none written it shows `No tier written`; with a value the hub does not know, `Tier not known` and why. A terminal runs on its person's Claude settings, so its model is not changed (`Runs on that terminal’s model`); the handoff's first line says the tier, such as `tier: standard (sonnet)`. To see what splitting by tier saved, compare each model's tokens and turns in Usage under `each model, the last 30 days`.
 - Moving, decisions, the checkout method, cancelling and Run are done only by a person. With an agent's token they are refused.

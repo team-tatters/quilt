@@ -9,7 +9,7 @@ Sirve para repartir un trabajo grande entre varias terminales (las de esta máqu
 
 ## Lo que hace el constructor
 
-1. Escribe una orden en el vault con `strata.order` de strata-kit. La propuesta de reparto tiene que apuntar a ese archivo de orden (`_order.yaml`), y si el hub no conoce el vault, solo la acepta con una ruta absoluta.
+1. Escribe un archivo de orden (`_order.yaml`) en la KB del proyecto, siguiendo la plantilla de orden que el hub lleva para los agentes (`orders` en `hub_docs`). No hace falta ningún plugin ni skill; un proyecto que usa strata-kit puede escribir el mismo archivo con el kit. La propuesta de reparto tiene que apuntar a ese archivo de orden, y si el hub no conoce el vault, solo la acepta con una ruta absoluta.
 2. Pregunta a los candidatos por su situación. Los candidatos son las terminales de agente de esta máquina y, después, las terminales de los hubs conectados. El agente predeterminado y los nodos no son candidatos.
 3. Sube la propuesta de reparto con `hub_plan_propose`. Cada encargo tiene su capa, los archivos que toca, cómo se comprueba, el texto completo y el destino. El hub solo guarda la propuesta; no la envía a ningún sitio.
 
@@ -27,6 +27,6 @@ Después de pulsar Run, el mismo panel pasa a ser un panel de progreso y muestra
 ## Conviene saber
 
 - Un encargo que va a una terminal de otro hub llega al instante o espera a una persona en el Inbox de ese lado, según esa conexión y según si esa terminal está abierta a otros hubs ([Pasar trabajo y conectar hubs](handoffs.md)).
-- La propuesta de reparto necesita una orden. Si no encuentra la orden, el hub la rechaza y pide que primero se escriba con strata.order.
+- La propuesta de reparto necesita una orden. Si no encuentra o no puede leer el archivo de orden, el hub la rechaza e indica al constructor la plantilla de orden (`orders` en `hub_docs`).
 - Si los encargos de la orden llevan un `model_tier` (deep, standard, light), el hub lo lee y la propuesta muestra en cada encargo su tier y su modelo (deep es opus; standard y light, sonnet). Si no hay ninguno escrito, muestra `No tier written`; si es un valor que el hub no conoce, `Tier not known` y el motivo. Una terminal funciona con la configuración de Claude de su persona, así que no se le cambia el modelo (`Runs on that terminal’s model`); la primera línea del traspaso dice el tier, por ejemplo `tier: standard (sonnet)`. Para ver lo que ahorró repartir por tier, compara los tokens y turnos de cada modelo en Usage, en `each model, the last 30 days`.
 - Mover, decidir, la forma de usar el checkout, cancelar y Run solo los hace una persona. Con el token de un agente se rechazan.

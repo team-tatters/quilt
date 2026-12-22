@@ -19,7 +19,7 @@ Each section is one task: the tools in the order you call them, then what to wat
 | Wake a node | `hub_here` → `hub_send` to its agent or shell |
 | Make a flow and run it | `hub_here` → write the YAML → hubctl flow save · run · publish |
 | Work inside a flow step | `flow_read` → your work → `flow_next` |
-| Propose a work split | `hub_plan_read` → `hub_send` (ask) → `hub_plan_propose` |
+| Propose a work split | write the order (orders.md) → `hub_plan_read` → `hub_send` (ask) → `hub_plan_propose` |
 | Publish an artifact | `hub_artifact_publish` → `hub_artifact_read` |
 | Send files with a message | `hub_send` with files |
 | Find past records | `hub_read` (query, or since and until) |
@@ -86,7 +86,7 @@ When you run a flow's agent step: `flow_read` for the run's input, the steps so 
 
 ## Propose a work split
 
-As the builder (an attached terminal): write the order in the vault first, then `hub_plan_read` for the candidate terminals, ask each one you mean to use about itself with `hub_send` (kind ask, a short wait), and `hub_plan_propose` with the order and the tasks. The person arranges, decides and runs it; `hub_plan_read` with the plan's id shows how far it got.
+As the builder (an attached terminal): write the order first, as an `_order.yaml` in the KB (orders.md has where it goes and a template; `hub_docs` with read orders), then `hub_plan_read` for the candidate terminals, ask each one you mean to use about itself with `hub_send` (kind ask, a short wait), and `hub_plan_propose` with the order's path and the tasks. The person arranges, decides and runs it; `hub_plan_read` with the plan's id shows how far it got.
 
 ## Publish an artifact
 

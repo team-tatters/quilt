@@ -32,7 +32,7 @@ The person can also wake, sleep and stop a node from its screen in the console, 
 
 - A shell session runs what it is sent as one command line, exactly as written. Send a complete command, not a request in words.
 - `hub_exec` runs one command in a remote node, or in a read-only node that has ssh.
-- Look before you change: commands that only read run at once; anything more waits for the person's yes under the node's approval rules, and one the rules deny is refused. Do not look for a way around either.
+- Look before you change: commands that only read run at once; anything more waits for the person's yes under the node's approval rules, and one the rules deny is refused. A node the person set to send at once runs your commands without asking, except sensitive ones (deleting, forced git, disks, power, and any shape the hub cannot read such as `sh -c`, `eval` or `$(…)`), which still wait. Do not look for a way around either, and do not reshape a command to avoid the wait.
 - A remote node is a machine other people may depend on: do not install, restart, stop or delete anything there unless the person asked.
 - `hub_screen` reads what the node's terminal shows now.
 

@@ -2,6 +2,157 @@
 
 What is new, what changed and what was fixed in each release of Quilt, newest first.
 
+## 1.0.0-beta.27
+
+### What is new
+
+- Agents in your terminals are told to use the hub from the start: the first line they read says which terminal they are, to read the mailbox and the project's board, and to put work of several steps on the board. Codex reads only that first line, so it carries what matters.
+- A node can send an agent's commands at once ("Send directly — ask only for sensitive ones"). Deleting, a forced push, disk writes and commands the hub cannot read still wait for your yes, and the deny rules still refuse. Commands that come through another hub still ask. It is there to catch mistakes, not a security boundary.
+- Settings › Harness shows a table of each agent and folder: the Quilt connection, the guidance block, the session hook, and for the last seven days how often each terminal used the hub and how soon.
+- The hub checks at start and once a day that your agents' folders still have Quilt's connection, guidance and hooks, and tells you once in Needs you when something is missing.
+- "Add to all folders" puts Quilt's connection (and the guidance you chose) into every config folder of an agent at once.
+
+### What changed
+
+- Setup recommends Quilt's guidance and session hooks: they are chosen by default, and skipping is a choice you make.
+- Session hooks go into every config folder Quilt knows, and adding an account puts the guidance and hooks in its folder too. Links an account folder was missing are filled in; a file you wrote yourself is never replaced.
+- The install guide shows the harness wizard whenever that step is not done, and the step is done once your agents have the guidance and hooks. Home opens the harness wizard for it.
+- Connections between your own Macs read each other's boards. When a hub's boards are not shown, HighFive says why: not allowed, an older Quilt, or not connected.
+- A terminal's alias (term.…) no longer looks like a button.
+
+### What was fixed
+
+- The harness step of the install guide could stay waiting after the wizard was done.
+- The guidance agents read in a terminal could run past its size limit and be cut.
+
+### After updating
+
+- Open Settings › Harness and add Quilt's guidance and session hooks for your agents, so they use the hub and the board on every Mac. (optional)
+
+## 1.0.0-beta.26
+
+### What is new
+
+- A first-run guide: a control board walks through the steps (the hub, uv, signing in to an agent, the harness), says which step failed and why, and a guide agent answers questions on the way. Agents that are not signed in yet are skipped and come back after you sign in.
+- uv is installed for you from its official release, with its checksum checked, into Quilt's own tools folder.
+- The harness wizard reads what your agents already have before touching anything. Its first choice keeps your own setup and adds Quilt's guidance beside it; you can also set up without a harness.
+- The update notice: a popup and an update page show three lines of what is new, in your language, before you update.
+- Boards of a connected hub: when a connection grants reading boards, that hub's boards appear in HighFive with the hub's name. They are read only; you write on them on their own hub. When the hub is not reached you see what was last read and when.
+- A split terminal tab has one board drawer that follows the pane you last used, with a picker for the boards the tab's panes lead.
+- The default agent has its own tab on the hub screen.
+- HighFive is used more actively: agents are told to put work on a board, and a large request is offered as a board.
+
+### What changed
+
+- Korean text throughout the app, the hub's messages, the manual and the site is written in one formal style.
+- Choice buttons are small rounded rectangles instead of capsules.
+- The terminal lists the fonts installed on your Mac and uses the one you pick. ⌘W closes the tab; ⌃⌘W ends the terminal.
+- The Security screen shows a source you skipped on purpose as a grey line; only a failure is red.
+- Words around switching accounts say what actually happens, in six languages.
+- Codex config folders you use are connected to Quilt as well, and adding, installing and removing cover every folder.
+- The manual's HighFive Drive section matches how driving works now.
+
+### What was fixed
+
+- After an update, the app could open an empty start window while the hub restarted; it now waits for the hub and shows onboarding only when there is no hub.
+- The status line could show a work account in a personal session; it shows the account the session uses.
+- On a tailnet without Funnel allowed, the share link button did nothing; it opens the page to allow it.
+- Publishing an order on a hub in English left its "Publish the order" card open; it closes in any language.
+- Keychain dialogs no longer pop up when Quilt runs with a home folder that has no keychain.
+- The Security screen on a phone: filter chips and links in a line have their proper shape and height.
+
+## 1.0.0-beta.25
+
+### What is new
+
+- Codex picks its model from the account it is signed in with. The hub no longer carries Codex model names: a model you chose is used when your account lists it, otherwise the account's default. This holds for the lead Codex session and for Codex sessions in nodes.
+- When Codex refuses a model for your account ("not supported when using Codex with a ChatGPT account"), the turn goes on with another model from your account's list on the same thread, and the conversation and the Inbox say in a sentence which model was refused, which one is used now and that another account can use it. Quilt never switches to another Codex account by itself.
+- A privacy policy page: quilt.tatters.io/docs/privacy/ (Korean and English).
+- Add an account from a folder you already sign in with (for example `~/.company-codex`): the hub records the folder only and never reads or copies the sign-in. The lead agents' Advanced settings take a config folder (CODEX_HOME, CLAUDE_CONFIG_DIR) beside the command, with a link to edit the settings file directly — write a shell alias such as `CODEX_HOME=~/.company-codex codex` there as a folder and a command.
+
+### What changed
+
+- The notice for a refused Codex model has buttons: Switch account, Keep the model it went on with, and Model settings. After switching accounts by hand, an account can be turned off (kept, with who turned it off and when, and turned on again). Codex accounts have Sign out…, which shows `CODEX_HOME=<folder> codex logout` to run yourself — Quilt never deletes Codex sign-in files.
+- `hubctl config models codex` and the lead agent screen show the account's own model list and say "the account's default" where they said "light default". Codex models no longer show a price tier.
+- The lead terminal panel under a board starts at 45% of the board's height (at least 280px), can be dragged up until only a 160px strip of the board is left, and a double click on its handle makes it tall or puts it back.
+- A board names the person who answers as "person" (not the Mac's login name), and the hub writes board notices and decision evidence in the hub's language.
+
+### What was fixed
+
+- A one-shot agent run started inside a terminal window (`codex exec`, `claude -p`, `agy -p`) no longer takes that window's name, mail or the board it leads: it attaches as a background session (`.bg-n`), so the board's lead panel keeps showing the lead.
+- The model list on codex-cli 0.178 and later: the hub's request was refused ("missing field params"), so the hub fell back to its own list.
+- Install and update no longer keeps saying the hub could not be updated after it came up on the new version a moment later: the app waits up to 90 seconds for the hub, and Try again clears a failure that no longer holds.
+
+## 1.0.0-beta.24
+
+### What is new
+
+- A terminal opens in a window of its own from its head row, the lead terminal panel under a board or the sidebar. One window a terminal; the original place says it is open in a window. The menu bar lists the terminal windows, they reopen where they were when Quilt starts again, and they stay open when the work window closes.
+- One terminal window has one name on the hub. When several agent processes attach from the same window, the one that last used a tool owns the name, the mail and any board it leads; the others wait on standby. Sessions with no terminal window get their own name ending in `.bg-n`.
+- Terminals shows one row per window, with standby processes in small text and windowless sessions in a Background group. A board's lead is picked from open windows only, and the board says when its lead's window has closed.
+- When a new window would take over the name of a closed window that leads a board, the inbox asks first, with Yes and No.
+- On a desktop, a board's three lists (waiting on your decision, waiting for Publish, in progress) fold and open, remembered for each board; a head chip opens its list.
+- A terminal that leads a board opens that board's drawer by default, with the board on top. The Boards chip is always in the terminal head.
+
+### What changed
+
+- A board's columns scroll sideways and each column scrolls down; the board keeps room for its columns when the lists above are open or the terminal below is tall.
+- `hub_here` lists the open windows and the background sessions.
+- A board also reads an order whose file names the board, and says so when the board's own order list leaves it out.
+
+### What was fixed
+
+- Right after an update, the setup wizard no longer stays on "stopped" while the hub restarts: it says the hub is restarting, checks again every few seconds and when the window comes to the front, and has Check again.
+- Board notices for a lead (Publish, answers, comments) reach the process you are talking to, not another process of the same window.
+- Publish in a list no longer does nothing when the board cannot read that order: it says why.
+- A card's drawer no longer draws over the terminal under the board.
+
+## 1.0.0-beta.23
+
+### What is new
+
+- A board's head lists what waits on your decision, which orders wait for Publish and what is in progress — who works on it, where, since when and its last note — three rows each, with See all. The same lists sit in the sidebar's board row and, on a phone, as three folding lines.
+- The terminal head shows a Waiting for Publish chip when an order waits: it lists the orders of every board and publishes one without opening the board.
+- The app's menu and the menu bar or tray menu follow the screen's language.
+- The desktop app can ask for sponsorship from Settings › Help and, at most every 14 days, when the app starts; nothing is locked and nothing shows until a sponsor page is set.
+
+### What changed
+
+- `hub_board_read` lists what waits on a decision, then what waits for Publish, then what is in progress, before what is held.
+
+### What was fixed
+
+- The setup wizard no longer says the hub is stopped when Quilt could not read the hub's token: it says the token could not be read, that the hub is running, and offers Read again. A window opened later keeps using the token of the connection that already works.
+- The Security screen no longer goes blank when a hand-kept target list names its source in one sentence.
+- On a phone, the sidebar's top row sits below the status bar.
+- On a phone, a board's cards no longer overlap or lose their titles in a short column.
+- On a phone, a terminal left through the drawer and opened again no longer jumps.
+
+## 1.0.0-beta.22
+
+### What is new
+
+- Boards are led by a terminal you pick: the board's head shows which terminal leads and what it is doing, its terminal sits under the board (on a phone, a tall sheet from the lead's chip), and what you write on a card reaches the lead's inbox with a seen mark.
+- A board list screen shows every board with its lead, what waits on you and its progress; Drive moved off the sidebar into it.
+- A held card says what frees it: the cards it waits for by their titles, and the task's own words for what unblocks it.
+- Publishing an order folds the cards it grew from into it and keeps the plan's estimate; a finished order shows the estimate, the actual days and the difference.
+- Pins on a mock stay on the element they point at, open on a press, and can be edited, removed, closed and opened again.
+- Switching a terminal's account is also in the terminal's ⋯ menu.
+
+### What changed
+
+- The Board tab draws only the lines that still hold a card; lines that were freed stay in the card's drawer and on the Map.
+- Buttons, tabs and wizard steps are in the screen's language; only an agent's own setting names stay in English.
+- The phone's push line says when Apple or Google refuses this phone's pushes, and a push waits at most a day for a phone that is off.
+- The manual's board chapter is rewritten for boards you can write on, in six languages.
+
+### What was fixed
+
+- On a phone, the decision chip in the terminal head keeps its small size.
+- A board recognises its home hub by the hub's alias or old name too, and reads every task's status from its order.
+- A flow line without text is reported instead of showing as an empty entry.
+- The help's table of contents has space between its rows.
+
 ## 1.0.0-beta.21
 
 ### What is new

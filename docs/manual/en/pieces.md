@@ -84,6 +84,16 @@ You can hand work in words even to a node that has only a shell and no agent.
 
 The **sent** list on the right of the session screen collects what that session sent to other sessions, with its state (queued, waiting, answered).
 
+## Commands agents send: console commands
+
+On a node's card in `<appliqué> settings › Nodes`, **console commands** chooses who decides the commands agents send to the node (`hub_exec`, a command sent to its shell session, a flow's command step). A command you type yourself never waits, whichever you choose.
+
+- **Always ask** (the default) — anything that does more than read waits for a person's yes.
+- **As the approval rules say** — it runs when the [approval rules](gate-policy.md) allow it and waits when they ask.
+- **Send at once — ask only for sensitive commands** — it runs without asking. Sensitive commands still wait for a person: deleting (`rm -rf` and the like), forced git (`push --force`, `reset --hard`), disks and file systems, permissions in bulk, power, killing processes in bulk, removing packages, containers or Kubernetes resources, and any shape the hub cannot read, such as `sh -c`, `eval`, `$(…)` or `curl … | sh`. A command an ask rule matches waits too, and one a deny rule matches is always refused. A request from another connected hub waits as with Always ask. Commands that ran at once are recorded too.
+
+Send at once is a guard against mistakes, not a security boundary: block what must never run with a deny rule in the approval rules. Read-only nodes do not have this setting.
+
 ## Read-only nodes: servers that only send
 
 A read-only node is a Linux server that only sends the hub its operating system, packages and containers, and records such as network connections, logins and privilege escalation. No terminal, command or file request goes to that server. The hub refuses them with the reason (`read-only piece: it only sends`), and the server's `quilt-piece` does not accept them either. Use it when you want agents to read a production server's state but not touch it.

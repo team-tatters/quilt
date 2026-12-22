@@ -36,7 +36,7 @@ This guide is for agents. The person's manual (six languages) covers the same fe
 | Search the project's knowledge base | `kb_search`, `kb_read`, `kb_spec` |
 | Hand on a flow step's result | `flow_next` |
 
-tasks.md has each of these as steps, with what to watch for. tools.md lists every tool with its arguments; it is made from the tools themselves, so it is always current. flows.md and pieces.md say what flows and nodes can and cannot do.
+tasks.md has each of these as steps, with what to watch for. tools.md lists every tool with its arguments; it is made from the tools themselves, so it is always current. flows.md and pieces.md say what flows and nodes can and cannot do. orders.md has the order template: where an order file goes and what goes in it. install.md is the install guide: the steps from the app to the first use, the known errors and the questions to ask, for the guide agent in the start window.
 
 ## Rules that always hold
 
