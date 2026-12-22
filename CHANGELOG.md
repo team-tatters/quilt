@@ -2,6 +2,28 @@
 
 What is new, what changed and what was fixed in each release of Quilt, newest first.
 
+## 1.0.0-beta.28
+
+### What is new
+
+- The Inbox line that says an agent's folder is missing Quilt's connection, guidance or hooks has "Put it in every folder": it fills that folder and checks again, and the line closes when nothing is missing.
+- Pressing a menu bar notice opens the window at the item it is about, on the Mac and on Windows as on Linux (on Windows while the notice is still on screen).
+
+### What changed
+
+- Send directly asks only about commands a rule names: the stock rules end with one that asks about every command, and that one now counts as the default. Deny rules, rules that name commands, and sensitive commands still wait.
+- A node with several agents checks the model server of the agent that is asked for. Another agent whose model server is not ready is left out, said once in the Inbox, and starts on its next turn once the server is ready.
+- The menu bar's settings, notices, usage line and send box are in your language, and its Chinese uses the same word for a hub as the app.
+- The manual has a section on the menu bar, and its settings section follows the settings as they are now.
+- The connecting guide says that full trust given to someone else's computer starts without reading boards.
+
+### What was fixed
+
+- Settings › Received files did not save a folder you picked.
+- Send directly asked about every command under the stock approval rules.
+- A node could not wake when one of its agents' model server was off, even for another agent.
+- The menu bar's Korean quit line was not in the app's formal style.
+
 ## 1.0.0-beta.27
 
 ### What is new
