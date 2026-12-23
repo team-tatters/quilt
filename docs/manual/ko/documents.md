@@ -5,7 +5,7 @@ description: 허브의 문서를 사람과 세션이 함께 쓰는 Documents. �
 
 # Documents와 KB 검색
 
-**Documents**는 허브의 문서를 사람과 세션이 함께 쓰는 곳입니다. 가리킨 Markdown 폴더나 올린 파일(PDF, Office 문서, 표, 메일 등)이 문서가 됩니다. 내가 찾는 결과와 세션이 `kb_search`로 찾는 결과가 같고, 세션은 문서를 직접 고치지 못하고 제안을 남깁니다. 사이드바 허브 상자의 Documents 줄이 열고, 그 아래 묶음 줄은 그 묶음을 고른 채로 엽니다. 탭은 Ask, Search, Manage, Proposals 네 개입니다.
+**Documents**는 허브의 문서를 사람과 세션이 함께 쓰는 곳입니다. 가리킨 Markdown 폴더나 올린 파일(PDF, Office 문서, 표, 메일 등)이 문서가 됩니다. 내가 찾는 결과와 세션이 `kb_search`로 찾는 결과가 같고, 세션은 문서를 직접 고치지 못하고 제안을 남깁니다. 레일의 Documents 패널이 열고(`All documents`), 그 묶음 줄은 그 묶음을 고른 채로 엽니다. 탭은 Ask, Search, Manage, Proposals 네 개입니다.
 
 ![Documents › Search: 섹션 제목 아래의 맞은 줄들과 옆에 열린 문서.](/captures/guide/documents.webp)
 

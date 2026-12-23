@@ -2,6 +2,47 @@
 
 What is new, what changed and what was fixed in each release of Quilt, newest first.
 
+## 1.0.0-beta.29
+
+### What is new
+
+- The console has an icon rail with a panel for each hub, a Summary with tidy cards, and an empty first screen with search, pins, recent items and what waits for you. Each lead agent has its own tab.
+- The phone works as a remote control of the desktop: a top line, a band, dropdowns, a menu and sheets. It says on the first run that it is Quilt's remote, and the board shows the leading terminal first.
+- The board has a Flow (what you must do, the way to the goal, what came before and after a card, the record so far) and a Board of five columns, each showing five cards and "more". A split window shows the turn, estimate and account of one order, and a drawer sits beside the terminal. Mock-ups have their own list; pins are gathered and sent at once.
+- Cover answers flow questions and can take a flow step you hand to it, and publishes an order only when a folder that a person always waits on has been set. A person sees, handles and undoes all of this in the Inbox, on the phone and in Settings.
+- A node is a computer. A screen for this computer shows what is on it, adding a node asks three things (where, how, how far), and model servers and the built-in features have one list. A flow step picks where it runs: on this computer, in a container or in a virtual machine.
+- Each computer reports its CPU, free memory, pressure, power and heat. Node screens show busy, free memory and stale, with a switch per node to turn the report off. Containers that were already on a computer can be listed and read.
+- A new terminal window lets you pick the account and shows the line it will run.
+- Windows tests run on the PC, and LM Studio is found through its lms.exe.
+
+### What changed
+
+- Screen words follow the screen language: about 850 sentences that showed in English, the handoff line, the phone's topic sheet, the rail and security names, and node screens now come from the dictionary in each language. Dates and times follow the app's language. The board keeps its English words.
+- Terminal handoff is offered at 65% of the whole conversation window (1M), the 400k-token line is off by default, and the screen shows "66% of 1M". An old offer is withdrawn, and the size is measured again at the moment of approval.
+- When the same board is read from two hubs, only the one of the home hub counts, and a copy is marked when home cannot be reached.
+- Replacing the operator token gives the old token its grace period on every connection together. The help no longer prints the token.
+- The hub does not start when it cannot read the operator token.
+- Node commands that only read, such as a loop of read commands, are no longer asked about, and some commands that were wrongly taken for reading are now caught.
+- Long answers of agent tools are shortened, and the full text is fetched again by a key. A new terminal starts with a short guide: its name now, unanswered mail, the board it leads and the hub's state.
+- Start guidance also reaches Antigravity, the Codex page tells when its hooks wait for trust, and a forked conversation learns its new name.
+- Manuals in six languages follow the new screens: console layout, board, Cover, nodes and models.
+
+### What was fixed
+
+- A switch of account was reported as failed although it had worked.
+- A late verdict of Cover was used after it was too late.
+- Commands with an option value that looked like a sub-command were not asked about.
+- Stopping and removing a container, and dangerous commands inside one, now wait for a person on a node that sends directly.
+- Seven problems found on a Windows PC, and Go tests that failed there, were fixed.
+- Two unclosed style blocks, tests that touched a person's home folder and tests that failed on main were fixed.
+- The helper model could not pick a model address that was added.
+
+### After updating
+
+- To let Cover publish orders by itself, add the folder a person always waits on in Settings > Away > HighFive. (optional)
+- Terminal handoff now follows 65% of the whole conversation window (1M); a value you put in hub.json yourself is kept as it is. (optional)
+- Before going back to an older version: a model address that has a key, or a setting that turns resource reading off, cannot be read by the older hub (hub rollback keeps it aside). (optional)
+
 ## 1.0.0-beta.28
 
 ### What is new

@@ -5,7 +5,7 @@ description: Ce qu'il faut vérifier quand le hub est injoignable, quand l'agent
 
 # Dépannage et questions fréquentes
 
-Commencez par regarder deux endroits. Le point d'interrogation (**Guide**) en bas de la barre latérale montre ce qui fonctionne et ce qui manque sur le hub que vous regardez, et où le corriger. **This device › Setup** signale, parmi les quatre étapes jusqu'à la première utilisation, celles qui demandent une intervention, avec `needs attention` et une ligne d'explication. Voici les situations fréquentes et la marche à suivre.
+Commencez par regarder deux endroits. Le point d'interrogation (**Guide**) au pied de la barre d’icônes montre ce qui fonctionne et ce qui manque sur le hub que vous regardez, et où le corriger. **This device › Setup** signale, parmi les quatre étapes jusqu'à la première utilisation, celles qui demandent une intervention, avec `needs attention` et une ligne d'explication. Voici les situations fréquentes et la marche à suivre.
 
 ## Le hub est injoignable
 
@@ -24,7 +24,7 @@ Quand le hub répond de nouveau, le message disparaît de lui-même.
 ## L'agent par défaut ne démarre pas
 
 - **« not started yet — the first message starts it »** n'est pas une erreur. Il démarre quand vous envoyez le premier message.
-- Si l'agent est absent de la machine, une carte apparaît dans l'Overview. Installez-le avec `copy the install command`, puis appuyez sur `restart`. Pour qu'un autre agent devienne l'agent par défaut, choisissez-le dans `<hub> settings › Default agent`, puis `save and restart the hub`.
+- Si l'agent est absent de la machine, une carte apparaît dans le Summary. Installez-le avec `copy the install command`, puis appuyez sur `restart`. Pour qu'un autre agent devienne l'agent par défaut, choisissez-le dans `<hub> settings › Default agent`, puis `save and restart the hub`.
 - Si la connexion de l'agent a expiré, reconnectez-vous dans le terminal (`claude auth login`, `codex login`, `agy`). `check again`, dans `<hub> settings › Default agent`, relit l'état.
 - Même un agent installé avec nvm, asdf ou Homebrew est trouvé par le hub dans le PATH du shell de connexion. S'il reste introuvable, indiquez son chemin dans Advanced › command de Default agent.
 

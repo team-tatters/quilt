@@ -5,7 +5,7 @@ description: Documents, where people and sessions share a hub's documents. Makin
 
 # Documents and KB search
 
-**Documents** is where people and sessions share a hub's documents. A Markdown folder you point at, or files you upload (PDFs, office documents, spreadsheets, mail and so on), become documents. What you find and what sessions find with `kb_search` are the same, and sessions cannot edit documents directly; they leave proposals. The Documents row in the hub box in the sidebar opens it, and the collection rows under it open it with that collection chosen. There are four tabs: Ask, Search, Manage and Proposals.
+**Documents** is where people and sessions share a hub's documents. A Markdown folder you point at, or files you upload (PDFs, office documents, spreadsheets, mail and so on), become documents. What you find and what sessions find with `kb_search` are the same, and sessions cannot edit documents directly; they leave proposals. The Documents panel of the rail opens it (`All documents`), and its collection rows open it with that collection chosen. There are four tabs: Ask, Search, Manage and Proposals.
 
 ![Documents › Search: matching lines under section titles, and a document open beside them.](/captures/guide/documents.webp)
 

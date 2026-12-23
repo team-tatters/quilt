@@ -15,15 +15,15 @@ Un móvil es una pantalla que muestra las sesiones, el Inbox y las terminales de
 
 ## La primera vez que lo abres
 
-Una app de móvil que aún no está conectada a un hub se abre en su propia primera pantalla: una frase sobre qué es Quilt, otra que dice que el hub funciona en un Mac o un PC, y tres pasos.
+Una app de móvil que aún no está conectada a un hub se abre en su propia primera pantalla. Dice primero que la app es un mando a distancia de Quilt en tu ordenador y que por sí sola no hace nada: necesita la app de Quilt en marcha en un ordenador de escritorio (Mac, Windows o Linux), y el móvil conectado a ella. Después vienen tres pasos.
 
-1. Instala Quilt en el Mac o PC donde funcionan tus agentes.
+1. Instala y abre Quilt en el ordenador de escritorio donde funcionan tus agentes.
 2. En esa máquina, abre Add a device. Muestra un QR.
 3. Apunta la app de cámara del móvil al QR. Quilt se abre y pregunta qué hub es antes de conectar. También vale un enlace enviado desde el Mac y abierto en el móvil.
 
 La app no tiene escáner de QR propio. Cuando la app de cámara lee el QR, Quilt se abre con un enlace `quilt://`, y la app pregunta qué hub es antes de conectarse (ver «Emparejar un móvil» más abajo). Si se abre con un enlace, va directo a esa pregunta, sin pasar por la primera pantalla.
 
-Antes de conectarlo, Inbox · Home · Terminals en la barra inferior dicen en una frase qué mostrará esa pestaña una vez conectado, con un botón `Connect to a hub` que vuelve a la primera pantalla. `no hub`, al final de la barra superior, también abre la primera pantalla. La primera pantalla dice además que, para llegar al Mac fuera de casa, el Mac y el móvil necesitan Tailscale con la sesión iniciada en la misma cuenta, con `Get Tailscale`, y avisa de usar solo la misma Wi-Fi. Si no puedes apuntar la cámara al QR, abre `Advanced — paste a link` y pega el enlace copiado en la máquina del hub. `This device › Connect to a hub`, en Settings, es el mismo lugar.
+Antes de conectarlo, el menú ≡ contiene Terminals, Inbox, `No hub yet` y Ajustes, y las pantallas Terminals e Inbox dicen cada una en una frase qué mostrarán una vez conectado, con un botón `Connect to a hub` que vuelve a la primera pantalla. `no hub`, en el centro de la barra superior, también abre la primera pantalla. La primera pantalla dice además que, para llegar al Mac fuera de casa, el Mac y el móvil necesitan Tailscale con la sesión iniciada en la misma cuenta, con `Get Tailscale`, y avisa de usar solo la misma Wi-Fi. Si no puedes apuntar la cámara al QR, abre `Advanced — paste a link` y pega el enlace copiado en la máquina del hub. `This device › Connect to a hub`, en Ajustes, es el mismo lugar.
 
 Cuando un enlace no conecta, una frase dice qué corregir y las palabras del propio hub quedan plegadas debajo, en `the hub's words`.
 
@@ -66,7 +66,7 @@ Guarda como perfiles los sitios entre los que te mueves, como la LAN de casa, la
 
 ![Quilt en un móvil tras escanear un código QR: el nombre, la dirección y el pin de la clave del hub, con connect y cancel.](/captures/guide/phone.webp)
 
-Un QR y su enlace funcionan una sola vez, en un plazo de 10 minutos. Si escaneas uno ya usado o caducado, la app te dice el motivo y no hace nada, así que crea uno nuevo. Un móvil solo tiene el token de un hub, y los demás hubs conectados a ese hub aparecen en la barra lateral a través de él.
+Un QR y su enlace funcionan una sola vez, en un plazo de 10 minutos. Si escaneas uno ya usado o caducado, la app te dice el motivo y no hace nada, así que crea uno nuevo. Un móvil solo tiene el token de un hub, y los demás hubs conectados a ese hub aparecen a través de él en Hubs, en el menú ≡.
 
 ## Cuando cambia la red
 
@@ -76,11 +76,31 @@ Si una dirección responde con otra clave, ese hub no se usa y la línea de cone
 
 ## Usar el móvil
 
-El móvil muestra la misma consola con el ancho de un móvil. En la barra inferior están Inbox · Home · Terminals · Settings, y el botón de menú abre la lista de tarjetas de hub.
+El móvil es un mando a distancia: la terminal en la que trabajas ocupa toda la pantalla, y todo lo demás está a un toque.
 
-- **Inbox.** Primero lo que necesita tu mano, y debajo lo que solo tienes que leer. Las aprobaciones se deciden con Approve, Deny (con una nota) o Later.
-- **Terminales.** Tienen barra de teclas, campo de texto y adjuntos de fotos y archivos ([Terminales](terminals.md)).
+**La barra superior** es la misma en todas las pantallas. A la izquierda está ≡, el menú de las áreas. A la derecha está el icono de Inbox con el número de cosas que te esperan; abre el Inbox como una hoja desde cualquier pantalla. En el centro está lo que estás mirando:
+
+- **En una terminal**, el nombre de la terminal, su hub y su estado con ▾. Púlsalo para ver la lista de terminales, agrupadas por hub: cada fila con la palabra de su estado y ×, `New terminal on <machine>` para cada hub, y las terminales que terminaron plegadas bajo `Past terminals`. × termina la terminal y siempre pregunta antes; la terminal de un agente puede terminar con o sin escribir un traspaso. Desliza hacia un lado sobre el nombre para ir a la terminal en marcha siguiente o anterior. Mantén pulsada una fila para +30 min, `Change to watch only`, `Take back`, `Share with…` y `Reorder`.
+- **En otras pantallas**, el nombre de esa área. En la pantalla de un hub y en Flows, Artifacts, Documents y Security, ▾ elige el hub cuando hay más de uno; en Boards y en un tablero, ▾ elige el tablero.
+
+**La franja bajo la barra superior** aparece solo en una terminal, y dice topic · account · Boards · ⚙.
+
+- **Topic** abre `Name, topic and icon`: el nombre, el tema, el proyecto, si se muestra en el Inbox de otros hubs, y el icono.
+- **Account** (en Claude y Codex) abre las cuentas del agente con lo que ha usado cada una, `Sign in or add an account…` y `Hand work to another agent…`, que abre Send….
+- **Boards** abre, en una hoja desde abajo, lo que el cajón junto a un terminal muestra en el escritorio: un tablero, con lo que espera por ti primero, luego el trabajo de esta terminal, los grupos hacia el objetivo y los otros tableros ([HighFive y Jobs](highfive.md)).
+- **⚙** abre los ajustes de la terminal: qué se ejecuta en ella y su modelo, como qué está conectada, su cuenta, uso, contexto y estado, y luego `Name, topic and icon…`, `Switch account…`, Boards, `Show in other hubs`, `Terminal bridge`, `Copy folder` y compartir, y `End terminal…` al final del todo.
+
+**El menú ≡** entra desde la izquierda. De arriba abajo: Terminals, con hasta cuatro terminales recientes debajo para ir directo a ellas y `Show all · New terminal`; Inbox; Boards; Hubs, una fila por hub; y bajo More, Agents, Nodes, Flows, Artifacts, Documents, Security y Ajustes. Donde estás ahora aparece resaltado. Mantén pulsada la fila de un hub para reordenar los hubs.
+
+**Al elegir un área**, el menú se cierra y el área ocupa toda la pantalla. Arriba, `Back to <terminal>` vuelve a la última terminal que miraste. Terminals va a la última terminal; si no hay ninguna abierta, abre la pantalla de terminales, cuyas pestañas son Open, Past y Bridges. En Past, `Clear past terminals` las oculta en este móvil y no borra nada. Un hub abre su pantalla con las mismas pestañas que en el escritorio (Summary, Activity, una por agente predeterminado) y `Settings ↗`. Agents y Nodes son listas agrupadas por hub.
+
+**Boards** lista cada tablero abierto en una fila, su terminal líder y lo que está haciendo, el siguiente paso, y lo que espera una decisión o está bloqueado. Los tableros que ninguna terminal dirige, o cuyo líder no está conectado, van primero. `Boards by hub` y `Start a new goal` están debajo de la lista.
+
+- **Inbox.** La hoja del icono muestra lo que espera; las aprobaciones se deciden ahí mismo con Approve, Deny (con una nota) o Later, y `Open Inbox` abre el Inbox completo, igual que Inbox en el menú ≡. En el Inbox, primero lo que necesita tu mano, y debajo lo que solo tienes que leer.
+- **Terminales.** Tienen barra de teclas, campo de texto y adjuntos de fotos y archivos ([Terminales](terminals.md)). Al mantener pulsado el texto salen Copy, Copy as shown, Paste y Select All.
 - **Ajustes.** Ves los ajustes de ese hub. Los pasos que solo se pueden hacer en la máquina del hub dicen "Applies on <máquina>". La excepción son los cambios de skills y plugins, que también se aplican desde un móvil emparejado ([Skills y plugins](skills.md)).
+
+**Atrás en Android** cierra primero lo más cercano: una hoja, luego la lista de terminales o el menú ≡, luego la pantalla del área, que vuelve a la última terminal. En una terminal, atrás deja la app en segundo plano.
 
 ![En el móvil: codex-1 quiere ejecutar un comando. Lo apruebas, lo rechazas con una nota o lo dejas para después.](/captures/android-phone-approval-412.webp)
 
@@ -114,5 +134,5 @@ Los dispositivos conectados aparecen en `<hub> settings › Incoming: connected 
 ![Los ajustes Connections de un hub: las consolas y móviles emparejados, los nodos en los que cada dispositivo puede abrir terminales, y si el trabajo enviado por otros hubs se ejecuta al instante o espera en el Inbox.](/captures/devices.webp)
 
 - **machine terminals.** Las terminales de la propia máquina donde se ejecuta el hub. Al principio están desactivadas, y solo se activan en la máquina del hub. Cada pulsación llega al hub directamente, así que no hay que guardar aparte. Al desactivarlas, la pantalla de terminal de ese dispositivo se cae en menos de un segundo, y la terminal y el programa que hay dentro siguen.
-- **Terminales y archivos de los nodos.** Se permiten nodo por nodo. Un nodo de solo lectura no se abre desde ningún dispositivo.
+- **Terminales y archivos de los nodos.** Se permiten nodo por nodo. Un equipo con permiso de solo ver no se abre desde ningún dispositivo.
 - `cut off` desconecta solo ese dispositivo. También se borra la dirección de notificaciones push del móvil.

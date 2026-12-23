@@ -1,41 +1,69 @@
 ---
 title: Hubs and the default agent
-description: The console's sidebar and hub screen, the one settings laid out by what you come to do, the menu bar, and how to choose, name and restart the default agent.
+description: The console's rail, panel, first screen and hub screen, the one settings laid out by what you come to do, the menu bar, and how to choose, name and restart the default agent.
 ---
 
 # Hubs and the default agent
 
-A hub is the Quilt server together with its nodes and its default agent. One runs on each device, and you can also keep several on one machine. The console starts on the hub screen, and in the sidebar only the hub you are looking at opens out as a box. The default agent is the hub's own session rather than a node's; it is always up and receives work.
+A hub is the Quilt server together with its nodes and its default agent. One runs on each device, and you can also keep several on one machine. The default agent is the hub's own session rather than a node's; it is always up and receives work.
 
-## The sidebar
+The work window has three parts from the left: the **rail**, a narrow column of icons that is always there; the **panel** beside it, which lists one area at a time; and the screen, with its tabs at the top. The console starts on the hub screen of this machine's hub.
 
-From the top, it is laid out like this.
+## The rail and the panel
 
-- **Inbox.** What is waiting for you. The number beside it is the count of things waiting for your decision ([Inbox](inbox.md)).
-- **Terminals.** Terminals on the machine this console is on. When an agent started in a terminal is attached to the hub, a **Terminal bridges** row appears under it ([Terminals](terminals.md)).
-- **Hubs.** The hubs this console knows. Only the one you are looking at opens out as a box; the rest are one line each with name and state. Pressing a line switches to that hub. The `+` beside the title (`Connect a hub`) opens the fourth station of `Settings › Setup`, `Other devices & hubs`, at that branch. Bringing in another device or a hub on another machine starts there, or at the two buttons at the head of `Settings › Devices and other hubs` ([The phone and devices](phone.md), [Handing off work and connecting hubs](handoffs.md)). `New hub here`, which puts one more hub on this machine, is in `Settings › Devices and other hubs › Hubs this app opens`, the command palette, and a line inside that station.
-- **App rows.** Pressing a row marked `app`, such as Claude, Codex or LM Studio, opens a small menu. In the desktop app, `Open <app>` brings that app to the front when it is on this machine. For LM Studio, `Models and Helper Model…` goes to `Settings › Agents and models › Helper model`; for an agent's app, `Connect Agents…` goes to Connect agents with that agent chosen. Quilt cannot see the conversations inside the app.
-- At the very bottom, **Settings** (the same name on every platform), the question mark (**Guide**), and the usage number (for example `5h 59%`). Settings opens the Setup page while any of Setup's four stations is left, and once all are done, the page you last looked at. Guide shows what works and what is missing on the hub you are looking at. The usage number is the limit of the agent account in use now, and pressing it opens `Settings › Agents and models › Account limits`.
+The rail holds one button per area. From the top they are Inbox, Terminals, Boards, Agents, Nodes, Flows, Artifacts, Documents, Security and Hubs; Settings and the question mark (**Guide**) sit at its foot. The area names are in English in every language; hold the pointer on a button to see its name. Pressing an area opens its list in the panel, and pressing the same button again folds the panel away so the screen gets wider. The console remembers the area you chose and whether the panel was folded.
 
-Inside the open hub box are Activity, the default agent (a row such as `claude-1 · lead agent`), **Nodes** (one row and state per node), **HighFive**, **Flows** (Beta), and **Documents** with the document collections. You can fold Nodes with ▾; nodes that are waiting for a person or failed to start stay visible when folded.
+The Quilt mark at the very top of the rail opens the first screen (below). The tabs you had open stay where they are.
 
-The thin strip at the bottom of the screen says how this console is attached to the hub. On the left are the hub's name and credentials; on the right are reload (↻), the interval at which it reloads by itself (auto refresh, 10 seconds by default), and **connection**. The command palette (⌘K) finds screens, settings and sessions by name from anywhere. The number keys pick the tabs at the top: ⌘1 to ⌘9 (Ctrl+1 to Ctrl+9 on Windows · Linux) bring the first to the ninth tab after the hub's tab to the front, and ⌘0 (Ctrl+0) opens this machine's hub Overview, switching to this machine's hub if another one is shown. They work with the keyboard in a terminal too, and the shell does not receive them; the phone layout has no such keys.
+The rail shows a number only for what waits for a person: on Inbox, the things waiting for your decision ([Inbox](inbox.md)); on Boards, the decisions boards wait for and the blocked cards ([HighFive and Jobs](highfive.md)). Security shows a dot when there is something to look at, and Settings shows one when a newer release is out.
+
+**What each area's panel lists.** When the console knows more than one hub, the panel groups its list by hub, under a head with the hub's name and where it runs (`this machine` or `on another machine`). With one hub there is no head.
+
+- **Inbox.** What waits for you on each hub, five rows at most with the rest under `{n} more in the Inbox`; what you have read and what passed between agents are folded under `Read` and `Between agents`.
+- **Terminals.** The terminals on this machine, with `+` for a new terminal and the Terminals row that opens all of them. Agents, terminals and apps are grouped when there is more than one kind. A terminal whose program ended and that has been quiet for more than seven days folds under `Past`. When an agent started in a terminal is attached to the hub, a **Terminal bridges** row appears here ([Terminals](terminals.md)). Terminals of other machines and those `Shared with you` follow.
+- **App rows.** In the apps group of Terminals, pressing a row such as Claude, Codex or LM Studio opens a small menu. In the desktop app, `Open <app>` brings that app to the front when it is on this machine. For LM Studio, `Models and Helper Model…` goes to `Settings › Agents and models › Helper model`; for an agent's app, `Connect Agents…` goes to Connect agents with that agent chosen. Quilt cannot see the conversations inside the app.
+- **Boards.** Each hub's boards, with `Start a new goal` and the Cover row; closed boards are folded ([HighFive and Jobs](highfive.md)).
+- **Agents.** Each hub's default agents and the nodes' sessions.
+- **Nodes.** Each hub's computers: this computer on top, the folders, containers and virtual machines inside it under it, then the other computers with `connected` or `not connected`, and `Add a node`. Documents, artifacts and model servers are not here ([Nodes](pieces.md)). Ones that are off fold into one line.
+- **Flows, Artifacts, Documents, Security.** Each hub's row for that screen; Documents also lists the document collections ([Documents](documents.md)).
+- **Hubs.** The hubs this console knows, each with its state. Pressing one switches to that hub, and Activity sits under the hub in front. The `+` (`Connect a hub`) opens the fourth station of `Settings › Setup`, `Other devices & hubs`, at that branch. Bringing in another device or a hub on another machine starts there, or at the two buttons at the head of `Settings › Devices and other hubs` ([The phone and devices](phone.md), [Handing off work and connecting hubs](handoffs.md)). `New hub here`, which puts one more hub on this machine, is in `Settings › Devices and other hubs › Hubs this app opens`, the command palette, and a line inside that station.
+
+At the foot of the panel are the language and the usage number (for example `5h 59%`), the limit of the agent account in use now; pressing it opens `Settings › Agents and models › Account limits`. Settings at the foot of the rail opens the Setup page while any of Setup's four stations is left, and once all are done, the page you last looked at. Guide shows what works and what is missing on the hub you are looking at.
+
+**Changing the rail.** `Settings › Appearance › Rail` lists the areas in the rail's order. Drag a row, or move it with Alt+↑/↓, and turn off the areas you do not use. Inbox is always shown, and Settings stays at the foot. `Reset rail` puts back the first order. The hub keeps this, so every console of yours shows the same rail.
+
+**Narrower windows.** Between 721 and 1023 pixels wide the rail stays and the panel opens over the screen; choosing a row closes it. At 720 pixels and below the console takes the phone layout ([The phone and devices](phone.md)).
+
+The thin strip at the bottom of the screen says how this console is attached to the hub. On the left are the hub's name and credentials; on the right are reload (↻), the interval at which it reloads by itself (auto refresh, 10 seconds by default), and **connection**. The command palette (⌘K) finds screens, settings and sessions by name from anywhere. The number keys pick the tabs at the top: ⌘1 to ⌘9 (Ctrl+1 to Ctrl+9 on Windows · Linux) bring the first to the ninth tab after the hub's tab to the front, and ⌘0 (Ctrl+0) opens this machine's hub Summary, switching to this machine's hub if another one is shown. They work with the keyboard in a terminal too, and the shell does not receive them; the phone layout has no such keys.
+
+## The first screen
+
+When no tab is in front (all tabs are closed, or you pressed the Quilt mark), the first screen shows.
+
+- **The search line.** "Where to?" opens the command palette (⌘K), which finds a screen, a terminal, a board or a command.
+- **Pinned.** The hubs, boards, terminals and nodes you open often. `Add pin` finds one to pin, and the pin on a Recent row pins that row; × takes a pin off. The hub keeps the pins, so they are the same on each of your consoles. A hub too old to keep them says so, and the pins then stay on this device only.
+- **Recent.** What you opened last on this device, newest first, six at most.
+- **Inbox.** At the bottom, how many things wait for you, leading to the Inbox.
+
+A pin or recent row whose hub is gone, not connected or not answering stays with one line saying why.
 
 ## The hub screen
 
-Press a hub's name in the sidebar to open it. Its tabs are Overview, Activity and Default agents, then **Settings ↗**, which is not a tab of this screen but opens the settings with this hub chosen (in the desktop app, the settings window).
+Press a hub in the Hubs panel (or ⌘0 for this machine's hub) to open it. Its tabs are **Summary**, **Activity**, and one tab for each default agent with its name, state and unread turns.
 
-- **Overview.** What is waiting for you and the counts, sessions (the default agent and the nodes' sessions), one line per node, jobs, and what happened. The head has `New terminal`, `Send file…` (when there is a connected hub, [Sending files](files.md)) and `Hand off work`. When there is something to do, a row leading to it appears at the top. For example: this machine has no hub (This machine has no hub yet), a newer hub is available (`update the hub`), the default agent could not start, an instructions file was found. When there is nothing to do, there is no row.
+- **Summary.** The head has the hub's name, where it runs, one line on how many sessions are working and nodes awake, and `New terminal`, `Send file…` (when there is a connected hub, [Sending files](files.md)) and `Hand off work`. Below it come, in order: **Needs you**, what waits for you with `Open Inbox`, and the notice lines (for example, this machine has no hub yet, a newer hub is available — `update the hub` —, an instructions file was found); **Try these first**, until all three are done ([Getting started](getting-started.md)); a card when the default agent could not start; **Recent work** with the open handoffs; the **Nodes** card; and the jobs. The Summary has no card for the agents: each default agent has its own tab.
 - **Activity.** The record of what happened in this hub. You can follow who handed what to whom all the way through.
-- **Settings ↗.** Opens the one settings with this hub chosen at its head. A connected hub whose settings do not open from this console keeps it off, with the reason beside it.
+- **A default agent's tab.** The same screen as described in The default agent below.
 
-![A hub's Overview: what is waiting for you, the default agents claude-1 and codex-1, the nodes and their states, recent work shown with open work, and jobs.](/captures/guide/applique.webp)
+On a desktop-width screen there is no Settings tab on the hub screen; Settings is at the foot of the rail.
+
+![A hub's Summary: what is waiting for you, the nodes and their states, recent work shown with open work, and jobs.](/captures/guide/applique.webp)
 
 ## Settings
 
 The settings are one, laid out by what you come to do, and the same on every platform: the desktop app's settings window, a browser and a phone show the same pages in the same order. Choose a hub at the head, and its settings stand on the same pages as this device's own. A section kept on this device only says `This device only` beside its name; every other section belongs to the chosen hub and reads and writes that hub's settings file (`hub.json`).
 
-**In the desktop app, it is one settings window.** In the Mac · Windows · Linux app the settings are not in the work window but in one separate **settings window**. `Settings…` in the app menu (⌘,; Ctrl+, on Windows · Linux) and `Settings` at the bottom of the sidebar open it at Setup while Setup is left, and once it is done, at the page you last looked at. The command palette and the place links around the screens open it at their section, and a link in a sentence on screen carries that section's real name (for example `Settings › Agents and models › Default agent`). Opening settings leaves the work window's tabs · sidebar · terminals as they are, and if the window is already open, it comes to the front. When you save in the settings window, the work window rereads the new value right away. On the phone, `Settings` in the bottom bar opens the same pages as a list; in the browser, `Settings` at the bottom of the sidebar or a hub screen's `Settings ↗` opens them.
+**In the desktop app, it is one settings window.** In the Mac · Windows · Linux app the settings are not in the work window but in one separate **settings window**. `Settings…` in the app menu (⌘,; Ctrl+, on Windows · Linux) and Settings at the foot of the rail open it at Setup while Setup is left, and once it is done, at the page you last looked at. The command palette and the place links around the screens open it at their section, and a link in a sentence on screen carries that section's real name (for example `Settings › Agents and models › Default agent`). Opening settings leaves the work window's tabs · panel · terminals as they are, and if the window is already open, it comes to the front. When you save in the settings window, the work window rereads the new value right away. On the phone, `Settings` at the end of the ≡ menu opens the same pages as a list. In a browser, Settings at the foot of the rail opens them as a screen, and the panel becomes the list of settings pages; press Settings again to fold it.
 
 Setup comes first, then four groups: Every day, Connections, Workspace and Manage. Each page says in one sentence what it is for, and a page that has a state to show begins with a card that shows it now (Approvals and safety, Network, Devices and other hubs); what you change is below that card.
 
@@ -63,7 +91,7 @@ Setup comes first, then four groups: Every day, Connections, Workspace and Manag
 
 You save each section with the `save` right below its fields; a switch that says it saves at once does so when pressed. There is no button that saves everything at once. Each save keeps the previous version on the hub, and you can restore it in Backup and moving. If you change a field the hub reads only when it starts, the button changes to `save and restart the hub`. Search settings at the top left and the command palette find pages and sections by their names and words, in the screen's language and in English (for example `network` or `phone`).
 
-**Usage.** The number at the bottom of the sidebar (for example `5h 59%`) is the same reading as `Settings › Agents and models › Account limits`. When you switch accounts (for example, from your personal account to your work account for a work project), only the account in use now stays at the bottom, and Account limits shows, for each account, the sessions using it and the recent switch rows. An account no longer in use stays in the folded `Other accounts seen on this hub` below with the last numbers read, so you can see when that account's limit frees up. The bottom stays as it is; how full each session's own conversation is shows as a ring on its row ([Terminals](terminals.md)).
+**Usage.** The number at the foot of the panel (for example `5h 59%`) is the same reading as `Settings › Agents and models › Account limits`. When you switch accounts (for example, from your personal account to your work account for a work project), only the account in use now stays at the foot of the panel, and Account limits shows, for each account, the sessions using it and the recent switch rows. An account no longer in use stays in the folded `Other accounts seen on this hub` below with the last numbers read, so you can see when that account's limit frees up. The foot of the panel stays as it is; how full each session's own conversation is shows as a ring on its row ([Terminals](terminals.md)).
 
 **Adding an account.** `Settings › Agents and models › Accounts` holds your own subscription accounts, each in a folder of its own on the hub's machine where you sign in with the agent's own login; Quilt keeps no token of them. `Add an account` begins with `Found on this Mac` (`Found on this computer` on other systems): the agents signed in on the hub's machine, one row each with the agent, the account and where its sign-in is kept, and `Add` on the row. No token or other secret is read or shown, and a console on another machine sees the agent and its state without the account's email. `A new account by name` adds one that is not signed in yet: choose the agent, give it a name, tick that the account is yours, and press `Add`. The hub makes a folder of its own for it; sign in once in that folder with `Sign in here`, which opens a terminal there with the agent's own login, or by copying the line it shows (for example `CODEX_HOME=… codex login`) into a terminal on the hub's machine, then press `Look again`. A folder you already use, such as `~/.company-codex`, is added as it is under `A folder already signed in`. Your own sign-in stays as it is. A session on a local node then opens with the first ready account of its agent. When that account reaches its limit or its sign-in expires, the Inbox (or HighFive) asks whether to wait (or sign in again) or to hand the work to another agent; Quilt does not move it to another account of the same agent by itself, and moving it is yours to choose ([Nodes](pieces.md)). `claude.main` and your own terminals always stay on your own sign-in. Antigravity is found but `used as it is`: its sign-in is a single keychain entry that cannot be split into accounts. When nothing is found, one line says why (not signed in, or only in the keychain).
 
@@ -81,7 +109,7 @@ The desktop app stays in the Mac's menu bar (the notification area tray on Windo
 - **Attention.** Accounts past their usage limit, sessions whose conversation is nearly full, work another hub handed here, and updates you must do: three lines at most, and one more line for the rest. A limit opens `Settings › Agents and models › Account limits`; the others open that session or the Inbox.
 - **Send….** The five sessions this device sent to last. On a Mac a small box asks what to send and a notification says how it went; on Windows and Linux, and before you have sent anything, the window's `Send…` opens ([Inbox](inbox.md)).
 - **Recent artifacts.** The five latest artifacts (below).
-- **Usage.** One line with how much of its current session limit the default agent's account has used, as at the bottom of the sidebar.
+- **Usage.** One line with how much of its current session limit the default agent's account has used, as at the foot of the panel.
 - **Terminal windows.** Terminals you opened in their own window, by title. They stay open when the work window closes, and this is where you find them.
 - `Open Quilt`, `Settings…` and `Quit Quilt (the hub keeps running)`. When the hub does not answer, the menu says `Hub not connected` and keeps only Send…, Recent artifacts and these three.
 
@@ -97,7 +125,7 @@ The desktop app stays in the Mac's menu bar (the notification area tray on Windo
 
 The default agent is one of `claude.main`, `codex.main` and `antigravity.main`. It does not start when the hub starts; the first message to that session starts it. Messages from the console, `hubctl send`, relays from other sessions, jobs and HighFive all start it, so there is no need to press start. A session that has not started shows as an empty ring, with "not started yet — the first message starts it" above the input. This is the normal state and nothing needs fixing.
 
-Press the default agent's row to open its screen. The tabs are Conversation (the conversation), Terminal (the hub's shell and taking over the conversation), Handed out (work this session handed off) and What it is told (the instructions this session reads).
+Press the default agent's tab on the hub screen, or its row in the Agents panel, to open its screen. The tabs are Conversation (the conversation), Terminal (the hub's shell and taking over the conversation), Handed out (work this session handed off) and What it is told (the instructions this session reads).
 
 What it is told is a read-only preview. It shows what each layer reads, but nothing is edited there: the link on the `Edited in one place, with Changes and Undo:` line under its head (`<appliqué> settings › Roles and instructions`) goes to the one place instructions are edited, which shows what would change first and takes it back with Undo.
 
@@ -126,7 +154,7 @@ On screen the default agent shows by a name rather than its session id. If you d
 
 ### When the default agent could not start
 
-If the default agent's program is not on that machine or could not start, a card appears on the Overview. Copy the install command with `copy the install command`, install it, and start it again with `restart`. To make another agent on that machine the default agent instead, go to `Default agent`.
+If the default agent's program is not on that machine or could not start, a card appears on the Summary. Copy the install command with `copy the install command`, install it, and start it again with `restart`. To make another agent on that machine the default agent instead, go to `Default agent`.
 
 ### When Codex or Antigravity is the default agent
 

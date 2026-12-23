@@ -11,10 +11,10 @@ Las sesiones se pasan trabajo de tres formas: **enviar**, **preguntar** (la resp
 
 - **Hablarle al agente de una terminal.** Si le dices un trabajo a un agente conectado por el puente de terminal, ese agente usa las herramientas del hub (`hub_send`) para enviar, preguntar o traspasar trabajo a otras sesiones. El campo de texto del agente predeterminado está bloqueado al principio, así que el trabajo se da por una terminal ([Hubs y el agente predeterminado](appliques.md)).
 - **Preguntar con @nombre.** En el campo de texto de la pantalla de una sesión, escribe `@codex-1 …` para preguntarle a esa sesión. Las sesiones de un hub conectado son `@<hub>/<nombre>`.
-- **Send… en el Inbox.** Elige entre las sesiones de este hub y de los hubs conectados, y envía un mensaje o una pregunta. `Hand off work`, en el Overview, abre el mismo panel.
+- **Send… en el Inbox.** Elige entre las sesiones de este hub y de los hubs conectados, y envía un mensaje o una pregunta. `Hand off work`, en el Summary, abre el mismo panel.
 - **Repartir entre varias terminales.** Para un trabajo grande, el agente de una terminal pasa a ser el constructor y sube una propuesta de reparto, y una persona la revisa y la ejecuta ([Repartir el trabajo](work-split.md)).
 
-El trabajo que pasa una sesión se reúne en la pestaña **Handed out** y en la lista sent de la pantalla de esa sesión, y el Overview cuenta lo que aún no se ha cerrado como `open handoffs`. Las filas que se pasaron las sesiones entre ellas están tras el chip **Agents** del Inbox, y el trabajo abierto dice hasta dónde ha llegado ([Inbox](inbox.md)).
+El trabajo que pasa una sesión se reúne en la pestaña **Handed out** y en la lista sent de la pantalla de esa sesión, y el Summary cuenta lo que aún no se ha cerrado como `open handoffs`. Las filas que se pasaron las sesiones entre ellas están tras el chip **Agents** del Inbox, y el trabajo abierto dice hasta dónde ha llegado ([Inbox](inbox.md)).
 
 **Explain: verlo antes de traspasar.** En todos los lugares donde sacas trabajo, a la izquierda del botón principal está `Explain`. Al pulsarlo, estima de antemano lo que hará ese trabajo en cinco apartados (What you need to do, What will happen, What will change, What may ask you, Risks and unknowns). Los hechos que conoce el hub y las suposiciones del modelo se marcan por separado, y no se ejecuta nada.
 
@@ -26,7 +26,7 @@ Para que otro hub pueda llegar, los dos hubs tienen que escuchar en la red priva
 
 ### Buscar, elegir, pedir y obtener permiso
 
-Abre la cuarta parada de `This device › Setup`, **Other devices & hubs**, y elige `Connect a hub`. Todas las entradas para conectar abren esta misma parada: `Connect a hub` en la paleta de comandos, el `+` de Hubs en la barra lateral, el mismo botón en la cabecera de `This device › Hubs here` y de `<hub> settings › Connections`, `This device › Connect to a hub` y connection en la franja inferior de la pantalla la abren con esa rama ya elegida. Abierta desde una de ellas, empieza en Choose (se salta Find), su cabecera dice `Setup · station 4 of 4 · opened from <that place>`, y el botón para volver (`Back to <that place>`) regresa allí. La pantalla de conexión está dentro de Choose, en esa parada, y la línea `Connected now: …` debajo señala lo que ya está conectado, en `<hub> settings › Incoming: connected here`. En el móvil no se puede elegir esta rama; la conexión se hace en la máquina donde está el hub.
+Abre la cuarta parada de `This device › Setup`, **Other devices & hubs**, y elige `Connect a hub`. Todas las entradas para conectar abren esta misma parada: `Connect a hub` en la paleta de comandos, el `+` del panel Hubs, el mismo botón en la cabecera de `This device › Hubs here` y de `<hub> settings › Connections`, `This device › Connect to a hub` y connection en la franja inferior de la pantalla la abren con esa rama ya elegida. Abierta desde una de ellas, empieza en Choose (se salta Find), su cabecera dice `Setup · station 4 of 4 · opened from <that place>`, y el botón para volver (`Back to <that place>`) regresa allí. La pantalla de conexión está dentro de Choose, en esa parada, y la línea `Connected now: …` debajo señala lo que ya está conectado, en `<hub> settings › Incoming: connected here`. En el móvil no se puede elegir esta rama; la conexión se hace en la máquina donde está el hub.
 
 1. **Buscar.** El hub pregunta a las máquinas de la red privada si Quilt responde. Cada fila muestra la máquina, el sistema operativo, la versión de Quilt y el estado (`answers`, `no answer`, `offline`, `connected`, `this machine`). Si la red no es Tailscale, escribe las direcciones en `addresses to ask`.
 2. **Elegir.** Pulsa `connect` y elige de quién es esa máquina (`Mine` o `Someone else's`) y qué permitir.
@@ -62,14 +62,14 @@ La máquina de otra persona no recibe nodes ni settings de esta máquina, y esos
 
 ## Después de conectar
 
-El hub conectado entra como una fila en Hubs de la barra lateral, y aparece como **tarjeta de conexión** arriba de `<hub> settings › Incoming: connected here`. La tarjeta dice cuándo y por qué vía (la misma máquina, Tailscale directo · por relé) se conectó, y tiene dos frases: "de este lado → al otro" y "del otro → a este".
+El hub conectado entra como una fila en el panel Hubs, y aparece como **tarjeta de conexión** arriba de `<hub> settings › Incoming: connected here`. La tarjeta dice cuándo y por qué vía (la misma máquina, Tailscale directo · por relé) se conectó, y tiene dos frases: "de este lado → al otro" y "del otro → a este".
 
 - `change` cambia los permisos. Lo que este lado puede hacer en el otro solo se puede reducir; ampliarlo lo hace la persona del otro lado.
-- `cut off` pregunta una vez y borra, en los dos hubs, el token del otro y su lugar en la barra lateral.
+- `cut off` pregunta una vez y borra, en los dos hubs, el token del otro y su lugar en el panel Hubs.
 
 **Cuando cambia una dirección.** Los hubs conectados se reconocen por sus claves e intercambian las direcciones en las que se les llega cada vez que se saludan. Cuando uno cambia su perfil de red en Reach, comunica su nueva dirección a los hubs conectados al momento. Una conexión que no se encuentra en ninguna parte se queda en su tarjeta con su dirección antigua. Escribe la nueva dirección en esa tarjeta y pulsa `use this address`: el hub pregunta al que alcanzó las direcciones actuales de los demás hubs conectados y arregla también los perdidos. Si hay dos o más perdidos, una línea encima de las tarjetas lo dice; basta con arreglar uno. Una dirección que responde con otra clave no se acepta.
 
-**Un hub conectado con Send work.** Como no se abren sus pantallas, su fila de la barra lateral lleva `sends work only` y no se abre al pulsarla. El trabajo se envía desde el final de la lista `Send…` del Inbox (`<hub>/<sesión> · sends work only`). Se ejecuta cuando la persona de ese lado lo deja pasar, y cuando llega la respuesta, aparece en For you de este lado. Si lo rechaza, se cierra con su nota; si no llega en un día, se cierra como cancelado.
+**Un hub conectado con Send work.** Como no se abren sus pantallas, su fila en el panel Hubs lleva `sends work only` y no se abre al pulsarla. El trabajo se envía desde el final de la lista `Send…` del Inbox (`<hub>/<sesión> · sends work only`). Se ejecuta cuando la persona de ese lado lo deja pasar, y cuando llega la respuesta, aparece en For you de este lado. Si lo rechaza, se cierra con su nota; si no llega en un día, se cierra como cancelado.
 
 ## Por dónde llega un mensaje
 

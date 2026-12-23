@@ -15,7 +15,7 @@ description: Mac, Linux 데스크톱, Windows, Linux 서버에 허브를 설치�
 | Linux 데스크톱 | Ubuntu 24.04(GNOME)에서 확인. 에이전트 하나와 Tailscale. 터미널에 그림을 붙여 넣으려면 `wl-clipboard` 또는 `xclip`. VM 노드는 KVM과 QEMU, 컨테이너 노드는 Docker |
 | Windows PC | Claude Code, Tailscale. Git for Windows가 있으면 셸 세션이 bash로 돌아갑니다 |
 | Linux 서버 | 에이전트 하나와 Tailscale. VM 노드는 KVM과 QEMU |
-| 읽기 전용 노드로 붙일 서버 | 허브에 접속할 방법(Tailscale 등)과 `curl`. 에이전트는 필요 없습니다 |
+| 보기만 컴퓨터로 붙일 서버 | 허브에 접속할 방법(Tailscale 등)과 `curl`. 에이전트는 필요 없습니다 |
 
 ## Mac
 
@@ -62,9 +62,9 @@ hub init --lead codex    # 리드를 정해 세웁니다: auto(기본), claude, 
 hub init --listen none   # 다른 기기를 받지 않습니다
 ```
 
-## 서버를 읽기 전용 노드로
+## 서버를 보기만 컴퓨터로
 
-허브를 설치하지 않고 상태만 보내게 할 Linux 서버에는 `quilt-piece` 하나만 설치합니다. 허브에서 읽기 전용 노드를 더하면 서버에 붙여 넣을 한 줄을 줍니다([노드](pieces.md)).
+허브를 설치하지 않고 상태만 보내게 할 Linux 서버에는 `quilt-piece` 하나만 설치합니다. 허브의 노드 추가에서 `다른 컴퓨터` › `그쪽에서 연결` › `보기만`을 고르면 서버에 붙여 넣을 한 줄을 줍니다([노드](pieces.md)).
 
 ## 운영체제마다 되는 것
 
@@ -76,14 +76,14 @@ hub init --listen none   # 다른 기기를 받지 않습니다
 | 앱 안의 터미널(닫아도 돎) | 됨 | 빌드에 들어 있음, 확인 전 | 없음 |
 | 컨테이너 노드 | Docker Desktop | Docker | Docker Desktop(WSL2), 확인 전 |
 | VM 노드 | QEMU + HVF | QEMU + KVM | 없음 |
-| 읽기 전용 노드(서버 쪽) | 없음 | 됨 | 없음 |
+| 보기만 컴퓨터(서버 쪽) | 없음 | 됨 | 없음 |
 | 콘솔 앱 | 됨(공증) | AppImage · .deb, 확인 전 | 코드만 갖춤, 확인 전 |
 
 없는 기능은 쓰려 할 때 "이 플랫폼에서는 아직 없다"는 오류를 냅니다.
 
 ## 업데이트
 
-같은 설치를 다시 하면 업데이트입니다. Mac 콘솔은 허브가 앱이 가진 것보다 오래됐으면 Overview에 `update the hub` 한 줄을 띄웁니다. 누르면 `설정 › 설치와 업데이트` 맨 위의 Update the hub 상자가 누르기 전에 다음을 보여 줍니다.
+같은 설치를 다시 하면 업데이트입니다. Mac 콘솔은 허브가 앱이 가진 것보다 오래됐으면 Summary에 `update the hub` 한 줄을 띄웁니다. 누르면 `설정 › 설치와 업데이트` 맨 위의 Update the hub 상자가 누르기 전에 다음을 보여 줍니다.
 
 - **바뀌는 것**: 바이너리 버전, 승인 규칙 모듈, 이미지 재료, 재시작.
 - **그대로인 것**: 설정, 승인 규칙, 토큰과 허브 키, 기기 · 상태 · 기록, 노드.

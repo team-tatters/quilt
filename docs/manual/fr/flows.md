@@ -45,7 +45,7 @@ Quand il n’y a aucun flux, l’écran Flows montre un exemple. La personne ré
 
 ## Dessiner
 
-La ligne **Flows** du bloc du hub, dans la barre latérale, ouvre l'écran Flows. S'il n'y a pas encore de flux, vous commencez de l'une de ces deux façons.
+**Flows** dans la barre d'icônes ouvre un panneau où chaque hub a une ligne vers l'écran Flows, et cette ligne l'ouvre. S'il n'y a pas encore de flux, vous commencez de l'une de ces deux façons.
 
 - **New flow…** — écrivez en langage courant ce que vous voulez faire : le [modèle d'assistance](highfive.md) dessine un brouillon sur le canevas. Les étapes sont Find → Choose → Changes → Check. Seuls les noms des nœuds et des sessions partent vers l'assistant avec votre texte ; les secrets et les jetons ne sont pas envoyés. Sans modèle d'assistance, vous partez d'un canevas vide.
 - **new flow** — donnez seulement un nom et dessinez vous-même sur un canevas vide.
@@ -68,7 +68,7 @@ L’étape choisie se modifie dans le panneau de droite. `Save` écrit le brouil
 - **Run** — exécute la version publiée approuvée. Pour l'exécuter selon un calendrier ou un webhook, utilisez run a flow dans `<hub> settings › Jobs` ([HighFive et Jobs](highfive.md)).
 - **Export** — exporte la version approuvée sous forme d'exécutable qui tourne sans Quilt.
 
-Choisissez une exécution dans la liste du bas : le canevas montre le chemin qu'elle a suivi et où elle en est. Chaque étape passe par les règles d’approbation de son nœud. HighFive ne répond pas à votre place à la publication d'un flux, ni aux questions et aux commandes de ses étapes. Un flux qui doit aller jusqu'au bout pendant votre absence ne doit donc pas contenir d'étape humaine.
+Choisissez une exécution dans la liste du bas : le canevas montre le chemin qu'elle a suivi et où elle en est. Chaque étape passe par les règles d’approbation de son nœud. HighFive ne répond pas à votre place à la publication d'un flux, ni aux commandes de ses étapes. La question d'une étape humaine n'a de réponse que lorsque Cover est activé, et seulement dans la limite : un choix sans effet à l'extérieur est pris seul, et l'approbation avant d'écrire à l'extérieur ou la dernière confirmation ne sont choisies que pour une étape que vous avez sélectionnée et confiée avec `Hand to Cover` (voir « Quand il répond aux questions d'un flux et publie des commandes » dans [HighFive et Jobs](highfive.md)). La liste des exécutions montre pour chacune qui l'a lancée (vous, un terminal d'agent, une planification ou un webhook du hub, un autre flux) et si Cover a répondu. Un flux qui doit aller jusqu'au bout pendant votre absence ne doit donc pas contenir d'étape humaine.
 
 ## Exécuter un autre flux pour chaque élément : l’étape flow
 
@@ -93,6 +93,18 @@ Ce que vous choisissez dans l'inspecteur :
 - Arrêter le parent, ou atteindre sa limite de temps, arrête les enfants en cours. Au redémarrage du hub, il reprend à partir des éléments pas encore lancés. Une étape `flow` ne peut pas être exportée avec Export.
 
 Les deux limites se trouvent dans `<hub> settings › Flows` : celle d'une étape (16 si vide) et celle de tout le hub (32 si vide). Les exécutions au-delà attendent une place, et leur étape le signale. Dans le terminal, `hubctl flow runs` affiche la même ligne et `hubctl flow children <run> [--failed]` le tableau des enfants.
+
+## Où une étape s'exécute
+
+L'inspecteur d'une étape de commande et d'une étape pipe a deux champs pour choisir où l'étape s'exécute.
+
+- **Sur quel ordinateur** — cet ordinateur, ou un autre ordinateur de ce hub. Un ordinateur en lecture seule est affiché désactivé, car aucune commande n'y tourne.
+- **Quel degré d'isolation** — trois choix, de la séparation la plus faible à la plus forte.
+  - **Local** — s'exécute sur cet ordinateur lui-même. Sur cet ordinateur, elle peut aussi s'exécuter dans un nœud de dossier.
+  - **Conteneur** — s'exécute dans un nœud conteneur de cet ordinateur. Un conteneur marqué modèle (Template) donne une copie neuve à chaque exécution, supprimée quand l'exécution réussit et gardée 24 heures quand elle échoue. Un pipe peut aussi utiliser le conteneur propre du flux.
+  - **Machine virtuelle** — s'exécute dans un nœud machine virtuelle de cet ordinateur. La règle du modèle est la même que pour un conteneur.
+
+Sur un autre ordinateur, seul Local est proposé. Un pipe s'exécute sur cet ordinateur uniquement. Les étapes de personne, de question à un modèle et de condition n'ont pas de lieu d'exécution, donc pas ces champs. Un choix impossible est désactivé, avec la raison en une ligne. Le fichier du flux garde ses anciens champs, si bien que les flux créés avant s'exécutent sans changement. Les copies et leur nettoyage sont décrits plus bas dans « Sur une machine neuve à chaque exécution » et dans Template de [Nœuds](pieces.md).
 
 ## Sur une machine neuve à chaque exécution : fresh
 

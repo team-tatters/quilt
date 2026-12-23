@@ -15,7 +15,7 @@ description: Mac、Linux デスクトップ、Windows、Linux サーバーにハ
 | Linux デスクトップ | Ubuntu 24.04（GNOME）で確認済み。エージェントひとつと Tailscale。ターミナルに画像を貼り付けるには `wl-clipboard` または `xclip`。VM のノードには KVM と QEMU、コンテナのノードには Docker |
 | Windows PC | Claude Code、Tailscale。Git for Windows があれば、シェルセッションが bash で動きます |
 | Linux サーバー | エージェントひとつと Tailscale。VM のノードには KVM と QEMU |
-| 読み取り専用ノードとしてつなぐサーバー | ハブに到達する経路（Tailscale など）と `curl`。エージェントは不要です |
+| 表示のみのコンピューターとしてつなぐサーバー | ハブに到達する経路（Tailscale など）と `curl`。エージェントは不要です |
 
 ## Mac
 
@@ -62,9 +62,9 @@ hub init --lead codex    # リードを指定して立ち上げます：auto（�
 hub init --listen none   # ほかのデバイスを受け入れません
 ```
 
-## サーバーを読み取り専用ノードに
+## サーバーを表示のみのコンピューターに
 
-ハブを立ち上げずに環境だけを送らせる Linux サーバーには、`quilt-piece` ひとつだけをインストールします。ハブで Read-only ノードを追加すると、サーバーに貼り付ける 1 行が表示されます（[ノード](pieces.md)）。
+ハブを立ち上げずに環境だけを送らせる Linux サーバーには、`quilt-piece` ひとつだけをインストールします。ハブのノード追加で `別のコンピューター` › `向こう側から接続` › `表示のみ` を選ぶと、サーバーに貼り付ける 1 行が表示されます（[ノード](pieces.md)）。
 
 ## OS ごとに使える機能
 
@@ -76,14 +76,14 @@ hub init --listen none   # ほかのデバイスを受け入れません
 | アプリ内のターミナル（閉じても動く） | 対応 | ビルドに含まれる、確認前 | なし |
 | コンテナのノード | Docker Desktop | Docker | Docker Desktop（WSL2）、確認前 |
 | VM のノード | QEMU + HVF | QEMU + KVM | なし |
-| 読み取り専用ノード（サーバー側） | なし | 対応 | なし |
+| 表示のみのコンピューター（サーバー側） | なし | 対応 | なし |
 | コンソールアプリ | 対応（公証済み） | AppImage・.deb、確認前 | コードのみ、確認前 |
 
 対応していない機能は、使おうとすると「このプラットフォームではまだ使えない」というエラーになります。
 
 ## 更新
 
-同じインストールをもう一度行うと更新になります。Mac のコンソールは、ハブがアプリの持っているものより古ければ、Overview に `update the hub` の 1 行を表示します。押すと、`This device › Install and update` の一番上にある Update the hub のボックスが、押す前に次を示します：
+同じインストールをもう一度行うと更新になります。Mac のコンソールは、ハブがアプリの持っているものより古ければ、Summary に `update the hub` の 1 行を表示します。押すと、`This device › Install and update` の一番上にある Update the hub のボックスが、押す前に次を示します：
 
 - **変わるもの**：バイナリのバージョン、承認ルールの mod、イメージの素材、再起動。
 - **そのまま残るもの**：設定、承認ルール、トークンとハブのキー、デバイス・状態・記録、ノード。

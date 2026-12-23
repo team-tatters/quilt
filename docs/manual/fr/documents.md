@@ -5,7 +5,7 @@ description: Documents, où vous et les sessions partagez les documents d'un hub
 
 # Documents et recherche dans la KB
 
-**Documents** est l'endroit où vous et les sessions partagez les documents d'un hub. Un dossier Markdown que vous désignez ou des fichiers que vous téléversez (PDF, fichiers Office, tableaux, e-mails, etc.) deviennent des documents. Ce que vous trouvez et ce que trouvent les sessions avec `kb_search` sont les mêmes résultats ; les sessions ne peuvent pas modifier un document directement et laissent une proposition. La ligne Documents du bloc du hub, dans la barre latérale, l'ouvre ; les lignes de collection en dessous l'ouvrent avec cette collection choisie. Il y a quatre onglets : Ask, Search, Manage et Proposals.
+**Documents** est l'endroit où vous et les sessions partagez les documents d'un hub. Un dossier Markdown que vous désignez ou des fichiers que vous téléversez (PDF, fichiers Office, tableaux, e-mails, etc.) deviennent des documents. Ce que vous trouvez et ce que trouvent les sessions avec `kb_search` sont les mêmes résultats ; les sessions ne peuvent pas modifier un document directement et laissent une proposition. Le panneau Documents de la barre d’icônes l'ouvre (`All documents`) ; ses lignes de collection l'ouvrent avec cette collection choisie. Il y a quatre onglets : Ask, Search, Manage et Proposals.
 
 ![Documents › Search : les lignes correspondantes sous les titres de leurs sections, et le document ouvert à côté.](/captures/guide/documents.webp)
 

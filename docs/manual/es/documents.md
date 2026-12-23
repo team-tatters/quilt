@@ -5,7 +5,7 @@ description: Documents, donde tú y las sesiones compartís los documentos de un
 
 # Documents y búsqueda en la KB
 
-**Documents** es donde tú y las sesiones compartís los documentos de un hub. Una carpeta de Markdown que indicas o los archivos que subes (PDF, documentos de Office, tablas, correo, etc.) se convierten en documentos. Lo que encuentras tú y lo que encuentra una sesión con `kb_search` es lo mismo, y las sesiones no pueden editar un documento directamente: dejan una propuesta. Se abre con la fila Documents del recuadro del hub en la barra lateral, y las filas de colección que hay debajo lo abren con esa colección ya elegida. Tiene cuatro pestañas: Ask, Search, Manage y Proposals.
+**Documents** es donde tú y las sesiones compartís los documentos de un hub. Una carpeta de Markdown que indicas o los archivos que subes (PDF, documentos de Office, tablas, correo, etc.) se convierten en documentos. Lo que encuentras tú y lo que encuentra una sesión con `kb_search` es lo mismo, y las sesiones no pueden editar un documento directamente: dejan una propuesta. Se abre con el panel Documents de la barra de iconos (`All documents`), y sus filas de colección lo abren con esa colección ya elegida. Tiene cuatro pestañas: Ask, Search, Manage y Proposals.
 
 ![Documents › Search: las líneas que coinciden bajo los títulos de sus secciones, y el documento abierto al lado.](/captures/guide/documents.webp)
 

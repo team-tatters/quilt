@@ -15,7 +15,7 @@ description: 在 Mac、Linux 桌面、Windows 和 Linux 服务器上搭建中枢
 | Linux 桌面 | 已在 Ubuntu 24.04（GNOME）上验证。一个代理和 Tailscale。要往终端里粘贴图片需要 `wl-clipboard` 或 `xclip`。虚拟机节点需要 KVM 和 QEMU，容器节点需要 Docker |
 | Windows 电脑 | Claude Code、Tailscale。装有 Git for Windows 时，shell 会话以 bash 运行 |
 | Linux 服务器 | 一个代理和 Tailscale。虚拟机节点需要 KVM 和 QEMU |
-| 作为只读节点接入的服务器 | 能到达中枢的途径（Tailscale 等）和 `curl`。不需要代理 |
+| 作为仅查看电脑接入的服务器 | 能到达中枢的途径（Tailscale 等）和 `curl`。不需要代理 |
 
 ## Mac
 
@@ -62,9 +62,9 @@ hub init --lead codex    # 指定默认代理并搭建：auto（默认）、clau
 hub init --listen none   # 不接受其他设备
 ```
 
-## 把服务器作为只读节点
+## 把服务器作为仅查看的电脑
 
-对于不搭建中枢、只让它发送环境信息的 Linux 服务器，只安装一个 `quilt-piece`。在中枢上添加 Read-only 节点时，会给出一行要粘贴到服务器上的命令（[节点](pieces.md)）。
+对于不搭建中枢、只让它发送环境信息的 Linux 服务器，只安装一个 `quilt-piece`。在中枢的添加节点中选择 `其他电脑` › `由对方发起连接` › `仅查看`，会给出一行要粘贴到服务器上的命令（[节点](pieces.md)）。
 
 ## 各操作系统支持的功能
 
@@ -76,14 +76,14 @@ hub init --listen none   # 不接受其他设备
 | 应用内终端（关闭后仍运行） | 支持 | 已包含在构建中，尚未验证 | 不支持 |
 | 容器节点 | Docker Desktop | Docker | Docker Desktop（WSL2），尚未验证 |
 | 虚拟机节点 | QEMU + HVF | QEMU + KVM | 不支持 |
-| 只读节点（服务器端） | 不支持 | 支持 | 不支持 |
+| 仅查看的电脑（服务器端） | 不支持 | 支持 | 不支持 |
 | 控制台应用 | 支持（已公证） | AppImage、.deb，尚未验证 | 仅代码完备，尚未验证 |
 
 使用不支持的功能时，会报出“此平台尚不支持”的错误。
 
 ## 更新
 
-重新执行同样的安装即为更新。当中枢比应用自带的版本旧时，Mac 控制台会在 Overview 上显示一行 `update the hub`。点击后，`This device › Install and update` 最上方的 Update the hub 框会在你确认之前显示：
+重新执行同样的安装即为更新。当中枢比应用自带的版本旧时，Mac 控制台会在 Summary 上显示一行 `update the hub`。点击后，`This device › Install and update` 最上方的 Update the hub 框会在你确认之前显示：
 
 - **会变的**：二进制版本、审批规则 mod、镜像素材、重启。
 - **保持不变的**：设置、审批规则、令牌和中枢密钥、设备、状态和记录、节点。

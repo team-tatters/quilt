@@ -11,10 +11,10 @@ Les sessions se transmettent le travail de trois façons : **envoyer**, **demand
 
 - **Parler à l'agent d'un terminal.** Dites le travail à un agent rattaché par le pont de terminal : il envoie, demande ou confie le travail à d'autres sessions avec les outils du hub (`hub_send`). La saisie de l'agent par défaut est verrouillée au départ : le travail se donne donc par un terminal ([Hubs et agent par défaut](appliques.md)).
 - **Demander avec @nom.** Dans le champ de saisie de l'écran d'une session, écrivez par exemple `@codex-1 …` pour interroger cette session. Une session d'un hub relié s'écrit `@<hub>/<nom>`.
-- **Send… dans l'Inbox.** Choisissez parmi les sessions de ce hub et des hubs reliés, et envoyez un message ou une question. `Hand off work` dans l'Overview ouvre le même panneau.
+- **Send… dans l'Inbox.** Choisissez parmi les sessions de ce hub et des hubs reliés, et envoyez un message ou une question. `Hand off work` dans le Summary ouvre le même panneau.
 - **Répartir entre plusieurs terminaux.** Pour un gros travail, l'agent d'un terminal devient le builder et soumet un plan de répartition, qu'une personne vérifie et lance ([Répartir le travail](work-split.md)).
 
-Le travail transmis par une session se rassemble dans l'onglet **Handed out** et la liste sent de l'écran de cette session, et l'Overview compte celui qui n'est pas encore clos dans `open handoffs`. Les lignes échangées entre sessions se trouvent derrière la puce **Agents** de l'Inbox, et le travail ouvert indique jusqu'où il est allé ([Inbox](inbox.md)).
+Le travail transmis par une session se rassemble dans l'onglet **Handed out** et la liste sent de l'écran de cette session, et le Summary compte celui qui n'est pas encore clos dans `open handoffs`. Les lignes échangées entre sessions se trouvent derrière la puce **Agents** de l'Inbox, et le travail ouvert indique jusqu'où il est allé ([Inbox](inbox.md)).
 
 **Explain : voir avant de confier.** Partout où vous envoyez du travail, il y a un `Explain` à gauche du bouton principal. Il estime à l'avance ce que ce travail va faire, en cinq cases (What you need to do, What will happen, What will change, What may ask you, Risks and unknowns). Les faits connus du hub et les suppositions du modèle sont signalés séparément, et rien n'est exécuté.
 
@@ -26,7 +26,7 @@ Pour qu'un autre hub puisse le joindre, les deux hubs doivent écouter sur le r�
 
 ### Trouver, choisir, demander, obtenir l'autorisation
 
-Ouvrez la quatrième étape de `This device › Setup`, **Other devices & hubs**, et choisissez `Connect a hub`. Toutes les entrées vers la liaison ouvrent cette seule étape : `Connect a hub` dans la palette de commandes, le `+` d'Hubs dans la barre latérale, le même bouton en tête de `This device › Hubs here` et de `<hub> settings › Connections`, `This device › Connect to a hub` et connection dans la bande en bas de l'écran l'ouvrent avec cette branche déjà choisie. Ouverte depuis l'une d'elles, elle commence à Choose (Find est passé), son en-tête indique `Setup · station 4 of 4 · opened from <that place>`, et le bouton de retour (`Back to <that place>`) y ramène. L'écran de connexion se trouve dans Choose, à cette étape, et la ligne `Connected now: …` en dessous désigne ce qui est déjà relié, dans `<hub> settings › Incoming: connected here`. Sur le téléphone, cette branche ne peut pas être choisie : la liaison se fait sur la machine où se trouve le hub.
+Ouvrez la quatrième étape de `This device › Setup`, **Other devices & hubs**, et choisissez `Connect a hub`. Toutes les entrées vers la liaison ouvrent cette seule étape : `Connect a hub` dans la palette de commandes, le `+` du panneau Hubs, le même bouton en tête de `This device › Hubs here` et de `<hub> settings › Connections`, `This device › Connect to a hub` et connection dans la bande en bas de l'écran l'ouvrent avec cette branche déjà choisie. Ouverte depuis l'une d'elles, elle commence à Choose (Find est passé), son en-tête indique `Setup · station 4 of 4 · opened from <that place>`, et le bouton de retour (`Back to <that place>`) y ramène. L'écran de connexion se trouve dans Choose, à cette étape, et la ligne `Connected now: …` en dessous désigne ce qui est déjà relié, dans `<hub> settings › Incoming: connected here`. Sur le téléphone, cette branche ne peut pas être choisie : la liaison se fait sur la machine où se trouve le hub.
 
 1. **Trouver.** Le hub demande aux machines du réseau privé si Quilt y répond. Chaque ligne indique la machine, le système d'exploitation, la version de Quilt et l'état (`answers`, `no answer`, `offline`, `connected`, `this machine`). Sur un réseau autre que Tailscale, saisissez les adresses dans `addresses to ask`.
 2. **Choisir.** Appuyez sur `connect`, puis indiquez à qui appartient cette machine (`Mine` ou `Someone else's`) et ce que vous autorisez.
@@ -62,14 +62,14 @@ La machine d'une autre personne ne reçoit ni les nodes ni les settings de cette
 
 ## Une fois reliés
 
-Un hub relié apparaît sur une ligne dans Hubs de la barre latérale, et comme **carte de connexion** tout en haut de `<hub> settings › Incoming: connected here`. La carte indique quand et par quel chemin (même machine, Tailscale direct · relais) la liaison s'est faite, avec deux phrases : « de ce côté → l'autre » et « de l'autre → ce côté ».
+Un hub relié apparaît sur une ligne dans le panneau Hubs, et comme **carte de connexion** tout en haut de `<hub> settings › Incoming: connected here`. La carte indique quand et par quel chemin (même machine, Tailscale direct · relais) la liaison s'est faite, avec deux phrases : « de ce côté → l'autre » et « de l'autre → ce côté ».
 
 - `change` modifie les autorisations. Ce que vous pouvez faire chez l'autre, vous pouvez seulement le réduire ; c'est la personne de l'autre côté qui l'élargit.
-- `cut off` demande une confirmation, puis efface sur les deux hubs le jeton de l'autre et sa place dans la barre latérale.
+- `cut off` demande une confirmation, puis efface sur les deux hubs le jeton de l'autre et sa place dans le panneau Hubs.
 
 **Quand une adresse change.** Les hubs reliés se reconnaissent à leurs clés et échangent, à chaque salut, les adresses où on les joint. Quand l'un change de profil réseau dans Reach, il donne aussitôt sa nouvelle adresse aux hubs reliés. Une connexion introuvable reste sur sa carte avec son ancienne adresse. Écrivez la nouvelle adresse sur cette carte et appuyez sur `use this address` : le hub demande au hub joint les adresses actuelles des autres hubs reliés et répare aussi ceux qui étaient perdus. Quand deux ou plus sont perdus, une ligne au-dessus des cartes le dit ; en réparer un suffit. Une adresse qui répond avec une autre clé n'est pas acceptée.
 
-**Un hub relié par Send work.** Ses écrans ne s'ouvrent pas : sa ligne dans la barre latérale porte `sends work only` et ne s'ouvre pas quand vous appuyez dessus. Le travail s'envoie depuis la fin de la liste `Send…` de l'Inbox (`<hub>/<session> · sends work only`). Il s'exécute quand la personne de l'autre côté le laisse entrer, et la réponse remonte dans votre For you. S'il est refusé, il se clôt avec la note de cette personne ; s'il n'est pas reçu dans la journée, il se clôt comme annulé.
+**Un hub relié par Send work.** Ses écrans ne s'ouvrent pas : sa ligne dans le panneau Hubs porte `sends work only` et ne s'ouvre pas quand vous appuyez dessus. Le travail s'envoie depuis la fin de la liste `Send…` de l'Inbox (`<hub>/<session> · sends work only`). Il s'exécute quand la personne de l'autre côté le laisse entrer, et la réponse remonte dans votre For you. S'il est refusé, il se clôt avec la note de cette personne ; s'il n'est pas reçu dans la journée, il se clôt comme annulé.
 
 ## Le chemin des messages
 

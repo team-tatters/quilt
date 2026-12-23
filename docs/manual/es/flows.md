@@ -45,7 +45,7 @@ Si no hay ningún flujo, la pantalla Flows muestra un ejemplo. La persona escrib
 
 ## Dibujar
 
-La fila **Flows** del recuadro del hub en la barra lateral abre la pantalla Flows. Si no hay flujos, empiezas de una de estas dos formas.
+**Flows** en la barra de iconos abre un panel con, por cada hub, una fila hacia la pantalla Flows, y esa fila la abre. Si no hay flujos, empiezas de una de estas dos formas.
 
 - **New flow…**: escribes con palabras normales lo que quieres hacer y el [modelo auxiliar](highfive.md) dibuja un borrador en el lienzo. Los pasos son Find → Choose → Changes → Check. Al modelo auxiliar solo le llegan, junto con tus palabras, los nombres de los nodos y las sesiones; no se le envían valores secretos ni tokens. Si no hay modelo auxiliar, empiezas con un lienzo vacío.
 - **new flow**: solo le das un nombre a un lienzo vacío y lo dibujas tú.
@@ -68,7 +68,7 @@ El paso elegido se edita en el panel de la derecha. `Save` escribe el borrador e
 - **Run**: ejecuta la versión publicada y aprobada. Para ejecutarlo según un horario o un webhook, usa run a flow en `<hub> settings › Jobs` ([HighFive y Jobs](highfive.md)).
 - **Export**: exporta la versión aprobada como un ejecutable que funciona sin Quilt.
 
-Si eliges una ejecución en la lista de abajo, el lienzo muestra el camino que recorrió esa ejecución y dónde está ahora. Cada paso pasa por las reglas de aprobación de su nodo. HighFive no responde por ti a la publicación de un flujo ni a las preguntas y los comandos de los pasos de un flujo. No pongas pasos de persona en un flujo que tenga que ejecutarse hasta el final mientras no estás.
+Si eliges una ejecución en la lista de abajo, el lienzo muestra el camino que recorrió esa ejecución y dónde está ahora. Cada paso pasa por las reglas de aprobación de su nodo. HighFive no responde por ti a la publicación de un flujo ni a los comandos de sus pasos. La pregunta de un paso de persona solo se responde cuando Cover está activado y dentro del límite: una opción sin efecto fuera la elige solo, y la aprobación antes de escribir fuera o la confirmación final solo las elige en un paso que escogiste y confiaste con `Hand to Cover` (véase «Cuándo responde preguntas de flujos y publica órdenes» en [HighFive y Jobs](highfive.md)). La lista de ejecuciones muestra de cada una quién la inició (tú, un terminal de agente, una programación o un webhook del hub, otro flujo) y si Cover respondió. No pongas pasos de persona en un flujo que tenga que ejecutarse hasta el final mientras no estás.
 
 ## Ejecutar otro flujo por cada elemento: el paso flow
 
@@ -93,6 +93,18 @@ Lo que eliges en el inspector:
 - Detener el padre, o el límite de tiempo del padre, detiene los hijos que corren. Cuando el hub vuelve a arrancar, sigue desde los elementos aún no iniciados. Un paso `flow` no se puede exportar con Export.
 
 Los dos límites están en `<hub> settings › Flows`: el de un paso (16 si está vacío) y el de todo el hub (32 si está vacío). Las ejecuciones que pasan del límite esperan a que haya sitio, y su paso lo indica. En la terminal, `hubctl flow runs` muestra la misma línea y `hubctl flow children <run> [--failed]` la tabla de los hijos.
+
+## Dónde se ejecuta un paso
+
+El inspector de un paso de comando y de un paso pipe tiene dos campos para elegir dónde se ejecuta el paso.
+
+- **En qué equipo** — este equipo, u otro equipo de este hub. Un equipo de solo ver aparece desactivado, porque allí no se ejecuta ningún comando.
+- **Cuánto aislamiento** — tres opciones, de la separación más débil a la más fuerte.
+  - **Local** — se ejecuta en ese propio equipo. En este equipo también puede ejecutarse en un nodo de carpeta.
+  - **Contenedor** — se ejecuta en un nodo de contenedor de este equipo. Un contenedor marcado como plantilla (Template) da una copia nueva a cada ejecución, que se borra cuando la ejecución tiene éxito y se conserva 24 horas cuando falla. Un pipe también puede usar el contenedor propio del flujo.
+  - **Máquina virtual** — se ejecuta en un nodo de máquina virtual de este equipo. La regla de la plantilla es la misma que para un contenedor.
+
+En otro equipo solo se ofrece Local. Un pipe se ejecuta solo en este equipo. Los pasos de persona, de preguntar a un modelo y de condición no tienen lugar de ejecución, así que no tienen estos campos. Una opción que no se puede elegir está desactivada, con el motivo en una línea. El archivo del flujo conserva sus campos de antes, de modo que los flujos creados antes se ejecutan sin cambios. Las copias y su limpieza se explican abajo en «En una máquina nueva para cada ejecución» y en Template de [Nodos](pieces.md).
 
 ## En una máquina nueva para cada ejecución: fresh
 

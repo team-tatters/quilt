@@ -15,7 +15,7 @@ On any operating system, setting up the hub is the same `hub init`. On a Mac and
 | Linux desktop | Checked on Ubuntu 24.04 (GNOME). One agent and Tailscale. `wl-clipboard` or `xclip` to paste images into the terminal. KVM and QEMU for VM nodes, Docker for container nodes |
 | Windows PC | Claude Code, Tailscale. With Git for Windows, shell sessions run in bash |
 | Linux server | One agent and Tailscale. KVM and QEMU for VM nodes |
-| A server to attach as a read-only node | A route to the hub (Tailscale or similar) and `curl`. No agent needed |
+| A server to attach as a view-only computer | A route to the hub (Tailscale or similar) and `curl`. No agent needed |
 
 ## Mac
 
@@ -62,9 +62,9 @@ hub init --lead codex    # sets up with the chosen lead: auto (default), claude,
 hub init --listen none   # does not accept other devices
 ```
 
-## A server as a read-only node
+## A server as a view-only computer
 
-On a Linux server that should only send its environment, without setting up a hub, install just `quilt-piece`. Add a Read-only node on the hub and it gives you a line to paste on the server ([Nodes](pieces.md)).
+On a Linux server that should only send its environment, without setting up a hub, install just `quilt-piece`. In Add a node on the hub choose `Other computer` › `It connects from its side` › `View only`, and it gives you a line to paste on the server ([Nodes](pieces.md)).
 
 ## What works on each operating system
 
@@ -76,14 +76,14 @@ On a Linux server that should only send its environment, without setting up a hu
 | Terminals in the app (keep running when closed) | Yes | In the build, not yet checked | No |
 | Container nodes | Docker Desktop | Docker | Docker Desktop (WSL2), not yet checked |
 | VM nodes | QEMU + HVF | QEMU + KVM | No |
-| Read-only nodes (server side) | No | Yes | No |
+| View-only computers (server side) | No | Yes | No |
 | Console app | Yes (notarized) | AppImage · .deb, not yet checked | Code only, not yet checked |
 
 A feature that is not there gives an error saying it is not available on this platform yet when you try to use it.
 
 ## Updating
 
-Running the same install again is an update. When the hub is older than what the app carries, the Mac console shows an `update the hub` line on the Overview. Press it, and the Update the hub box at the top of `This device › Install and update` shows, before you press anything:
+Running the same install again is an update. When the hub is older than what the app carries, the Mac console shows an `update the hub` line on the Summary. Press it, and the Update the hub box at the top of `This device › Install and update` shows, before you press anything:
 
 - **What changes**: the binary version, the approval rules mod, the image materials, a restart.
 - **What stays**: settings, approval rules, tokens and the hub key, devices · state · records, nodes.

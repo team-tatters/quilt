@@ -11,10 +11,10 @@ description: セッション間の送る・質問する・ハンドオフする�
 
 - **ターミナルのエージェントに話す。** ターミナルブリッジでつながったエージェントに仕事を伝えると、そのエージェントがハブのツール（`hub_send`）を使って、ほかのセッションに仕事を送ったり、質問したり、ハンドオフしたりします。デフォルトエージェントの入力は最初はロックされているので、仕事はターミナルで渡します（[ハブとデフォルトエージェント](appliques.md)）。
 - **@名前で質問する。** セッション画面の入力欄で `@codex-1 …` のように書くと、そのセッションに質問します。接続したハブのセッションは `@<アップリケ>/<名前>` です。
-- **Inbox の Send…。** このハブと接続したハブのセッションから選んで、メッセージや質問を送ります。Overview の `Hand off work` も同じパネルを開きます。
+- **Inbox の Send…。** このハブと接続したハブのセッションから選んで、メッセージや質問を送ります。Summary の `Hand off work` も同じパネルを開きます。
 - **複数のターミナルに分ける。** 大きな仕事は、ターミナルのエージェントがビルダーになって分担案を出し、人が確認して実行します（[作業の分担](work-split.md)）。
 
-セッションが渡した仕事はそのセッション画面の **Handed out** タブと sent の一覧に集まり、Overview はまだ閉じていない仕事を `open handoffs` として数えます。セッション同士でやりとりした行は Inbox の **Agents** チップの裏にあり、開いている仕事はどこまで進んだかを示します（[Inbox](inbox.md)）。
+セッションが渡した仕事はそのセッション画面の **Handed out** タブと sent の一覧に集まり、Summary はまだ閉じていない仕事を `open handoffs` として数えます。セッション同士でやりとりした行は Inbox の **Agents** チップの裏にあり、開いている仕事はどこまで進んだかを示します（[Inbox](inbox.md)）。
 
 **Explain：ハンドオフする前に確かめる。** 仕事を送り出す場所にはどこでも、メインのボタンの左に `Explain` があります。押すと、その仕事が何をすることになるかを 5 つの欄（What you need to do、What will happen、What will change、What may ask you、Risks and unknowns）で事前に見積もります。ハブが知っている事実とモデルの推測は区別して表示され、何も実行しません。
 
@@ -26,7 +26,7 @@ description: セッション間の送る・質問する・ハンドオフする�
 
 ### 見つける、選ぶ、申請する、許可を受ける
 
-`This device › Setup` の 4 つ目のステップ **Other devices & hubs** を開き、`Connect a hub` を選びます。接続の入口はどれも、このひとつのステップを開きます。コマンドパレットの `Connect a hub`、サイドバーの Hubs の `+`、`This device › Hubs here` や `<appliqué> settings › Connections` の見出しにある同じボタン、`This device › Connect to a hub`、画面下部の帯の connection が、その分岐を選んだ状態で開きます。入口から開くと Find を飛ばして Choose から始まり、上部に `Setup · station 4 of 4 · opened from <that place>` と表示され、戻るボタン（`Back to <that place>`）でその入口に戻ります。接続画面はそのステップの Choose の中にあり、その下の `Connected now: …` の行が、すでにつながっているものを `<appliqué> settings › Incoming: connected here` で示します。スマートフォンではこの分岐を選べないので、ハブのあるマシンでつなぎます。
+`This device › Setup` の 4 つ目のステップ **Other devices & hubs** を開き、`Connect a hub` を選びます。接続の入口はどれも、このひとつのステップを開きます。コマンドパレットの `Connect a hub`、Hubs のパネルの `+`、`This device › Hubs here` や `<appliqué> settings › Connections` の見出しにある同じボタン、`This device › Connect to a hub`、画面下部の帯の connection が、その分岐を選んだ状態で開きます。入口から開くと Find を飛ばして Choose から始まり、上部に `Setup · station 4 of 4 · opened from <that place>` と表示され、戻るボタン（`Back to <that place>`）でその入口に戻ります。接続画面はそのステップの Choose の中にあり、その下の `Connected now: …` の行が、すでにつながっているものを `<appliqué> settings › Incoming: connected here` で示します。スマートフォンではこの分岐を選べないので、ハブのあるマシンでつなぎます。
 
 1. **見つける。** ハブが、プライベートネットワーク上のマシンに Quilt が応答するかを問い合わせます。各行に、マシン、OS、Quilt のバージョン、状態（`answers`、`no answer`、`offline`、`connected`、`this machine`）があります。Tailscale ではないネットワークなら、`addresses to ask` にアドレスを入力します。
 2. **選ぶ。** `connect` を押し、そのマシンが誰のものか（`Mine` または `Someone else's`）と、何を許可するかを選びます。
@@ -62,14 +62,14 @@ description: セッション間の送る・質問する・ハンドオフする�
 
 ## 接続したあと
 
-接続したハブはサイドバーの Hubs に 1 行で加わり、`<appliqué> settings › Incoming: connected here` の一番上に **接続カード** として表示されます。カードには、いつ、どの経路（同じマシン、Tailscale の直接・中継）で接続したかと、「こちら → あちら」「あちら → こちら」の 2 つの文があります。
+接続したハブは Hubs のパネルに 1 行で加わり、`<appliqué> settings › Incoming: connected here` の一番上に **接続カード** として表示されます。カードには、いつ、どの経路（同じマシン、Tailscale の直接・中継）で接続したかと、「こちら → あちら」「あちら → こちら」の 2 つの文があります。
 
 - `change` は許可を変更します。こちらが相手側でできることは減らすことしかできず、増やすのは相手側の人が行います。
-- `cut off` は一度確認したうえで、両方のハブから相手のトークンとサイドバーの項目を削除します。
+- `cut off` は一度確認したうえで、両方のハブから相手のトークンと Hubs のパネルの項目を削除します。
 
 **アドレスが変わったとき。** 接続したハブどうしは互いを鍵で見分け、あいさつのたびに届くアドレスを交換します。片方が Reach でネットワークプロファイルを変えると、接続しているハブに新しいアドレスをすぐ知らせます。どこにも見つからなかった接続は、古いアドレスとともにカードに残ります。そのカードに新しいアドレスを入れて `use this address` を押すと、届いたそのハブにほかの接続しているハブのいまのアドレスを尋ね、切れたものもいっしょに直します。二つ以上切れていれば、カードの上の一行がそう伝えます。直すのはひとつで足ります。別の鍵で応えるアドレスは受け入れません。
 
-**Send work で接続したハブ。** 画面が開かないので、サイドバーの行に `sends work only` が付き、押しても開きません。仕事は Inbox の `Send…` の一覧の末尾（`<ハブ>/<セッション> · sends work only`）から送ります。相手側の人が受け入れると実行され、答えが来るとこちらの For you に届きます。拒否されるとその人のメモとともに、1 日以内に届かなければ取り消しとして閉じられます。
+**Send work で接続したハブ。** 画面が開かないので、Hubs のパネルの行に `sends work only` が付き、押しても開きません。仕事は Inbox の `Send…` の一覧の末尾（`<ハブ>/<セッション> · sends work only`）から送ります。相手側の人が受け入れると実行され、答えが来るとこちらの For you に届きます。拒否されるとその人のメモとともに、1 日以内に届かなければ取り消しとして閉じられます。
 
 ## メッセージが届く経路
 

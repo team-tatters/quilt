@@ -15,7 +15,7 @@ En cualquier sistema operativo, poner en marcha el hub es el mismo `hub init`. E
 | Escritorio Linux | Comprobado en Ubuntu 24.04 (GNOME). Un agente y Tailscale. `wl-clipboard` o `xclip` para pegar imágenes en la terminal. KVM y QEMU para nodos de máquina virtual, y Docker para nodos de contenedor |
 | PC con Windows | Claude Code y Tailscale. Si tienes Git for Windows, las sesiones de shell se ejecutan con bash |
 | Servidor Linux | Un agente y Tailscale. KVM y QEMU para nodos de máquina virtual |
-| Servidor que conectarás como nodo de solo lectura | Una vía para llegar al hub (Tailscale u otra) y `curl`. No hace falta ningún agente |
+| Servidor que conectarás como equipo de solo ver | Una vía para llegar al hub (Tailscale u otra) y `curl`. No hace falta ningún agente |
 
 ## Mac
 
@@ -62,9 +62,9 @@ hub init --lead codex    # lo pone en marcha con el agente predeterminado elegid
 hub init --listen none   # no acepta otros dispositivos
 ```
 
-## Un servidor como nodo de solo lectura
+## Un servidor como equipo de solo ver
 
-En un servidor Linux que solo debe enviar su entorno, sin poner en marcha un hub, instala solo `quilt-piece`. Cuando añades un nodo Read-only en el hub, te da una línea para pegar en el servidor ([Nodos](pieces.md)).
+En un servidor Linux que solo debe enviar su entorno, sin poner en marcha un hub, instala solo `quilt-piece`. En Add a node del hub elige `Otro equipo` › `Se conecta desde su lado` › `Solo ver` y te da una línea para pegar en el servidor ([Nodos](pieces.md)).
 
 ## Qué funciona en cada sistema operativo
 
@@ -76,14 +76,14 @@ En un servidor Linux que solo debe enviar su entorno, sin poner en marcha un hub
 | Terminales dentro de la app (siguen al cerrarlas) | Sí | Incluido en la compilación, sin comprobar | No |
 | Nodos de contenedor | Docker Desktop | Docker | Docker Desktop (WSL2), sin comprobar |
 | Nodos de máquina virtual | QEMU + HVF | QEMU + KVM | No |
-| Nodo de solo lectura (lado del servidor) | No | Sí | No |
+| Equipos de solo ver (lado del servidor) | No | Sí | No |
 | App de consola | Sí (notarizada) | AppImage · .deb, sin comprobar | Solo el código, sin comprobar |
 
 Si intentas usar una función que no está disponible, aparece un error que dice que todavía no existe en esta plataforma.
 
 ## Actualizar
 
-Repetir la misma instalación es una actualización. Si el hub es más antiguo que el que trae la app, la consola del Mac muestra una línea `update the hub` en el Overview. Al pulsarla, el recuadro Update the hub, arriba de `This device › Install and update`, te enseña antes de pulsar nada:
+Repetir la misma instalación es una actualización. Si el hub es más antiguo que el que trae la app, la consola del Mac muestra una línea `update the hub` en el Summary. Al pulsarla, el recuadro Update the hub, arriba de `This device › Install and update`, te enseña antes de pulsar nada:
 
 - **Lo que cambia**: la versión del binario, el mod de las reglas de aprobación, los materiales de imagen y un reinicio.
 - **Lo que se mantiene**: los ajustes, las reglas de aprobación, los tokens y la clave del hub, los dispositivos, el estado y el registro, y los nodos.

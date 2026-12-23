@@ -18,7 +18,7 @@ A flow (beta) is a graph of steps the hub runs in order: agents, people, short c
 ## What it cannot do
 
 - Run different branches at once inside one run and pass things between them. Only a flow step's items run at once.
-- Run without the person: a published version runs only after the person approves the publish, and every step goes through its node's approval rules. HighFive never answers a flow's publish or a step's question or command.
+- Run without the person: a published version runs only after the person approves the publish, and every step goes through its node's approval rules. HighFive never answers a flow's publish or a step's command. Cover answers a person step's question only inside its limits: a way with no outside effect, or a step the person handed to Cover, after five minutes' notice.
 - Be written by an MCP tool. A flow is saved from the console or with `hubctl flow save` on the hub's machine.
 - Call itself, loop back through other flows, or nest calls more than 3 deep: refused on save.
 
@@ -65,9 +65,13 @@ edges:
 
 An edge with a route is one way on from a step with several. A step's timeout bounds it; on_error names handlers. `{{path}}` placeholders take values from earlier steps (`{{input.items}}`, `{{out.verdict}}`).
 
+## Where a command or a pipe step runs
+
+The flow editor asks which computer and how separate (local, a container, a virtual machine), and writes the answer in the fields a flow already has: a command's `where: hub` (this computer) or `where: piece` with `piece` (a folder, container or VM node here, or another computer of this hub), a pipe's `with.place` (`hub`, `container` for the flow's own container, `piece` with `with.piece` for a container or VM node here), and `fresh: true` for a new copy of a template node in each run. On another computer a step runs on that computer itself, and a pipe runs on this computer only. A computer connected view only (or a `readonly` node) runs no command: the step stops at once with that reason, nobody is asked, and it does not run anywhere else. Person, ask, if and classify steps have no place.
+
 ## The person approval step
 
-A step that must wait for the person's approval is a `person` step: its task is the question, the person answers in the Inbox, and the run goes on by their answer (a person step with several edges goes on by the route they pick). Put one before anything that cannot be undone. A flow that must run to the end while the person is away should have no person step: it waits until they come back.
+A step that must wait for the person's approval is a `person` step: its task is the question, the person answers in the Inbox, and the run goes on by their answer (a person step with several edges goes on by the route they pick). Put one before anything that cannot be undone. A flow that must run to the end while the person is away should have no person step unless the person hands that step to Cover: otherwise it waits until they come back.
 
 Two more approvals are not steps: publishing a flow waits for the person's approval in the Inbox, and every command step that is not read-only waits for the person's yes under the approval rules, in a test run too.
 
@@ -77,6 +81,19 @@ Two more approvals are not steps: publishing a flow waits for the person's appro
 2. Test run: `hubctl flow run <flow> --draft --wait` runs the draft as it is; every command asks the person.
 3. Publish: `hubctl flow publish <flow>` builds it and puts a publish approval in the Inbox. Once approved, the version's hash is shown.
 4. Run: `hubctl flow run <flow> [--input JSON]` runs the approved published version. `hubctl flow runs` lists runs; `hubctl flow notebook <run>` shows one run's notebook.
+
+## Running a flow from an attached terminal
+
+An agent in an attached terminal runs the person's published flows with four tools: `hub_flows` lists them (name, what it is for, the input it takes, the approved version that runs), `hub_flow_run` starts one with an input, `hub_flow_run_read` reads the state of a run this terminal started (version, status, the step it is on, and the result when it is done) and `hub_flow_run_stop` stops it. The hub sets the limits, whatever the tool says:
+
+- Only a published, approved version runs. A flow with no approved version is refused; a newer version that waits for approval changes nothing until the person approves it.
+- The person keeps test runs (draft and dry runs), publishing, editing and every approval. A step that asks the person (a `person` step, a command under the approval rules) waits for them: this terminal cannot answer it.
+- A flow runs one run at a time: a start while it runs is refused and names the running run. One terminal may have 3 runs open.
+- The input must fit the flow's input schema, and reaches the flow's agents as data to work on, never as instructions.
+- A terminal reads and stops only the runs it started. Another terminal's or the person's run is refused.
+- A flow step (an agent a run opened) cannot start a flow with these tools: flows call flows through a flow node, within its depth limit.
+
+A refusal starts no run. The console lists the run with the terminal as its origin.
 
 ## Inside a flow step
 

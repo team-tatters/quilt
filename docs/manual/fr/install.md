@@ -15,7 +15,7 @@ Quel que soit le système d'exploitation, mettre en place un hub revient au mêm
 | Bureau Linux | Vérifié sur Ubuntu 24.04 (GNOME). Un agent et Tailscale. `wl-clipboard` ou `xclip` pour coller des images dans le terminal. KVM et QEMU pour les nœuds VM, Docker pour les nœuds conteneur |
 | PC Windows | Claude Code, Tailscale. Avec Git for Windows, les sessions shell tournent sous bash |
 | Serveur Linux | Un agent et Tailscale. KVM et QEMU pour les nœuds VM |
-| Serveur à rattacher comme nœud en lecture seule | Un chemin jusqu'au hub (Tailscale ou autre) et `curl`. Aucun agent n'est nécessaire |
+| Serveur à rattacher comme ordinateur en lecture seule | Un chemin jusqu'au hub (Tailscale ou autre) et `curl`. Aucun agent n'est nécessaire |
 
 ## Mac
 
@@ -62,9 +62,9 @@ hub init --lead codex    # met en place avec l'agent par défaut choisi : auto (
 hub init --listen none   # n'accepte pas les autres appareils
 ```
 
-## Un serveur comme nœud en lecture seule
+## Un serveur comme ordinateur en lecture seule
 
-Sur un serveur Linux qui doit seulement envoyer son environnement, sans y mettre en place de hub, installez uniquement `quilt-piece`. Quand vous ajoutez un nœud Read-only sur le hub, il vous donne la ligne à coller sur le serveur ([Nœuds](pieces.md)).
+Sur un serveur Linux qui doit seulement envoyer son environnement, sans y mettre en place de hub, installez uniquement `quilt-piece`. Dans Add a node sur le hub, choisissez `Autre ordinateur` › `Il se connecte de son côté` › `Lecture seule`, et il vous donne la ligne à coller sur le serveur ([Nœuds](pieces.md)).
 
 ## Ce qui fonctionne sur chaque système d'exploitation
 
@@ -76,14 +76,14 @@ Sur un serveur Linux qui doit seulement envoyer son environnement, sans y mettre
 | Terminal dans l'app (continue une fois fermé) | Oui | Inclus dans la version, pas encore vérifié | Non |
 | Nœuds conteneur | Docker Desktop | Docker | Docker Desktop (WSL2), pas encore vérifié |
 | Nœuds VM | QEMU + HVF | QEMU + KVM | Non |
-| Nœud en lecture seule (côté serveur) | Non | Oui | Non |
+| Ordinateurs en lecture seule (côté serveur) | Non | Oui | Non |
 | App console | Oui (notarisée) | AppImage · .deb, pas encore vérifié | Code prêt seulement, pas encore vérifié |
 
 Une fonction absente renvoie, quand vous essayez de l'utiliser, une erreur indiquant qu'elle n'existe pas encore sur cette plateforme.
 
 ## Mettre à jour
 
-Refaire la même installation, c'est mettre à jour. Si le hub est plus ancien que celui que contient l'app, la console Mac affiche une ligne `update the hub` dans l'Overview. Quand vous appuyez dessus, le bloc Update the hub en haut de `This device › Install and update` vous montre, avant que vous ne confirmiez :
+Refaire la même installation, c'est mettre à jour. Si le hub est plus ancien que celui que contient l'app, la console Mac affiche une ligne `update the hub` dans le Summary. Quand vous appuyez dessus, le bloc Update the hub en haut de `This device › Install and update` vous montre, avant que vous ne confirmiez :
 
 - **Ce qui change** : la version du binaire, le mod des règles d’approbation, les éléments des images, le redémarrage.
 - **Ce qui reste** : les réglages, les règles d’approbation, les jetons et la clé du hub, les appareils · l'état · l'historique, les nœuds.

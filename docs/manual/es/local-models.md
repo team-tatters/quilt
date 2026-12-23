@@ -1,21 +1,27 @@
 ---
 title: Modelos locales
-description: Cómo tener LM Studio u Ollama de esta máquina, o el servidor SGLang de un equipo, como nodo de servidor de modelos para que los nodos de agente, los agentes predeterminados y los flujos trabajen con sus modelos. Cargar y descargar modelos, y la pestaña para preguntar directamente.
+description: Cómo poner LM Studio y Ollama de este equipo, un servidor SGLang del equipo de trabajo y direcciones compatibles con OpenAI en la lista de servidores de modelos, y hacer que los nodos de agente, el agente por defecto y los flujos trabajen con sus modelos. Cargar y descargar modelos, y la pestaña para preguntar directamente.
 ---
 
 # Modelos locales
 
-Puedes usar desde Quilt LM Studio u Ollama en la máquina donde corre el hub, o el servidor SGLang de un equipo cuya dirección conoces. Ten un servidor como **nodo de servidor de modelos**: los nodos de agente y los agentes predeterminados trabajan con los modelos de ese servidor en lugar de con una cuenta, y el paso `ask` de un flujo les pregunta. Lo que envías a los modelos de esta máquina no sale de esta máquina.
+Puedes usar dentro de Quilt LM Studio u Ollama del equipo donde se ejecuta el hub, un servidor SGLang de tu equipo de trabajo cuya dirección conozcas y cualquier servidor compatible con OpenAI. Esto no son nodos sino **direcciones de modelos**, y están en una sola lista en `Ajustes › Agentes y modelos › Servidores de modelos`. Los nodos de agente y el agente por defecto trabajan con los modelos de un servidor en vez de con una cuenta, y el modelo de ayuda y el paso `ask` de un flujo también pueden elegirlos. Lo que envías a un modelo de este equipo no sale de este equipo.
 
-Quilt no descarga modelos. Consíguelos antes en LM Studio u Ollama; cargarlos y descargarlos se hace en la pantalla del servidor de modelos de más abajo, solo después de ver el comando y permitirlo.
+Quilt no descarga modelos. Los consigues en LM Studio u Ollama; cargar y descargar se hace solo desde la pantalla del servidor de modelos de abajo, después de ver el comando y permitirlo.
 
-## Añadir un nodo de servidor de modelos
+## La lista de servidores de modelos
 
-1. Abre Add a node con el `+` de la línea Nodes de la barra lateral y elige `Model server` en **Find**.
-2. Elige el servidor en **Choose**. Aparecen con su estado el LM Studio y el Ollama que el hub encontró en esta máquina. Para SGLang, escribe la dirección del servidor.
-3. Revisa **Changes** y aplica.
+`Ajustes › Agentes y modelos › Servidores de modelos` tiene dos grupos.
 
-`Add as Model Server…` en el menú de la fila de la app LM Studio de la barra lateral abre el mismo lugar. Un nodo de servidor de modelos no tiene sesión ni carpeta, y nunca se despierta ni se duerme. En la barra lateral muestra `model server` en lugar de un estado.
+- **Encontrado en este equipo.** El LM Studio, Ollama y SGLang que el hub encontró en sus sitios habituales de este equipo. Si no hay ninguno, dice que no necesitas uno. Uno instalado pero que no se está ejecutando se muestra como tal.
+- **Direcciones añadidas.** `Añadir una dirección` añade una dirección que responde como lo hace OpenAI (un servidor de inferencia del equipo de trabajo o un servidor de otro equipo). Escribe la dirección y un nombre y pulsa `Check`: el hub pregunta de verdad a esa dirección, muestra si responde y su lista de modelos, y solo después puedes pulsar `Add`. Que no responda, que el certificado https no sea de confianza, que pida una clave, que rechace la clave y que no sea compatible con OpenAI son frases distintas. La clave que necesite se guarda en el almacén de credenciales del hub y no se vuelve a mostrar.
+
+Cada línea muestra si responde (responde · no responde), cuántos modelos tiene y **quién lo usa** (el agente por defecto, el modelo de ayuda, un agente de un nodo, un flujo). Si un servidor está apagado, la línea dice qué hacen entonces quienes lo usan (usar la cuenta propia del agente, usar otro proveedor o fallar hasta que se cambie). Si intentas quitar una dirección que alguien usa, se te avisa primero y se pregunta `Quitar de todos modos` o `Dejarlo`. Esta lista no arranca un servidor ni carga o descarga un modelo.
+
+**Desde un contenedor.** Cuando un contenedor de la pantalla de un equipo parece un servidor de modelos, `Añadir a los modelos` abre el formulario de añadir de esta lista con su dirección. No añade por sí solo; una persona pulsa `Add` tras comprobarlo.
+
+Un servidor que configuraste antes como nodo de servidor de modelos sigue funcionando. En el resto de este capítulo, «nodo de servidor de modelos» se refiere a eso.
+
 
 ## Elegirlo para un nodo de agente
 
@@ -35,13 +41,13 @@ Cuando el nodo despierta y el servidor está apagado o no tiene modelo, sus sesi
 
 ## Elegirlo para un agente predeterminado
 
-Las partes de Claude Code y Codex de `<hub> settings › Default agent` tienen `where the model runs`. Elige la cuenta propia del agente, un nodo de servidor de modelos o un proveedor de hub.json. Un nodo de servidor de modelos se puede elegir aunque su servidor esté apagado ahora, y su línea muestra el estado actual. Un servidor que aún no es nodo aparece apagado: primero añádelo como nodo de servidor de modelos en Add a node.
+En `Ajustes › Agentes y modelos › Agente por defecto`, los campos de Claude Code y Codex tienen `where the model runs`. Elige entre la cuenta propia del agente, un servidor de modelos o un proveedor de hub.json. Un nodo de servidor de modelos se puede elegir aunque su servidor esté apagado, y su línea muestra su estado actual. Un servidor que aún no es un nodo aparece como una línea desactivada.
 
 El hub lee este valor al arrancar, así que tras cambiarlo reinicia el hub con `save and restart the hub`. Desde entonces el hub busca el servidor cada vez que arranca el agente predeterminado. Si el servidor está apagado, el agente predeterminado no arranca y dice por qué, como `claude.main is not started: …`.
 
 ## La pantalla del servidor de modelos
 
-Haz clic en un nodo de servidor de modelos en la barra lateral para abrirlo.
+Es la pantalla de un servidor configurado como nodo de servidor de modelos.
 
 - **Arriba.** El estado y la dirección del servidor, y los nodos de agente y los flujos que lo usan.
 - **Los modelos.** Para cada modelo, si está cargado y su longitud de contexto, y los agentes que la última comprobación activó. Un modelo cargado tiene `Ask` y `Unload…`; uno sin cargar tiene `Load…`. Junto al `Load…` de LM Studio hay un campo de longitud de contexto; si lo dejas vacío, elige LM Studio.
@@ -55,7 +61,7 @@ Un nodo SGLang, y un servidor en otra máquina, solo muestran su estado y no tie
 
 ## Preguntar directamente a un modelo
 
-`Ask` en la pantalla del servidor de modelos, o `Ask <modelo>…` en la fila de la app LM Studio de la barra lateral, abre una pestaña de preguntas en el área de trabajo. Escribe un prompt y envíalo con `⌘ Enter`; bajo la respuesta aparecen el tiempo que tardó y los tokens, y lo que pensó el modelo queda plegado aparte en `Thinking`. Cambia de modelo arriba de la pestaña y vuelve a preguntar al servidor con `Refresh`.
+`Ask` en la pantalla del servidor de modelos, o `Ask <modelo>…` en la fila de la app LM Studio del panel Terminals, abre una pestaña de preguntas en el área de trabajo. Escribe un prompt y envíalo con `⌘ Enter`; bajo la respuesta aparecen el tiempo que tardó y los tokens, y lo que pensó el modelo queda plegado aparte en `Thinking`. Cambia de modelo arriba de la pestaña y vuelve a preguntar al servidor con `Refresh`.
 
 La conversación solo dura mientras la pestaña está abierta y no se guarda en ninguna parte. Un modelo sin cargar aparece apagado con `Load it first`; si ese servidor tiene un nodo de servidor de modelos, `Load it on its model server…` lleva a esa pantalla.
 

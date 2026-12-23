@@ -15,15 +15,15 @@ The phone is a screen that shows the sessions, Inbox and terminals of the hub it
 
 ## When you first open it
 
-A phone app not attached to a hub yet opens on its own first screen: one sentence on what Quilt is, one saying the hub runs on a Mac or PC, and three steps.
+A phone app not attached to a hub yet opens on its own first screen. It says first that the app is a remote for Quilt on your computer and does nothing on its own: it needs the Quilt app running on a desktop (Mac, Windows or Linux), and the phone connected to it. Then come three steps.
 
-1. Install Quilt on the Mac or PC where your agents run.
+1. Install and open Quilt on the desktop where your agents run.
 2. On that machine, open Add a device. It shows a QR.
 3. Point the phone's camera app at the QR. Quilt opens and asks which hub it is before it connects. A link sent from the Mac and opened on the phone works too.
 
 There is no QR scanner inside the app. When the built-in camera app reads the QR, Quilt opens through a `quilt://` link, and the app asks which hub it is before it connects (see "Pairing a phone" below). Opened by a link, it goes straight to that question, not by the first screen.
 
-Before it is connected, Inbox · Home · Terminals in the bar at the foot each say in one sentence what that tab shows once connected, with a `Connect to a hub` button that goes back to the first screen. `no hub` at the end of the top bar opens the first screen too. The first screen also says that to reach the Mac away from home, the Mac and the phone both need Tailscale, logged in with the same account, with `Get Tailscale`, and warns about using the same Wi-Fi only. If you cannot point the camera at the QR, open `Advanced — paste a link` and paste the link copied on the hub's machine. `This device › Connect to a hub` in Settings is the same place.
+Before it is connected, the ≡ menu holds Terminals, Inbox, `No hub yet` and Settings, and the Terminals and Inbox screens each say in one sentence what they show once connected, with a `Connect to a hub` button that goes back to the first screen. `no hub` in the middle of the top bar opens the first screen too. The first screen also says that to reach the Mac away from home, the Mac and the phone both need Tailscale, logged in with the same account, with `Get Tailscale`, and warns about using the same Wi-Fi only. If you cannot point the camera at the QR, open `Advanced — paste a link` and paste the link copied on the hub's machine. `This device › Connect to a hub` in Settings is the same place.
 
 When a link does not connect, one sentence says what to fix, and the hub's own words are folded under it in `the hub's words`.
 
@@ -66,7 +66,7 @@ Save the places you move between, such as a home LAN, tailnet A and tailnet B, a
 
 ![Quilt on the phone after scanning the QR code: the hub's name, address and key pin, with connect and cancel.](/captures/guide/phone.webp)
 
-A QR and its link work only once, within 10 minutes. If you scan one already used or expired, the app says why and does nothing, so make a new one. The phone holds the token of one hub only, and other hubs that hub is connected to show in the sidebar through it.
+A QR and its link work only once, within 10 minutes. If you scan one already used or expired, the app says why and does nothing, so make a new one. The phone holds the token of one hub only, and other hubs that hub is connected to show under Hubs in the ≡ menu through it.
 
 ## When the network changes
 
@@ -76,11 +76,31 @@ If an address answers with another key, that hub is not used and the connection 
 
 ## Using it on the phone
 
-The phone shows the same console at phone width. The bottom bar has Inbox · Home · Terminals · Settings, and the menu button opens the list of hub cards.
+The phone is a remote: the terminal you are working in takes the whole screen, and everything else is one tap away.
 
-- **Inbox.** What needs your hand comes first, and what you only need to read is below it. Decide approvals with Approve, Deny (with a note) or Later.
-- **Terminals.** There are a key bar, a text input field, and attaching photos · files ([Terminals](terminals.md)).
+**The top bar** is the same on every screen. On the left is ≡, the menu of areas. On the right is the Inbox icon with the number waiting for you; it opens the Inbox as a sheet from any screen. In the middle is what you are looking at:
+
+- **On a terminal**, the terminal's name, hub and state with ▾. Tap it for the list of terminals, grouped by hub: each row with its state word and ×, `New terminal on <machine>` for each hub, and the terminals that ended folded under `Past terminals`. × ends the terminal and always asks first; an agent's terminal can end with or without writing a handoff. Swipe sideways on the name to go to the next or previous running terminal. Hold a row for +30 min, `Change to watch only`, `Take back`, `Share with…` and `Reorder`.
+- **Elsewhere**, the name of that area. On a hub screen and on Flows, Artifacts, Documents and Security, ▾ picks the hub when there is more than one; on Boards and on a board, ▾ picks the board.
+
+**The strip under the top bar** is on a terminal only, and reads topic · account · Boards · ⚙.
+
+- **Topic** opens `Name, topic and icon`: the name, topic, project, whether it shows in other hubs' Inbox, and the icon.
+- **Account** (for Claude and Codex) opens the agent's accounts with what each has used, `Sign in or add an account…`, and `Hand work to another agent…`, which opens Send….
+- **Boards** opens, in a sheet from the bottom, what the drawer beside a terminal shows on a desktop: one board, with what waits on you first, then this terminal's work, the lanes to the goal and the other boards ([HighFive and Jobs](highfive.md)).
+- **⚙** opens the terminal's settings: what runs in it and its model, what it is attached as, its account, usage, context and state, then `Name, topic and icon…`, `Switch account…`, Boards, `Show in other hubs`, `Terminal bridge`, `Copy folder` and sharing, and `End terminal…` at the very bottom.
+
+**The ≡ menu** comes in from the left. From the top: Terminals, with up to four recent terminals under it to go straight to and `Show all · New terminal`; Inbox; Boards; Hubs, one row per hub; and under More, Agents, Nodes, Flows, Artifacts, Documents, Security and Settings. Where you are now is highlighted. Hold a hub row to reorder the hubs.
+
+**Choosing an area** closes the menu and the area takes the whole screen. At the top of it, `Back to <terminal>` returns to the last terminal you looked at. Terminals goes to the last terminal; with none open, it opens the terminals screen, whose tabs are Open, Past and Bridges. Under Past, `Clear past terminals` hides them on this phone and deletes nothing. A hub opens its screen with the same tabs as on the desktop (Summary, Activity, one per default agent) and `Settings ↗`. Agents and Nodes are lists grouped by hub.
+
+**Boards** lists every open board in a row, its lead terminal and what it is doing, the next step, and what waits for a decision or is blocked. Boards that no terminal leads, or whose lead is not connected, come first. `Boards by hub` and `Start a new goal` are below the list.
+
+- **Inbox.** The icon's sheet shows what waits; approvals are decided right there with Approve, Deny (with a note) or Later, and `Open Inbox` opens the whole Inbox, as Inbox in the ≡ menu does. In the Inbox, what needs your hand comes first, and what you only need to read is below it.
+- **Terminals.** There are a key bar, a text input field, and attaching photos · files ([Terminals](terminals.md)). Holding the text gives Copy, Copy as shown, Paste and Select All.
 - **Settings.** Shows that hub's settings. Steps that can be done only on the hub's machine say "Applies on <machine>". The exception is changes to skills and plugins, which you can also apply from a paired phone ([Skills and plugins](skills.md)).
+
+**Back on Android** closes the nearest thing first: a sheet, then the terminal list or the ≡ menu, then the area screen, which goes back to the last terminal. On a terminal, back puts the app in the background.
 
 ![On the phone: codex-1 wants to run a command. Approve it, deny it with a note, or put it off until later.](/captures/android-phone-approval-412.webp)
 
@@ -114,5 +134,5 @@ Attached devices show in `<appliqué> settings › Incoming: connected here`, wi
 ![A hub's Connections settings: the paired consoles and phones, the nodes where each device may open terminals, and whether work other hubs send runs at once or waits in the Inbox.](/captures/devices.webp)
 
 - **machine terminals.** Terminals on the machine the hub runs on itself. Off at first, and turned on only on the hub's machine. Each press goes to the hub at once, so there is nothing separate to save. When turned off, that device's terminal screens drop within 1 second, and the terminals and the programs in them remain.
-- **A node's terminals and files.** Allowed per node. A read-only node does not open from any device.
+- **A node's terminals and files.** Allowed per node. A computer whose permission is view only does not open from any device.
 - `cut off` disconnects that one device only. The phone's push address goes with it.

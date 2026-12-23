@@ -5,28 +5,31 @@ description: Terminales que abres dentro de la app y que siguen funcionando al c
 
 # Terminales
 
-**Terminals**, en la barra lateral, abre dentro de la consola terminales de la máquina donde se ejecuta el hub. Estas terminales las mantiene un proceso guardián (`quilt-term`) que funciona aparte del hub, así que, aunque cierres la pestaña, salgas de la app o reinicies el hub, el programa que hay dentro sigue en marcha. Cuando la vuelves a abrir, regresa la pantalla de todo ese tiempo. Solo desaparecen al reiniciar la máquina. Un agente que inicias en una terminal se conecta al hub como **puente de terminal** y se intercambia trabajo con las demás sesiones.
+**Terminals**, en la barra de iconos, abre dentro de la consola terminales de la máquina donde se ejecuta el hub. Estas terminales las mantiene un proceso guardián (`quilt-term`) que funciona aparte del hub, así que, aunque cierres la pestaña, salgas de la app o reinicies el hub, el programa que hay dentro sigue en marcha. Cuando la vuelves a abrir, regresa la pantalla de todo ese tiempo. Solo desaparecen al reiniciar la máquina. Un agente que inicias en una terminal se conecta al hub como **puente de terminal** y se intercambia trabajo con las demás sesiones.
 
 ## Abrir
 
-1. Pulsa el `+` de Terminals en la barra lateral y se abre el panel new terminal.
+1. Pulsa el `+` del panel Terminals y se abre el panel new terminal.
 2. Elige la **carpeta**. Elígela en el árbol de carpetas de la máquina donde se ejecuta el hub, o escribe `~/…` en la línea de ruta. Las carpetas recientes y los nodos de carpeta de esta máquina aparecen arriba como accesos directos.
 3. En **what to run**, elige qué iniciar: Shell, Claude Code, Codex o Antigravity. Los agentes que no están en esa máquina aparecen desactivados con `not found on <nombre del hub>`. En la línea de abajo puedes cambiar los argumentos de ejecución (por ejemplo, `claude --resume`).
-4. Pulsa `open terminal` y la terminal aparece en una pestaña.
+4. Si el agente (Claude Code o Codex) tiene dos cuentas o más, debajo aparece **account**. Cada cuenta muestra el correo con la sesión iniciada y su uso de 5 horas y de 7 días; la última fila es la carpeta propia del agente (`~/.claude`, `~/.codex`), con la misma sesión que fuera de Quilt. Al elegir una, la línea que se ejecutará pasa a ser `hubctl account exec <cuenta> -- claude`: ves antes lo que se va a ejecutar, y no se ejecuta nada hasta que pulsas el botón. La última cuenta que elegiste, aquí o al cambiar la cuenta de una terminal, ya viene elegida. Una cuenta sin sesión iniciada o desactivada aparece deshabilitada, con el motivo.
+5. Pulsa `open terminal` y la terminal aparece en una pestaña.
 
 Aunque la abras con una línea, se ejecuta dentro de una shell de inicio de sesión, así que el PATH es el mismo que en tu terminal habitual, y al terminar el agente queda la shell. `new terminal`, en la paleta de comandos (⌘K), abre el mismo panel, y `new shell in home` abre una shell en tu carpeta de inicio sin preguntar.
+
+La cuenta se aplica al agente que se inicia en ese momento. Si lo terminas y escribes solo `claude` en esa shell, se inicia con su propia carpeta. En una carpeta que esa cuenta no ha abierto antes, Claude Code puede preguntar en la terminal si confías en ella.
 
 ![Abrir una terminal nueva: eliges una carpeta de la máquina donde se ejecuta el hub y qué ejecutar en ella (shell, Claude Code, Codex, Antigravity).](/captures/topic-new-checked.webp)
 
 ## Sigue funcionando aunque la cierres
 
-Cerrar una pestaña es separar la pantalla. La terminal se queda en la lista de la barra lateral y, si la pulsas para volver a conectarte, regresan la pantalla actual y la salida anterior (5.000 líneas por defecto). Varias pantallas (el Mac y el móvil) pueden estar conectadas a la vez a una terminal, y lo que escribes en una se ve al instante en la otra.
+Cerrar una pestaña es separar la pantalla. La terminal se queda en la lista del panel Terminals y, si la pulsas para volver a conectarte, regresan la pantalla actual y la salida anterior (5.000 líneas por defecto). Varias pantallas (el Mac y el móvil) pueden estar conectadas a la vez a una terminal, y lo que escribes en una se ve al instante en la otra.
 
 Hay dos formas de terminar una terminal. Si el programa de dentro termina (`exit` en la shell), desaparece sola de la lista. O bien, pulsa `close terminal` en el panel Name and icon que abre el `…` de la fila: termina el programa de dentro y la cierra (pregunta una vez).
 
 ## Iconos e indicadores de estado
 
-Aquí es donde encuentras, cuando tienes varias terminales abiertas, la que espera tu turno. Las pestañas y las filas de la barra lateral muestran lo mismo. El **icono** delante del nombre indica qué se ejecuta (el símbolo de Claude Code, Codex o Antigravity; para lo demás, un icono de terminal), y la **marca** detrás del nombre indica qué ha pasado.
+Aquí es donde encuentras, cuando tienes varias terminales abiertas, la que espera tu turno. Las pestañas y las filas del panel muestran lo mismo. El **icono** delante del nombre indica qué se ejecuta (el símbolo de Claude Code, Codex o Antigravity; para lo demás, un icono de terminal), y la **marca** detrás del nombre indica qué ha pasado.
 
 | Marca | Nombre | Significado |
 |---|---|---|
@@ -38,7 +41,7 @@ Aquí es donde encuentras, cuando tienes varias terminales abiertas, la que espe
 
 Las pestañas en needs you y new output cambian al color de acento, y vuelven a la normalidad cuando pones esa pestaña delante. Cada consola recuerda por su cuenta qué has visto.
 
-**Cuánto se ha usado de la conversación.** En las terminales donde se ejecuta Claude Code, Codex o Antigravity, delante de la marca se ve cuánto se ha usado de la conversación, con un número y una barra corta (en la pestaña y en la cabecera del panel). A partir del 80 % se ve en color de aviso. En la fila de la barra lateral es, en cambio, un pequeño anillo: el arco es lo llena que está la conversación, verde por debajo del 60 %, color de aviso desde el 60 % y color de error desde el 80 %, y los números están en su información emergente. La fila del agente predeterminado muestra su sesión, la de un nodo su sesión más llena, y una fila sin lectura no tiene anillo. La información emergente dice de dónde y cuándo se leyó, y si no hay ningún valor leído o tiene más de 5 minutos, en lugar de 0 % aparece un guion con el motivo. Con este porcentaje se propone la continuidad que se explica más abajo.
+**Cuánto se ha usado de la conversación.** En las terminales donde se ejecuta Claude Code, Codex o Antigravity, delante de la marca se ve cuánto se ha usado de la conversación, con un número y una barra corta (en la pestaña y en la cabecera del panel). A partir del 80 % se ve en color de aviso. En la fila del panel es, en cambio, un pequeño anillo: el arco es lo llena que está la conversación, verde por debajo del 60 %, color de aviso desde el 60 % y color de error desde el 80 %, y los números están en su información emergente. La fila del agente predeterminado muestra su sesión, la de un nodo su sesión más llena, y una fila sin lectura no tiene anillo. La información emergente dice de dónde y cuándo se leyó, y si no hay ningún valor leído o tiene más de 5 minutos, en lugar de 0 % aparece un guion con el motivo. Con este porcentaje se propone la continuidad que se explica más abajo.
 
 **Cambiar el nombre y el icono.** Haz clic derecho en una pestaña o fila, o pulsa el `…` de la fila, y se abre el panel **Name and icon**. Escribe el nombre, elige un icono de la cuadrícula o escribe un carácter (también vale un emoji) en Or type, y pulsa `Save`. Sirve para distinguir varias terminales abiertas en la misma carpeta. Si dejas ambos vacíos y guardas, vuelven a los que se eligen automáticamente. Los cambios se guardan en el hub y son iguales en los demás dispositivos.
 
@@ -92,7 +95,7 @@ A partir de ahí, cuando inicias un agente en una terminal, esa terminal se cone
 
 ### La pantalla Terminal bridges
 
-Si hay al menos un puente, aparece una fila **Terminal bridges** debajo de Terminals en la barra lateral. Al pulsarla, a la izquierda aparece una tabla con una fila por puente (carpeta, agente, qué terminal es, estado here · away · left y número de no leídos), y a la derecha, el registro de lo que pasó por el puente elegido. Las filas entrantes del registro indican su estado con `waiting · not read`, `read 14:02` o `answered`.
+Si hay al menos un puente, aparece una fila **Terminal bridges** en el panel Terminals. Al pulsarla, a la izquierda aparece una tabla con una fila por puente (carpeta, agente, qué terminal es, estado here · away · left y número de no leídos), y a la derecha, el registro de lo que pasó por el puente elegido. Las filas entrantes del registro indican su estado con `waiting · not read`, `read 14:02` o `answered`.
 
 - **Send a message** envía un mensaje a ese puente.
 - **Go to terminal** te lleva a esa terminal, si es una terminal que abrió Quilt.

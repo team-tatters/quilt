@@ -1,35 +1,69 @@
 ---
 title: Nodos
-description: Los tipos de nodo, los lugares donde trabajan los agentes; cómo añadirlos, la pantalla del nodo, cómo encargar trabajo a un nodo de shell y los servidores de solo lectura.
+description: Un nodo es un equipo. Lugar, conexión y permiso, este equipo y los lugares de ejecución que tiene dentro, las tres preguntas de Add a node, la pantalla del nodo, cómo encargar trabajo a un nodo de shell y los equipos de solo ver.
 ---
 
 # Nodos
 
-Un nodo es un lugar donde un agente trabaja aparte del resto. Pueden ser nodos una carpeta de esta máquina, un contenedor, una máquina virtual, otra máquina a la que llegas por SSH o una carpeta de documentos, y también un servidor Linux que solo envía (un nodo de solo lectura). Cuando el agente de un nodo hace algo más allá de leer, según las [reglas de aprobación](gate-policy.md) se permite, se bloquea o espera a una persona en el Inbox.
+Un nodo es un **equipo** en el que el hub ejecuta comandos o que vigila. La lista de nodos solo tiene equipos. Los documentos y los artefactos pasaron a ser funciones básicas del hub y están en `Ajustes › Funciones básicas`; los servidores de modelos pasaron a ser direcciones de modelos y están en `Ajustes › Agentes y modelos › Servidores de modelos`. Las pantallas de cada día son Documents y Artifacts de la barra de iconos. No se ha perdido nada de lo que podías hacer. Cuando el agente de un nodo hace algo más allá de leer, según las [reglas de aprobación](gate-policy.md) se permite, se bloquea o espera a una persona en el Inbox.
 
-## Tipos
+## Las tres palabras de un equipo
 
-| Tipo | Qué es | Qué hace falta |
+Cada equipo muestra su lugar, su conexión y su permiso, en la cabecera de su pantalla y en su fila de la lista de nodos.
+
+- **Lugar** es dónde está el equipo: `Este equipo` (donde se ejecuta el hub), `Otro equipo` (un servidor de casa o del trabajo, otro Mac o PC) o `Nube`.
+- **Conexión** es cómo llega el hub a él: `Directa` (el equipo donde se ejecuta el hub), SSH (el hub inicia sesión en él) o `Se conecta desde su lado` (él se conecta al hub, así que en él no se abre ningún puerto).
+- **Permiso** es hasta dónde puede llegar un agente allí: `Solo ver` (solo llegan su estado y sus listas; no se abre ningún comando ni terminal), `Ejecutar tras aprobación` (los comandos que leen se ejecutan al instante; los que cambian algo esperan tu aprobación) o `Ejecutar de inmediato` (los comandos se ejecutan sin preguntar; los peligrosos siguen esperando).
+
+Lo que se enciende y se apaga muestra `activado` y `desactivado`; un equipo que se conecta muestra `conectado` o `no conectado`, con cuándo se vio por última vez. A un equipo que se conecta nunca se le llama «detenido». Conectar con un servidor de nube (AWS SSM, Google Cloud, Azure) aún no está hecho; en Add a node esas opciones están desactivadas.
+
+Los archivos donde se guardan los nodos mantienen sus tipos y campos. El hub calcula el lugar, la conexión y el permiso a partir de la definición que ya existe y se lo dice a la pantalla, así que los nodos que creaste antes se leen igual. Con un hub antiguo que no envía esos tres datos, la pantalla se ve como antes.
+
+## Este equipo
+
+`Este equipo` es uno por hub, está siempre arriba en la lista de nodos y no se puede borrar. Un equipo de otro hub no se llama «este equipo»: se le llama por el nombre o el alias de ese hub. La pantalla de este equipo muestra su lugar, su conexión y su permiso, y los lugares de ejecución y los contenedores que tiene dentro.
+
+## Lugares de ejecución dentro de un equipo
+
+Dentro de un equipo están los lugares donde los agentes trabajan aparte del resto. En la lista de nodos van bajo el equipo, y la pantalla del equipo lista en `Places to run` los que creó Quilt.
+
+| Lugar | Qué es | Qué necesita |
 |---|---|---|
-| Local folder | Una carpeta de esta máquina. Arranca al instante y comparte esta máquina | Nada (tmux para sesiones de shell) |
-| Container | Una caja Linux aislada con navegador y escritorio | En el Mac, Docker Desktop; en Linux, Docker |
-| Virtual machine | Una máquina Linux completa. Es la que aísla más y la que más tarda en despertar | En el Mac, QEMU; en Linux, KVM y QEMU |
-| Remote machine | Un servidor u otro ordenador donde se ejecuta `quilt-piece`. Es ese lado el que se conecta primero a este hub, y el hub no instala nada ni inicia sesión allí | `quilt-piece` en esa máquina |
-| Knowledge base | Una carpeta de documentos que todas las sesiones buscan y leen. No ejecuta ningún agente, y lo que se quiera cambiar llega al Inbox como propuesta. En la barra lateral aparece bajo Documents ([Documents y búsqueda en la KB](documents.md)) | Nada |
-| Read-only | Un servidor Linux que solo envía de qué está hecho (sistema, paquetes, contenedores). El hub no abre en él ni terminales, ni comandos, ni archivos | `curl` en el servidor |
-| Model server | LM Studio u Ollama de esta máquina, o el servidor SGLang de un equipo. Sin sesión ni carpeta; los nodos de agente, los agentes predeterminados y los flujos usan sus modelos ([Modelos locales](local-models.md)) | El servidor |
+| Carpeta | Una carpeta de este equipo. Arranca al instante y comparte este equipo | Nada (las sesiones de shell usan tmux) |
+| Contenedor | Un entorno Linux aislado con navegador y escritorio | Docker Desktop en Mac, Docker en Linux |
+| Máquina virtual | Un equipo Linux entero. El aislamiento más fuerte y el más lento de despertar | QEMU en Mac, KVM y QEMU en Linux |
 
-Si esta máquina no puede ejecutar un tipo, al elegirlo se bloquea y te muestra el motivo y cómo conseguirlo (`This device › Install and update` o `hub image`). Lo que funciona en cada sistema operativo está en la tabla de [Instalar, actualizar y revertir](install.md).
+Un lugar que este equipo no puede ejecutar se muestra desactivado al elegir, con el motivo y cómo prepararlo (`Ajustes › Instalación y actualizaciones` o `hub image`). Lo que funciona en cada sistema operativo está en la tabla de [Instalar, actualizar y revertir](install.md).
 
-## Añadir
+**Contenedores que ya estaban.** También se listan los contenedores que Quilt no creó, bajo `Containers on it` en la pantalla del equipo, con nombre, imagen, activado o desactivado y el número de GPU si usan alguna. Los que creó Quilt llevan `creado por Quilt`. Se leen solo con comandos de lectura, al abrir la pantalla y al pulsar `Leer de nuevo`, nunca en bucle. De un equipo que se conecta desde su lado ves la lista que envió por última vez y cuándo. Cuando una lectura falla, el motivo es una frase propia: Docker no está instalado allí, la cuenta que usa Quilt quizá no pueda leerlo (grupo docker), Docker no responde, el hub no llega a ese equipo, o las reglas de aprobación de ese equipo rechazan la lectura.
 
-1. Ábrelo con el `+` de la fila Nodes en la barra lateral, con `Add a node` en la paleta de comandos (⌘K), o desde la parada Add a node de `This device › Setup`.
-2. En **Find**, elige el tipo.
-3. En **Choose**, fija el nombre, la carpeta (o la dirección) y el agente. La carpeta se elige en el árbol de carpetas que abre `choose…`. Ese árbol es el de la máquina donde se ejecuta el hub, así que también desde el móvil u otra máquina puedes elegir carpetas de esa máquina. El campo agents sigue el orden Claude Code · Codex · Antigravity, y los que no están en esa máquina aparecen desactivados con `not found on <máquina>`.
-4. En **Changes**, revisa los ajustes que van a cambiar y aplícalos.
-5. En **Check**, ves el resultado de despertarlo. Para los remotos y los de solo lectura aparece una línea para pegar en esa máquina. Si no te convence, `Undo`.
+Cada contenedor tiene `Ver registro`, que lee y muestra su registro. Es solo lectura. Quilt no crea, detiene ni borra contenedores. Ejecutar un comando dentro de un contenedor sigue el permiso y las reglas de aprobación de ese equipo, y no se abre en un equipo de solo ver. Cuando un contenedor parece un servidor de modelos, `Añadir a los modelos` abre el formulario de añadir de `Ajustes › Agentes y modelos › Servidores de modelos` con su dirección; una persona confirma antes de añadirlo ([Modelos locales](local-models.md)).
 
-La suspensión, el modelo y los puertos se quedan con sus valores predeterminados, y los cambias más tarde en la tarjeta del nodo en `<hub> settings › Nodes`. El `add node` de esa sección añade a los ajustes una tarjeta de nodo sin asistente, para que rellenes los campos tú mismo. En la terminal, `hubctl piece add <nombre> --folder <carpeta>` crea un nodo de carpeta.
+Aún no está hecho: elegir un contenedor que ya estaba como lugar de trabajo de un agente o de un flujo, y conectar con equipos de nube (AWS SSM, Google Cloud, Azure).
+
+## Añadir un nodo
+
+1. Ábrelo desde `Add a node` del panel Nodes de la barra de iconos, desde `Add a node` en la paleta de comandos (⌘K) o desde el paso de añadir un nodo de `Ajustes › Inicio`. En el teléfono solo se añade otro equipo; este equipo se añade desde el propio equipo.
+2. Son tres preguntas, y a la derecha ves siempre lo que se añade y **lo que queda en ese equipo**.
+   - **Dónde** — `Este equipo` (una carpeta, un contenedor o una máquina virtual del equipo donde se ejecuta el hub), `Otro equipo` o `Nube`.
+   - **Cómo** — en este equipo: una carpeta (la más rápida; comparte este equipo), un contenedor (aparte de este equipo; necesita Docker), una máquina virtual (el aislamiento más fuerte; tarda en arrancar). En otro equipo: `Inicio de sesión SSH` (el hub inicia sesión en ese equipo) o `Se conecta desde su lado` (bueno para un servidor tras un cortafuegos; en ese equipo se ejecuta un comando). En la nube, AWS SSM, Google Cloud y Azure aparecen pero están desactivados.
+   - **Hasta dónde** — `Solo ver`, `Ejecutar tras aprobación` o `Ejecutar de inmediato`. Solo ver es para un equipo que se conecta desde su lado. Un lugar que el hub crea en este equipo ejecuta lo que permitas, así que eliges una de las otras dos. `Ejecutar de inmediato` equivale a poner `console commands` del nodo en enviar directamente (abajo).
+3. Rellena solo los campos que necesita la forma elegida: un nombre, una carpeta o dirección, cómo iniciar sesión. El campo de carpeta se elige en la lista que abre «Elegir…». Esa lista es la del equipo del hub, así que desde un teléfono o desde otro equipo eliges igualmente una carpeta de ese equipo. Los agentes y los modelos se eligen en el nodo después de crearlo.
+4. Una opción que no se puede elegir está desactivada, con el motivo en una línea. Lo que necesita (Docker, por ejemplo) se muestra una sola vez abajo.
+5. En **Qué cambia** ves los ajustes que cambiarán y los aplicas. Con `Se conecta desde su lado` y `Solo ver`, el último paso da una línea para pegar en ese equipo. Si no te gusta, «Deshacer».
+
+Lo que queda en ese equipo depende de lo elegido. Una carpeta no deja nada nuevo. Un contenedor o una máquina virtual dejan en este equipo un contenedor creado con la imagen de Quilt o el disco de una máquina virtual. SSH con contraseña deja allí una línea, la clave del hub, en `~/.ssh/authorized_keys` (así el próximo inicio de sesión no pide contraseña); con un archivo de clave no deja nada. `Se conecta desde su lado` y `Solo ver` ejecutan allí el programa de conexión `quilt-piece`; con solo ver se ejecuta en modo de solo envío y envía únicamente de qué está hecho el equipo.
+
+Un servidor de modelos y un anfitrión de artefactos no son equipos, así que no son opciones de Add a node; un enlace fuera de la lista indica dónde están ahora.
+
+Reposo, modelo y puertos se dejan con sus valores por defecto; cámbialos después en la tarjeta del nodo en `Ajustes › Nodos`. `add piece` en esa sección añade una tarjeta de nodo a los ajustes sin asistente, y rellenas los campos tú. En un terminal, `hubctl piece add <nombre> --folder <carpeta>` crea un nodo de carpeta.
+
+## Adónde se ha movido cada cosa
+
+- **Documentos (KB)** — Documents de la barra de iconos y `Ajustes › Funciones básicas › Documentos` (la carpeta de documentos, su historial y las reglas de trabajo strata-kit; las reglas de trabajo son opcionales). No hace falta crear antes una carpeta de documentos: la primera vez que se crea un tablero se pregunta una vez, en el momento ([Documents y búsqueda en la KB](documents.md)).
+- **Artefactos** — Artifacts de la barra de iconos y `Ajustes › Funciones básicas › Artefactos` (dónde guardarlos y dónde pueden verse). La primera vez que publicas una maqueta o un artefacto se pregunta una vez, en el momento, dónde guardarlos. Mira «Guardar artefactos: Artifact host» más abajo.
+- **Servidores de modelos** — `Ajustes › Agentes y modelos › Servidores de modelos` ([Modelos locales](local-models.md)).
+- **Equipos remotos** — son `Otro equipo`. **Solo lectura** no es un tipo sino un permiso: otro equipo con el permiso `Solo ver` (abajo).
 
 ## Oficios de nodo: Node jobs
 
@@ -71,7 +105,7 @@ La copia nueva de un flujo es un clon de su nodo plantilla, así que el token va
 
 ## La pantalla del nodo
 
-Se abre al pulsar la fila del nodo en la barra lateral. En la cabecera están el estado y `wake`, `sleep` y `stop`, y las pestañas son la sesión (Conversation o Console), Terminal, Files y Desktop. Un nodo despierta cuando le llega trabajo y se duerme si no se usa durante un tiempo.
+Pulsa la fila de un equipo en el panel Nodes de la barra de iconos para abrirla. En la lista de nodos este equipo está siempre arriba, las carpetas, contenedores y máquinas virtuales de dentro van debajo, y siguen los otros equipos con `conectado` o `no conectado, visto por última vez …`. El hub recuerda el orden como una sola lista, así que es igual en todas las consolas. La cabecera muestra lugar, conexión y permiso; otro equipo muestra además su estado y `wake`, `sleep` y `stop`, y sus pestañas son la sesión (Conversation o Console), Terminal, Files y Desktop. Un nodo se despierta cuando llega trabajo y se duerme tras un rato sin uso.
 
 Si la pestaña Terminal se corta (el servidor se reinició, se perdió la conexión o la shell terminó con `exit`), en la franja superior quedan `Disconnected` y `reconnect`. Púlsalo, o pulsa Enter en la terminal, y se vuelve a conectar en la misma pestaña.
 
@@ -90,29 +124,29 @@ En la tarjeta de un nodo en `<hub> settings › Nodes`, **console commands** eli
 
 - **Preguntar siempre** (predeterminado) — todo lo que hace más que leer espera el sí de una persona.
 - **Según las reglas de aprobación** — se ejecuta cuando las [reglas de aprobación](gate-policy.md) lo permiten (allow) y espera cuando preguntan (ask).
-- **Enviar al momento — preguntar solo por comandos sensibles** — se ejecuta sin preguntar. Los comandos sensibles siguen esperando a una persona: borrar (`rm -rf` y similares), git forzado (`push --force`, `reset --hard`), discos y sistemas de archivos, permisos en bloque, apagado, terminar procesos en bloque, quitar paquetes, contenedores o recursos de Kubernetes, y cualquier forma que el hub no puede leer, como `sh -c`, `eval`, `$(…)` o `curl … | sh`. Un comando que coincide con una regla ask también espera, y uno que coincide con una regla deny siempre se rechaza. Una petición de otro hub conectado espera como con Preguntar siempre. Los comandos que se ejecutaron al momento también quedan registrados.
+- **Enviar al momento — preguntar solo por comandos sensibles** — se ejecuta sin preguntar. Los comandos sensibles siguen esperando a una persona: borrar (`rm -rf` y similares), git forzado (`push --force`, `reset --hard`), discos y sistemas de archivos, permisos en bloque, apagado, terminar procesos en bloque, quitar paquetes, contenedores o recursos de Kubernetes, detener o reiniciar contenedores, esos mismos comandos dentro de un contenedor (`docker exec web rm -rf …`), y cualquier forma que el hub no puede leer, como `sh -c`, `eval`, `$(…)` o `curl … | sh`. Un comando que coincide con una regla ask también espera, y uno que coincide con una regla deny siempre se rechaza. Una petición de otro hub conectado espera como con Preguntar siempre. Los comandos que se ejecutaron al momento también quedan registrados.
 
 Enviar al momento es una protección contra errores, no un límite de seguridad: bloquea lo que nunca debe ejecutarse con una regla deny en las reglas de aprobación. Los nodos de solo lectura no tienen este ajuste.
 
-## Nodo de solo lectura: un servidor que solo envía
+## Equipos de solo ver: servidores que solo envían
 
-Un nodo de solo lectura es un servidor Linux que solo envía al hub su sistema operativo, sus paquetes y contenedores, y registros como las conexiones de red, los inicios de sesión y las elevaciones de privilegios. A ese servidor no le llega ni una terminal, ni un comando, ni una petición de archivo. El hub las rechaza con un motivo (`read-only node: it only sends`), y el `quilt-piece` del servidor tampoco las acepta por su cuenta. Úsalo cuando quieras que un agente lea el estado de un servidor en producción sin poder tocarlo.
+Un equipo con el permiso `Solo ver` es un servidor Linux que solo envía al hub su sistema operativo, sus paquetes, sus contenedores y registros como conexiones de red, inicios de sesión y elevaciones de privilegios. A él no va ningún terminal, comando ni petición de archivos. El hub lo rechaza con un motivo (`read-only piece: it only sends`), y el `quilt-piece` del servidor tampoco acepta nada por sí mismo. Se usa cuando los agentes deben leer el estado de un servidor de producción sin tocarlo. Solo ver solo se puede elegir para un equipo que se conecta desde su lado; los lugares que el hub crea en este equipo no lo tienen.
 
-1. El hub tiene que estar aceptando conexiones de nodos (`<hub> settings › Incoming: reach this one`).
-2. En Add a node, elige **Read-only** y escribe un nombre.
-3. En el último paso aparece una línea para pegar en el servidor. Pégala en la shell del servidor (Linux). El código de conexión de esa línea funciona una vez, en un plazo de 10 minutos. También aparece una línea para un servidor que ya tiene `quilt-piece`.
+1. El hub debe estar aceptando conexiones de nodos (`Ajustes › Red`).
+2. En Add a node elige `Otro equipo` › `Se conecta desde su lado` › `Solo ver` y escribe un nombre.
+3. El último paso da una línea para pegar en el servidor. Pégala en el shell del servidor (Linux). El código de conexión de esa línea se usa una vez, en 10 minutos. También hay una línea para un servidor que ya tiene `quilt-piece`.
 
-![El último paso para añadir un nodo de solo lectura: la línea que se pega en el servidor y la línea para un servidor que ya tiene quilt-piece. El pin de la clave y el código de un solo uso están enmascarados.](/captures/guide/pieces.webp)
+![El último paso de añadir un equipo de solo ver: la línea para pegar en el servidor y la línea para un servidor que ya tiene quilt-piece. El pin de la clave y el código de un solo uso están ocultos.](/captures/guide/pieces.webp)
 
-La pantalla del nodo tiene cuatro vistas: Snapshot, Network, Audit y Containers. Snapshot muestra de qué está hecho el servidor (sistema operativo, paquetes, imágenes y contenedores), Network y Audit los grupos de conexiones y los inicios de sesión, cambios de privilegios y cambios de paquetes recibidos, y Containers, del más reciente al más antiguo, cuándo un contenedor arrancó, se detuvo o cambió de imagen. **View in Security ›**, en cada vista, abre en la pantalla Security lo que el núcleo de seguridad considera que necesita un parche en ese servidor. Para cambiar el tipo, borra el nodo y vuelve a añadirlo con otro tipo para recibir un código de conexión nuevo.
+Su pantalla tiene cuatro pestañas: Snapshot, Network, Audit y Containers. Snapshot muestra de qué está hecho el servidor (sistema operativo, paquetes, imágenes y contenedores). Network y Audit muestran los grupos de conexiones recibidas y los inicios de sesión, elevaciones de privilegios y cambios de paquetes. Containers muestra cuándo arrancan y se detienen los contenedores y cuándo cambian las imágenes, lo más reciente primero. **View in Security ›** en cada pestaña abre en la pantalla Security lo que el núcleo de seguridad cree que necesita un parche en ese servidor. Para cambiar el permiso, borra el nodo y vuelve a conectar desde ese servidor para obtener un código de conexión nuevo.
 
-**Añadir una shell por SSH.** Si necesitas la shell de ese servidor, escribe la dirección, el usuario y el método de inicio de sesión (contraseña o archivo de clave) en la sección Remote shell (SSH) de la tarjeta de ese nodo en `<hub> settings › Nodes`. Así aparecen las pestañas Console y Terminal; las reglas de aprobación deciden sobre cada comando y, si no es solo de lectura, espera el permiso de una persona. Un nodo con la shell abierta se llama Remote shell en pantalla. Si quitas el SSH, vuelve a ser Read-only.
+**Añadir un shell SSH.** Si necesitas el shell de ese servidor, en la tarjeta del nodo de `Ajustes › Nodos` rellena el elemento Remote shell (SSH) con la dirección, el usuario y cómo iniciar sesión (una contraseña o un archivo de clave). Aparecen entonces las pestañas Console y Terminal, cada comando lo juzgan las reglas de aprobación, y lo que no sea solo leer espera el sí de una persona. Un nodo con shell se llama Remote shell en pantalla. Quita el SSH y vuelve a ser de solo ver.
 
 ## Una máquina nueva para cada ejecución: Template
 
 Un nodo de contenedor, microVM o VM puede ser plantilla de flujos. Activa **Template** en la tarjeta del nodo en `<hub> settings › Nodes`, y cada ejecución de un flujo cuyos pasos tengan `A fresh copy for each run` activado recibe su propia copia de este nodo. La copia se hace del disco de la plantilla en ese momento, así que las herramientas, los inicios de sesión y el oficio que pusiste allí van con ella, y los archivos de dos ejecuciones nunca se mezclan.
 
-- La copia se llama `<plantilla>~<id de ejecución>` y aparece en la barra lateral como una línea sangrada bajo su plantilla. Al pulsarla se abre la pantalla de la copia, donde puedes mirar dentro con Terminal.
+- La copia se llama `<plantilla>~<id de ejecución>` y aparece en el panel Nodes como una línea sangrada bajo su plantilla. Al pulsarla se abre la pantalla de la copia y puedes mirar dentro con Terminal.
 - Si la ejecución sale bien, la copia se duerme y su disco se borra en el acto. Si falla, se detiene o se le acaba el tiempo, la copia se guarda dormida 24 horas y luego se borra; mientras tanto muestra `kept` y `kept until <hora>`. Para borrarla antes, pulsa **Discard** en la pantalla de la copia. Una copia que una ejecución aún usa no se puede descartar.
 - **at most** es cuántas copias de esta plantilla pueden estar en uso a la vez (vacío es 4). El límite de todo el hub, todas las plantillas juntas, es el campo Fresh machines de `<hub> settings › Flows` (vacío es 8). Pasado cualquiera de los dos, el paso dice `waiting for a machine` y espera hueco.
 - Una plantilla no puede ser ephemeral (sus copias lo son). Los nodos locales, remotos y de solo lectura no tienen máquina que copiar y no pueden ser plantillas.
@@ -124,9 +158,9 @@ Un nodo de contenedor, microVM o VM puede ser plantilla de flujos. Activa **Temp
 En la tarjeta del nodo en `<hub> settings › Nodes` lo activas y desactivas, cambias sus ajustes y lo borras. Al borrarlo se corta la conexión de ese nodo y se revoca su token, así que, aunque lo vuelvas a añadir con el mismo nombre, el token antiguo ya no sirve.
 
 
-## Nodo de alojamiento estático: Artifact host
+## Guardar artefactos: Artifact host
 
-**Artifact host** es un nodo de servicio (sin sesiones ni despertar) donde cualquier agente o cuenta publica paquetes HTML, Markdown renderizado, imágenes y PDF en versiones inmutables (`v1`, `v2`, …) servidas desde un puerto HTTP estático de origen separado.
+El **Artifact host** es la función básica del hub que guarda y muestra los artefactos. No está en la lista de nodos; se maneja en Artifacts de la barra de iconos y en `Ajustes › Funciones básicas › Artefactos`. Si todavía no hay dónde guardarlos, créalo desde el enlace `Artifact host` de Add a node. No tiene sesiones y nunca se despierta. Cualquier agente (Claude, Codex, Antigravity, sLLM local) o cuenta puede publicar allí maquetas HTML y paquetes, Markdown (se muestra como HTML seguro), imágenes y PDF como versiones inmutables (`v1`, `v2`, …), servidas desde un puerto HTTP estático de origen distinto.
 
 - **Aislamiento de origen y autenticación**: Los scripts de CDN externos quedan aislados en un puerto distinto al de la consola y la vista previa usa `<iframe sandbox="allow-scripts">` (nunca `allow-same-origin`). Admite protección opcional con `token` o `password`: Credentials, en la pestaña Network & sharing, guarda el token, o la contraseña con un hash lento, en el almacén de credenciales del hub (abajo); un archivo `0600` anterior se sigue leyendo y se copia allí.
 - **Dónde se abre**: `bind: tailnet` solo abre en la dirección de Tailscale de esta máquina. Sin dirección de Tailscale, abre solo en esta máquina (`127.0.0.1`), nunca en todas las redes, y la pantalla dice por qué en una línea. Cuando Tailscale está activo, pasa a la dirección de Tailscale al volver a leer los nodos.
@@ -141,7 +175,7 @@ Los artefactos existen para reunir en un solo lugar lo que hacen tus sesiones, u
 - **Permiso.** En el hub que tiene el nodo, activa el elemento Write `Escribir páginas compartidas` (`write.artifacts`) de esa dirección en la [tarjeta de conexión](handoffs.md). Está desactivado por defecto. Una conexión Full trust hecha a partir de ahora lo incluye, pero una conexión hecha antes de que existiera lo tiene desactivado: actívalo. Entonces las sesiones de ese hub publican aquí dando a `hub_artifact_publish` el nombre de este hub (`hub`). La versión guarda el hub, el agente y la cuenta, y aparece en la lista enseguida. Sacarla fuera sigue siendo cosa de una persona en esta máquina.
 - **Si el lado que recibe está apagado.** El hub que envía guarda el paquete 24 horas (`Artifact to send` en el Inbox) y lo envía cuando el otro lado vuelve. Pasadas 24 horas avisa con `Artifact not sent`, y el paquete se conserva, no se borra.
 - **Un hub sin nodo de artefactos.** Cuando una sesión publica sin `hub`, va al lugar donde reúnes los artefactos. Si aún no hay ninguno, el Inbox pregunta una vez: `<hub> — from now on`, `This time only` (cuando hay un solo destino posible) o `Don't publish`. La sesión espera cinco minutos y luego sigue con el paquete guardado; cuando respondes, todo lo que esperaba se envía. Para cambiar el lugar más adelante, usa `hubctl artifact target set <hub>` o `hubctl artifact target clear`; todavía no hay pantalla de ajustes para ello.
-- **Una sola lista.** La pantalla de artefactos muestra los de este hub y, agrupados por hub, los de los hubs conectados que dan a este su elemento Read `Lista de sesiones` (`read.sessions`). Un grupo al que no se llega conserva la lista vista por última vez con su hora; retirar el permiso quita el grupo. La versión de otro hub se previsualiza en su propia dirección, y Share está desactivado para ella, porque compartirla le toca a la persona de ese lado. Un hub sin nodo de artefactos tiene una fila Artifacts en la barra lateral cuando existe un hub conectado así.
+- **Una sola lista.** La pantalla de artefactos muestra los de este hub y, agrupados por hub, los de los hubs conectados que dan a este su elemento Read `Lista de sesiones` (`read.sessions`). Un grupo al que no se llega conserva la lista vista por última vez con su hora; retirar el permiso quita el grupo. La versión de otro hub se previsualiza en su propia dirección, y Share está desactivado para ella, porque compartirla le toca a la persona de ese lado. Un hub sin sitio donde guardar artefactos tiene una fila en el panel Artifacts cuando existe un hub conectado así.
 
 ### Compartir: quién lo abre
 

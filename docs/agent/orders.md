@@ -27,7 +27,15 @@ order:
   date: "2026-12-21"
   project: "quilt"               # the folder under projects/
   board: "release-1-1-0"         # the board it belongs to (the board's folder name)
-  status: "draft"                # always start as draft; the person publishes it
+  status: "draft"                # always start as draft; the person (or Cover, see below) publishes it
+  lane: "new-screens"            # the lane toward the goal it is on: an id under lanes in board.md; leave out for none
+  goal_need: "undecided"         # whether the board's goal needs it; only the person changes this
+  plain:                         # the order in plain words for the person, one line each
+    title: "A short title"
+    does: "What it does"
+    why: "Why it is done"
+    changes: "What is different once it is done"
+    gives: "What it hands to the work after it"
 
   acceptance:                    # what must be true when the order is done
     - "A sentence the person can check"
@@ -42,6 +50,12 @@ order:
       status: "planned"          # planned, in-progress, done, or dropped
       title: "Short title of the task"
       summary: "What the task is, in one or two sentences"
+      plain:                     # the same five lines for the task
+        title: "A short title"
+        does: "What it does"
+        why: "Why it is done"
+        changes: "What is different once it is done"
+        gives: "What it hands to the next task"
       layer: "internal/store"    # the one layer it works in
       what:                      # its to-do items, one line each
         - "First thing to change"
@@ -58,6 +72,11 @@ order:
       verify: "go test ./cmd/hub/..."
       depends_on: ["task-01"]
       hold: "Waits for task-01's store"   # optional: why it waits, in words
+    - id: "task-03"
+      status: "planned"          # when it is done, write the day beside it: completed: "2026-12-22"
+      title: "Try it by hand"
+      owner: "person"            # only for a task the person does; leave out otherwise
+      depends_on: ["task-02"]
 ```
 
 ## How each field shows on the board
@@ -65,13 +84,20 @@ order:
 - `title` and `summary` are the order card's heading and text; `status` is its column (`draft` and `planned` are in the order column, `in-progress` running, `done` done).
 - Each `decisions_needed` entry is a decision card that waits on the person; `blocks` draws a line from it to each task it holds. The person's answer is written back as `answer` under the entry.
 - Each task is a task card in the column its `status` says. `summary`, `what`, `verify`, `layer` and `hold` show on the card; `hold` is the reason on the line to what it waits for.
+- `plain` is what the person reads first on the Flow screen, on an order and on each task. Write one line each, in words someone who has not seen the code understands: no code names, no paths, no decision or order numbers. The board does not fill a missing line from `summary` or `what`; the screen says it is not written.
+- `lane` ties the order to one of the board's lanes. `board.md` lists them in its front matter: `lanes:` with `- {id: new-screens, title: "New screens", summary: "One sentence"}` for each. An order with no lane, or one the board does not list, stands apart from the way to the goal.
+- `goal_need` is `needed`, `not_needed` or `undecided`. Only the person decides it, on the board: leave it `undecided`, never write another value yourself, and say what you think on the order's card instead. The hub refuses it from an agent.
+- `owner: "person"` makes a task the person's: it joins what waits on them once nothing before it is open.
+- `completed` is the day an order or a task was done (`"2026-12-22"`), written when its `status` becomes `done`. The board shows the day only when the file says it.
 - `depends_on` draws a relation line to a task or decision of this order. Anything else there (another order's PR, a merge) shows as a block before the task until the task is done.
 - `board` puts the order on that board. Also add the order id to that board's `board.md` `orders` list; when the list does not have it, the board still reads the order and shows a note to add it.
 - `acceptance` is for you and the person: the board does not draw it, and the work split tells the builder to check it at the end. `model_tier` picks the model a task's session runs on when the hub starts one.
 
 ## From draft to a work split
 
-1. Write the file as above with `status: "draft"`. Read the board (`hub_board_read`) to see that it shows the order and its tasks with no unread-file note.
-2. Tell the person the draft is ready. Publishing is the person's: they press `Publish` on the board, which changes the order's `status` from `draft` to `planned`. Do not change it yourself.
+1. Write the file as above with `status: "draft"`. Read the board (`hub_board_read`) to see that it shows the order and its tasks with no unread-file note; once an order or a task you read, or one listed as changed, has no plain words, it tells you so one time. You can also write them later with `hub_board_propose` (`edit` with `plain`, or with `lane` for an order).
+2. Tell the person the draft is ready. Publishing is the person's: they press `Publish` on the board, which changes the order's `status` from `draft` to `planned`. Do not change it yourself, and do not ask the hub to: a lead's publish is refused even while Cover is on. While the person is away with Cover on, Cover may publish a draft you submitted (below) when every condition holds: the person answered every decision it rests on, a task can start now, and its tier allows it (every task in the project's code and docs and none in the person's always-wait folders; or the person handed this order to Cover). The board lists beside each draft what it lacks, its tier and Cover's lines. When Cover publishes, you are told five minutes later, and the note says Cover (not the person) published it; merges, work trees, deploys, releases and rights changes still wait for the person. If the person undoes Cover's publish, stop work on that order.
+
+   If you lead the board (the person picked your terminal), also call `hub_board_submit` with the order id once you have read the person's answers to the decisions the order rests on. It tells the hub "this draft is ready and I, the terminal that leads the board, stand behind it": the hub checks you against its own record of the person's pick, reads the file itself and keeps its hash. It publishes nothing. Any later edit of the file, and any answer the person gives after you submitted, needs a new submit; the board lists beside each draft what it still lacks.
 3. To give the tasks to terminals, call `hub_plan_read` for the candidates, ask each one you mean to use about itself (`hub_send` kind ask), then `hub_plan_propose` with `order_path` set to the file: its absolute path, or its path from the vault when the hub knows the vault. The person arranges and runs the plan.
-4. When every task is done, check `acceptance` and each task's `verify`, then set the order's `status` to `done`.
+4. When every task is done, check `acceptance` and each task's `verify`, then set the order's `status` to `done` with the day in `completed`.

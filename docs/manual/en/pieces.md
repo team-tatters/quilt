@@ -1,35 +1,69 @@
 ---
 title: Nodes
-description: The kinds of node (the places where agents work), how to add one, the node screen, handing work to a shell node, and read-only servers.
+description: A node is a computer. Place, connection and permission, this computer and the places to run inside it, the three questions of Add a node, the node screen, handing work to a shell node, and view-only computers.
 ---
 
 # Nodes
 
-A node is a place where an agent works apart from everything else. A folder on this machine, a container, a virtual machine, another machine reached over SSH, or a folder of documents can be a node, and so can a Linux server that only sends (a read-only node). When an agent in a node does something beyond reading, it is allowed, blocked, or left waiting for a person in the Inbox, according to the [approval rules](gate-policy.md).
+A node is a **computer** the hub runs commands on or watches. The node list holds computers only. Documents and artifacts became basic features of the hub, now in `Settings › Basic features`; model servers became addresses of models, now in `Settings › Agents and models › Model servers`. The screens you use every day are the rail's Documents and Artifacts. Nothing you could do before is gone. When an agent in a node does anything beyond reading, the [approval rules](gate-policy.md) allow it, block it, or hold it for a person in the Inbox.
 
-## Kinds
+## The three words for a computer
 
-| Kind | What it is | What it needs |
+Every computer shows its place, connection and permission, at the head of its screen and in its row of the node list.
+
+- **Place** is where the computer is: `This computer` (the one the hub runs on), `Other computer` (a server at home or at work, another Mac or PC), or `Cloud`.
+- **Connection** is how the hub reaches it: `Direct` (the computer the hub runs on), SSH (the hub signs in to it), or `Connects from its side` (it connects to the hub, so no port opens on it).
+- **Permission** is how far an agent may go there: `View only` (only its state and lists come; no command or terminal opens), `Run after approval` (commands that read run at once; commands that change something wait for you), or `Run at once` (commands run without asking; dangerous ones still wait for you).
+
+What turns on and off shows `on` and `off`; a computer that connects shows `connected` or `not connected`, with when it was last seen. A computer that connects is never called "stopped". Connecting to a cloud server (AWS SSM, Google Cloud, Azure) is not built yet; in Add a node those choices are off.
+
+The files that store nodes keep their kinds and fields. The hub works out place, connection and permission from the definition you already have and tells the screen, so nodes you made earlier read as they were. With an older hub that does not send those three, the screen looks as it did.
+
+## This computer
+
+`This computer` is one per hub, always on top of the node list, and cannot be deleted. A computer of another hub is not called "this computer"; it is called by that hub's name or alias. The screen of this computer shows its place, connection and permission, and the places to run and the containers inside it.
+
+## Places to run inside a computer
+
+Inside a computer are the places where agents work apart from everything else. In the node list they sit under the computer, and the computer's screen lists those Quilt made under `Places to run`.
+
+| Place | What it is | What it needs |
 |---|---|---|
-| Local folder | A folder on this machine. It starts at once and shares this machine | Nothing (tmux for shell sessions) |
-| Container | An isolated Linux box with a browser and a desktop | Docker Desktop on a Mac, Docker on Linux |
-| Virtual machine | A whole Linux machine. The strongest isolation, and the slowest to wake | QEMU on a Mac, KVM and QEMU on Linux |
-| Remote machine | A server or another computer running `quilt-piece`. That side connects to this hub first, and the hub does not install anything or log in there | `quilt-piece` on that machine |
-| Knowledge base | A folder of documents that every session searches and reads. No agent runs in it, and changes come to the Inbox as proposals. In the sidebar it shows under Documents ([Documents and KB search](documents.md)) | Nothing |
-| Read-only | A Linux server that sends only what it is made of (system, packages, containers). The hub opens no terminal, command or file on it | `curl` on the server |
-| Model server | This machine's LM Studio or Ollama, or a team's SGLang server. No session and no folder; agent nodes, default agents and flows use its models ([Local models](local-models.md)) | The server |
+| Folder | A folder on this computer. Starts at once and shares this computer | Nothing (shell sessions use tmux) |
+| Container | An isolated Linux environment with a browser and a desktop | Docker Desktop on a Mac, Docker on Linux |
+| Virtual machine | A whole Linux computer. The strongest isolation, and the slowest to wake | QEMU on a Mac, KVM and QEMU on Linux |
 
-A kind this machine cannot run is blocked when you choose it, with the reason and the way to get it (`This device › Install and update` or `hub image`). What works on each operating system is in the table in [Install, update and roll back](install.md).
+A place this computer cannot run is shown off when you pick, with the reason and how to get ready (`Settings › Install and updates`, or `hub image`). What works on each operating system is in the table of [Install, update, roll back](install.md).
 
-## Adding one
+**Containers that were already there.** Containers Quilt did not make are listed too, under `Containers on it` on the computer's screen, with name, image, on or off, and the number of GPUs if they use any. The ones Quilt made carry `made by Quilt`. They are read with read-only commands, when you open the screen and when you press `Read again`, never in a loop. For a computer that connects from its side you see the list it last sent, and when. When a read fails the reason is its own sentence: Docker is not installed there, the account Quilt uses may not read it (docker group), Docker does not answer, the hub does not reach that computer, or that computer's approval rules refuse the read.
 
-1. Open it from `+` on the Nodes row of the sidebar, `Add a node` in the command palette (⌘K), or the Add a node stop of `This device › Setup`.
-2. In **Find**, choose the kind.
-3. In **Choose**, set the name, the folder (or address) and the agents. Choose the folder from the folder tree that `choose…` opens. The tree belongs to the machine the hub runs on, so from a phone or another machine you can still choose that machine's folders. The agents field is in the order Claude Code · Codex · Antigravity, and any that are not on that machine are disabled with `not found on <machine>`.
-4. In **Changes**, see the settings that will change, and apply them.
-5. In **Check**, see the result of waking it. For remote and read-only nodes, a line to paste on that machine appears. If you do not like it, `Undo`.
+Each container has a `Log` that reads its log. That is reading only. Quilt does not create, stop or delete a container. Running a command inside a container follows that computer's permission and approval rules, and does not open on a view-only computer. When a container looks like a model server, `Add to models` opens the add form of `Settings › Agents and models › Model servers` with its address; a person confirms before it is added ([Local models](local-models.md)).
 
-Sleep, model and ports are left at their defaults; change them later on the node's card in `<appliqué> settings › Nodes`. `add piece` in that section adds one node card to the settings without the wizard, and you fill in the fields yourself. In a terminal, `hubctl piece add <name> --folder <folder>` creates a folder node.
+Not built yet: choosing a container that was already there as a place for an agent or a flow to work in, and connecting to cloud computers (AWS SSM, Google Cloud, Azure).
+
+## Adding a node
+
+1. Open it from `Add a node` in the rail's Nodes panel, `Add a node` in the command palette (⌘K), or the add-a-node step of `Settings › Setup`. On a phone only another computer is added; add this one at the computer.
+2. There are three questions, and on the right you always see what is added and **what stays on that computer**.
+   - **Where it is** — `This computer` (a folder, a container or a virtual machine on the computer the hub runs on), `Another computer`, or `Cloud`.
+   - **How** — on this computer: a folder (the fastest; it shares this computer), a container (apart from this computer; needs Docker), a virtual machine (the strongest isolation; takes a while to start). On another computer: `SSH sign-in` (the hub signs in to that computer) or `It connects from its side` (good for a server behind a firewall; one command runs on that computer). For the cloud, AWS SSM, Google Cloud and Azure are listed but off.
+   - **How far** — `View only`, `Run after approval` or `Run at once`. View only is for a computer that connects from its side. A place the hub makes on this computer runs what you allow, so you choose one of the other two. `Run at once` is the same as setting the node's `console commands` to send at once (below).
+3. Fill in only the fields the chosen way needs: a name, a folder or address, how to sign in. The folder field is picked from the list that 'Choose…' opens. That list is the hub computer's own, so from a phone or another computer you still pick a folder of that computer. Agents and models are chosen on the node after you make it.
+4. A choice that cannot be made is off, with the reason in one line. What it needs (Docker, say) is shown once below.
+5. In **What changes** you see the settings that will change, and apply. For `It connects from its side` and `View only`, the last step gives one line to paste on that computer. If you do not like it, 'Undo'.
+
+What stays on that computer differs by choice. A folder leaves nothing new. A container or a virtual machine leaves a container made from Quilt's image, or a virtual machine's disk, on this computer. SSH signed in with a password leaves one line, the hub's key, in `~/.ssh/authorized_keys` there (so the next sign-in needs no password); with a key file it leaves nothing. `It connects from its side` and `View only` run the connection program `quilt-piece` there; with view only it runs in send-only mode and sends just what the computer is made of.
+
+A model server and an artifact host are not computers, so they are not choices in Add a node; a link outside the list points to where they live now.
+
+Sleep, model and ports are left at their defaults; change them later on the node's card in `Settings › Nodes`. `add piece` in that section adds one node card to the settings without the wizard, and you fill in the fields yourself. In a terminal, `hubctl piece add <name> --folder <folder>` makes a folder node.
+
+## Where things moved
+
+- **Documents (KB)** — the rail's Documents and `Settings › Basic features › Documents` (the document folder, its history, the working rules strata-kit; the working rules are optional). You need not make a document folder ahead: the first time a board is made, you are asked once on the spot ([Documents and KB search](documents.md)).
+- **Artifacts** — the rail's Artifacts and `Settings › Basic features › Artifacts` (where to keep them and where they can be seen). The first time you publish a mock-up or an artifact you are asked where to keep them, once, on the spot. See 'Keeping artifacts: Artifact host' below.
+- **Model servers** — `Settings › Agents and models › Model servers` ([Local models](local-models.md)).
+- **Remote computers** — these are `Other computer`. **Read-only** is not a kind but a permission: another computer whose permission is `View only` (below).
 
 ## Node templates
 
@@ -71,7 +105,7 @@ A flow's fresh copy is a clone of its template node, so the token goes along wit
 
 ## The node screen
 
-Press a node's row in the sidebar to open it. The head has the state and `wake`, `sleep` and `stop`, and the tabs are the session (Conversation or Console), Terminal, Files and Desktop. A node wakes when work arrives, and sleeps when it has not been used for a while.
+Press a computer's row in the rail's Nodes panel to open it. In the node list this computer is always on top, the folders, containers and virtual machines inside it come under it, and the other computers follow with `connected` or `not connected, last seen …`. The hub remembers the order as one list, so it is the same in every console. The head shows place, connection and permission; another computer also shows its state and `wake`, `sleep` and `stop`, and its tabs are the session (Conversation or Console), Terminal, Files and Desktop. A node wakes when work comes and sleeps after a while unused.
 
 If the Terminal tab disconnects (the server restarted, the connection dropped, or the shell ended with `exit`), `Disconnected` and `reconnect` stay in the strip at the top. Press it, or press Enter in the terminal, to reattach in the same tab.
 
@@ -90,29 +124,29 @@ On a node's card in `<appliqué> settings › Nodes`, **console commands** choos
 
 - **Always ask** (the default) — anything that does more than read waits for a person's yes.
 - **As the approval rules say** — it runs when the [approval rules](gate-policy.md) allow it and waits when they ask.
-- **Send at once — ask only for sensitive commands** — it runs without asking. Sensitive commands still wait for a person: deleting (`rm -rf` and the like), forced git (`push --force`, `reset --hard`), disks and file systems, permissions in bulk, power, killing processes in bulk, removing packages, containers or Kubernetes resources, and any shape the hub cannot read, such as `sh -c`, `eval`, `$(…)` or `curl … | sh`. A command an ask rule matches waits too, and one a deny rule matches is always refused. A request from another connected hub waits as with Always ask. Commands that ran at once are recorded too.
+- **Send at once — ask only for sensitive commands** — it runs without asking. Sensitive commands still wait for a person: deleting (`rm -rf` and the like), forced git (`push --force`, `reset --hard`), disks and file systems, permissions in bulk, power, killing processes in bulk, removing packages, containers or Kubernetes resources, stopping or restarting containers, any of these run inside a container (`docker exec web rm -rf …`), and any shape the hub cannot read, such as `sh -c`, `eval`, `$(…)` or `curl … | sh`. A command an ask rule matches waits too, and one a deny rule matches is always refused. A request from another connected hub waits as with Always ask. Commands that ran at once are recorded too.
 
 Send at once is a guard against mistakes, not a security boundary: block what must never run with a deny rule in the approval rules. Read-only nodes do not have this setting.
 
-## Read-only nodes: servers that only send
+## View-only computers: servers that only send
 
-A read-only node is a Linux server that only sends the hub its operating system, packages and containers, and records such as network connections, logins and privilege escalation. No terminal, command or file request goes to that server. The hub refuses them with the reason (`read-only piece: it only sends`), and the server's `quilt-piece` does not accept them either. Use it when you want agents to read a production server's state but not touch it.
+A computer whose permission is `View only` is a Linux server that only sends the hub its operating system, packages, containers and records such as network connections, sign-ins and privilege changes. No terminal, command or file request goes to it. The hub refuses with a reason (`read-only piece: it only sends`), and the `quilt-piece` on the server does not accept one by itself either. Use it when agents should read a production server's state but not touch it. View only can be chosen only for a computer that connects from its side; the places the hub makes on this computer do not have it.
 
-1. The hub must be accepting node connections (`<appliqué> settings › Incoming: reach this one`).
-2. In Add a node, choose **Read-only** and write a name.
-3. The last step shows one line to paste on the server. Paste it in the server's (Linux) shell. The connection code in this line can be used only once, within 10 minutes. A line for a server that already has `quilt-piece` is there as well.
+1. The hub must be accepting node connections (`Settings › Network`).
+2. In Add a node choose `Other computer` › `It connects from its side` › `View only`, and type a name.
+3. The last step gives one line to paste on the server. Paste it in the server's shell (Linux). The connection code in that line works once, within 10 minutes. There is also a line for a server that already has `quilt-piece`.
 
-![The last step of adding a read-only node: the line to paste on the server, and the line for a server that already has quilt-piece. The key pin and the one-time code are masked.](/captures/guide/pieces.webp)
+![The last step of adding a view-only computer: the line to paste on the server, and the line for a server that already has quilt-piece. The key pin and the one-time code are hidden.](/captures/guide/pieces.webp)
 
-The node screen has four views: Snapshot, Network, Audit and Containers. Snapshot is what the server is made of (operating system, packages, images and containers), Network and Audit are the connection bundles and the logins, privilege changes and package changes received, and Containers lists, newest first, when containers started, stopped or changed image. **View in Security ›** on every view opens, on the Security screen, what the security core found needs a patch on that server. To change the kind, delete the node and add it again as another kind to get a new connection code.
+Its screen has four tabs: Snapshot, Network, Audit and Containers. Snapshot shows what the server is made of (operating system, packages, images and containers). Network and Audit show the bundles of connections received and sign-ins, privilege changes and package changes. Containers shows containers starting, stopping and images changing, newest first. **View in Security ›** on each tab opens, in the Security screen, what the security core thinks needs patching on that server. To change the permission, delete the node and connect again from that server to get a new connection code.
 
-**Adding an SSH shell.** If you need that server's shell, fill in the address, user and login method (password or key file) in the Remote shell (SSH) section of that node's card in `<appliqué> settings › Nodes`. The Console and Terminal tabs then appear, the approval rules judge each command, and anything that is not read-only waits for a person's permission. A node with a shell open is called Remote shell on screen. Take SSH away and it is Read-only again.
+**Adding an SSH shell.** If you need that server's shell, on the node's card in `Settings › Nodes` fill in the Remote shell (SSH) item with the address, the user and how to sign in (a password or a key file). Console and Terminal tabs then appear, each command is judged by the approval rules, and anything that is not only reading waits for a person's yes. A node with a shell is called Remote shell on screen. Remove the SSH and it is view only again.
 
 ## A fresh machine for each run: Template
 
 A container, microVM or VM node can be a template for flows. Turn on **Template** on the node's card in `<appliqué> settings › Nodes`, and every run of a flow whose steps have `A fresh copy for each run` on gets its own copy of this node. The copy is made from the template's disk at that moment, so the tools, logins and job you set up there come along, and the files of two runs never mix.
 
-- A copy is named `<template>~<run id>` and shows in the sidebar as an indented line under its template. Click it to open the copy's screen and look inside with Terminal.
+- A copy is named `<template>~<run id>` and shows in the Nodes panel as an indented line under its template. Click it to open the copy's screen and look inside with Terminal.
 - When the run succeeds, its copy is put to sleep and its disk removed at once. When it fails, stops or runs out of time, the copy is kept asleep for 24 hours and then removed; meanwhile it shows `kept` and `kept until <time>`. To remove it sooner, press **Discard** on the copy's screen. A copy a run still uses cannot be discarded.
 - **at most** is how many copies of this template may be in use at once (empty is 4). The limit for the whole hub, all templates together, is the Fresh machines field in `<appliqué> settings › Flows` (empty is 8). Past either, the step says `waiting for a machine` and waits for room.
 - A template cannot be ephemeral (its copies are). Local, remote and read-only nodes have no machine to copy and cannot be templates.
@@ -124,9 +158,9 @@ A container, microVM or VM node can be a template for flows. Turn on **Template*
 On the node's card in `<appliqué> settings › Nodes` you turn it on and off, change its settings and delete it. Deleting it disconnects the node and revokes its token, so the old token does not work even if you add it again under the same name.
 
 
-## Artifact host node
+## Keeping artifacts: Artifact host
 
-An **Artifact host** is a service-only node (no sessions, never woken) where any agent or account (Claude, Codex, Antigravity, local sLLM) can publish HTML bundles, auto-rendered Markdown, images, and PDFs as immutable versions (`v1`, `v2`, …) served from a separate-origin static HTTP port.
+The **Artifact host** is the hub's basic feature that keeps and shows artifacts. It is not in the node list; you work with it in the rail's Artifacts and in `Settings › Basic features › Artifacts`. If there is no place to keep them yet, make one from the `Artifact host` link of Add a node. It has no sessions and is never woken. Any agent (Claude, Codex, Antigravity, local sLLM) or account can publish HTML bundles, auto-rendered Markdown (shown as safe HTML), images and PDFs there as immutable versions (`v1`, `v2`, …), served from a separate-origin static HTTP port.
 
 - **Origin isolation & access auth**: External CDN scripts (Chart.js, Mermaid, etc.) are isolated on a separate port from the console, and console inline previews strictly use `<iframe sandbox="allow-scripts">` (never `allow-same-origin`). Optional `token` or `password` protection: Credentials on the Network & sharing tab keeps the token, or the password slow-hashed, in the hub's credential store (below); an older `0600` secret file is still read and copied there.
 - **Where it opens**: `bind: tailnet` opens only at this machine's Tailscale address. With no Tailscale address, it opens on this machine only (`127.0.0.1`), never on every network, and the screen says why in one line. Once Tailscale is up, it moves to the Tailscale address when the nodes are read again.
@@ -141,7 +175,7 @@ Artifacts exist to keep what your sessions make in one place, however many accou
 - **Permission.** On the hub that has the node, turn on the Write item `Write shared pages` (`write.artifacts`) for that direction in the [connection card](handoffs.md). It is off by default. A connection made with Full trust from now on includes it, but a connection made before the item existed has it off: turn it on. Then that hub's sessions publish here by giving `hub_artifact_publish` this hub's name (`hub`). The version records the hub, the agent and the account, and stands in the list at once. Putting it outside is still done by a person on this machine.
 - **When the receiving side is off.** The sending hub keeps the bundle for 24 hours (`Artifact to send` in the Inbox) and sends it when the other side is back. After 24 hours it says `Artifact not sent`, and the bundle is kept, not deleted.
 - **A hub with no artifact node.** When a session publishes without `hub`, it goes to the place you collect artifacts on. If there is none yet, the Inbox asks once: `<appliqué> — from now on`, `This time only` (when there is one place to send to), or `Don't publish`. The session waits five minutes, then goes on with the bundle held, and when you answer everything that waited goes. To change the place later, use `hubctl artifact target set <appliqué>` or `hubctl artifact target clear`; there is no settings screen for it yet.
-- **One list.** The artifacts screen shows this hub's artifacts, then, grouped by hub, those of the connected hubs that allow this one their Read item `Session list` (`read.sessions`). A group that cannot be reached keeps the list last seen with its time; taking the permission back removes the group. Another hub's version is previewed at its own address, and Share is off for it, because sharing it is that side's person's. A hub with no artifact node gets an Artifacts row in the sidebar when such a connected hub exists.
+- **One list.** The artifacts screen shows this hub's artifacts, then, grouped by hub, those of the connected hubs that allow this one their Read item `Session list` (`read.sessions`). A group that cannot be reached keeps the list last seen with its time; taking the permission back removes the group. Another hub's version is previewed at its own address, and Share is off for it, because sharing it is that side's person's. A hub with no place to keep artifacts gets an Artifacts row in the Artifacts panel when such a connected hub exists.
 
 ### Sharing: who opens it
 

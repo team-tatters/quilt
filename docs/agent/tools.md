@@ -39,14 +39,16 @@ Relay one message from this agent session to multiple Hub sessions.
 
 ### hub_read
 
-Read captured output, transcript, or trace events from the Hub. query searches the transcript (newest first); since and until read the transcript of a time range (oldest first). Loose names work ("dev" for dev-server); an unknown or unclear name returns the current names; call hub_here when unsure.
+Read captured output, transcript, or trace events from the Hub. query searches the transcript (newest first); since and until read the transcript of a time range (oldest first). An answer over 8 KB, here and from hub_exec, comes shortened with a key: call this with key and offset alone to read the original from there, a page of at most 8 KB at a time. Fetch only the part you need; a key works for the session that got it, for one hour. Loose names work ("dev" for dev-server); an unknown or unclear name returns the current names; call hub_here when unsure.
 
 | Argument | Type | Required | What it is |
 |---|---|---|---|
-| `session` | string | yes | Hub session id. Required for last_output and useful as context for transcript or trace reads. |
+| `key` | string |  | The key a shortened answer gave: reads its original. Goes with offset only. |
 | `limit` | integer |  | Maximum number of transcript or trace events to return after filtering. |
+| `offset` | integer |  | With key: the byte to start at, as the shortened answer or the last page said (default 0). |
 | `query` | string |  | words to find in the hub's events (the person's messages, agent output, notes); three or more characters use the index; results come newest first |
 | `selector` | one of last_output \| transcript \| trace \| handoffs |  |  |
+| `session` | string |  | Hub session id. Required unless key is given; useful as context for transcript or trace reads. |
 | `since` | string |  | Start of a time range to read, RFC 3339 (for example 2026-12-15T09:00:00+09:00); events come oldest first. Goes with selector transcript, which is used when selector is omitted. |
 | `turn_id` | string |  | Turn id required when selector is trace. |
 | `until` | string |  | End of the time range, RFC 3339; empty is no end. Goes with selector transcript. |
@@ -73,7 +75,7 @@ Approve or deny another session's pending action. Only works for approvals the H
 
 ### hub_exec
 
-Run a shell command in a remote node (a machine elsewhere running quilt-piece or reached over ssh), or in a read-only node that has ssh (its command goes over that ssh; a read-only node without ssh refuses it). A local node's commands go to its shell session instead (hub_send to <node>.shell with kind ask); a vm or container node has no shell session: ask its agent. Commands that only read run at once unless the node's approval rules denies them. Anything else waits here for a person's yes (or HighFive's while they are away), unless the node is set to send commands directly: then only sensitive ones wait (deleting, a forced push, disk writes, or a shape the hub cannot read). The call returns when it is decided, with the output, or with why nothing ran (refused, or withdrawn when nobody was there). Denied commands are refused at once. Loose names work ("dev" for dev-server); an unknown or unclear name returns the current names; call hub_here when unsure.
+Run a shell command in a remote node (a machine elsewhere running quilt-piece or reached over ssh), or in a read-only node that has ssh (its command goes over that ssh; a read-only node without ssh refuses it). A local node's commands go to its shell session instead (hub_send to <node>.shell with kind ask); a vm or container node has no shell session: ask its agent. Commands that only read run at once unless the node's approval rules denies them. Anything else waits here for a person's yes (or HighFive's while they are away), unless the node is set to send commands directly: then only sensitive ones wait (deleting, a forced push, disk writes, or a shape the hub cannot read). The call returns when it is decided, with the output, or with why nothing ran (refused, or withdrawn when nobody was there). Denied commands are refused at once. Output over 8 KB comes shortened: its beginning, its end and the lines between that look like errors, with the hub_read call (a key and an offset) that gives the rest. Loose names work ("dev" for dev-server); an unknown or unclear name returns the current names; call hub_here when unsure.
 
 | Argument | Type | Required | What it is |
 |---|---|---|---|
@@ -213,6 +215,37 @@ Place the flow offer handed to this terminal: fill every slot by its id (a node 
 | `pipes` | object |  | a pipe's name here, by the name the steps give it, when it must differ |
 | `replace` | boolean |  | put the draft over the flow of the same name here (its old one goes to history) — only when the person said so |
 
+### hub_flows
+
+List the flows the person has published (approved) that this terminal may run: each one's name, what it is for, the input it takes and the version that runs. Drafts are not listed. A flow that already runs says so: one run at a time.
+
+No arguments.
+
+### hub_flow_run
+
+Start a published flow with an input and get its run id. Only published flows run: one with no approved version is refused. Test runs, publishing and editing are the person's. A flow's step approvals still go to the person and this terminal cannot answer them; the run waits for them. The input is passed to the flow as data. A flow runs one run at a time, and this terminal may have 3 runs open. Read the run with hub_flow_run_read.
+
+| Argument | Type | Required | What it is |
+|---|---|---|---|
+| `flow` | string | yes | the flow's name, as hub_flows lists it |
+| `input` | any JSON |  | the run's input: a JSON value (object, list, number) or text; it must fit the input hub_flows shows |
+
+### hub_flow_run_read
+
+Read the state of a flow run this terminal started: its version, status, the step it is on and, when it is done, its result (the last finished step's output). A run the person or another terminal started is refused.
+
+| Argument | Type | Required | What it is |
+|---|---|---|---|
+| `run` | string | yes | the run id hub_flow_run gave |
+
+### hub_flow_run_stop
+
+Stop a flow run this terminal started and that is still open. A run the person or another terminal started is refused.
+
+| Argument | Type | Required | What it is |
+|---|---|---|---|
+| `run` | string | yes | the run id hub_flow_run gave |
+
 ### hub_skill_propose
 
 Propose installing, updating or removing a Claude Code or Codex plugin on this machine, or adding a marketplace. This only proposes: it puts one line in the person's Inbox and installs nothing. Applying is the person's only — on this machine's Quilt console or its paired phone, after they see what changes (current → new version and commit, new hooks and MCP servers, the exact commands). Do not run claude plugin install, codex plugin add or any marketplace command yourself, and never with -y or --yes. Say in reason why the work needs it.
@@ -320,7 +353,7 @@ Add evidence (the default) or a comment to a card of a HighFive board: what you 
 
 ### hub_board_propose
 
-Change a HighFive board (Drive). action: card_new (kind research, fact, decision, mock, fix, spec or task; title; text its first evidence), decision (raise a decision for the person: title the question, two options or more, recommend one of them and why), edit (a card's title), move (to a column), block / unblock, link / unlink (one relation), end (knowledge only), or board_new (a new board: project, name, title the goal, done_if, scope — always waits for the person's yes). Before board_new, read the boards (hub_board_read with no board) and propose on an open one that fits; when the work is one order's worth, say 보드 없이 오더로 to the person instead of making a board. Head changes (edit, move, block, unblock, link, unlink, end) need base: the card's base as hub_board_read card gave it; when the card changed since, read it again. When the person picked your terminal to lead the board, these are written at once; otherwise each becomes one proposal in the person's Inbox and is written on their yes. Answering a decision, absorbing one, ending a card folded, passed or absorbed, publishing an order (draft → planned), changing a task's status, running a plan, merging, closing a board, switching to another account of the same agent, deploying and picking the terminal that leads are the person's: the hub refuses them and, when you lead, puts a 사람이 할 일 decision card on the board instead. Returns the card and the commit, the proposal's id, or the refusal in one line.
+Change a HighFive board (Drive). action: card_new (kind research, fact, decision, mock, fix, spec or task; title; text its first evidence), decision (raise a decision for the person: title the question, two options or more, recommend one of them and why), edit (one of: a card's title, its plain words with plain, an order's lane with lane), move (to a column), block / unblock, link / unlink (one relation), end (knowledge only), or board_new (a new board: project, name, title the goal, done_if, scope — always waits for the person's yes). Give a new card plain: what it does, why, what changes and what it gives the next work, in words the person reads without the code; the answer names the ones missing and nothing is held up. An order's and its tasks' go in the order file, by edit or by hand (hub_docs orders). Before board_new, read the boards (hub_board_read with no board) and propose on an open one that fits; when the work is one order's worth, say 보드 없이 오더로 to the person instead of making a board. Head changes (edit, move, block, unblock, link, unlink, end) need base: the card's base as hub_board_read card gave it (plain and lane of an order or its task: its base for plain and lane when it shows one); when the card changed since, read it again. When the person picked your terminal to lead the board, these are written at once; otherwise each becomes one proposal in the person's Inbox and is written on their yes. Answering a decision, absorbing one, ending a card folded, passed or absorbed, publishing an order (draft → planned), changing a task's status, running a plan, merging, closing a board, switching to another account of the same agent, deploying, picking the terminal that leads and saying whether the goal needs an order are the person's: the hub refuses them and, when you lead, puts a 사람이 할 일 decision card on the board instead. Returns the card and the commit, the proposal's id, or the refusal in one line.
 
 | Argument | Type | Required | What it is |
 |---|---|---|---|
@@ -333,9 +366,11 @@ Change a HighFive board (Drive). action: card_new (kind research, fact, decision
 | `draft` | string |  | card_new: the request draft (rq-…) this card is made of; hub_board_read full lists them |
 | `end` | string |  | end: knowledge |
 | `kind` | string |  | card_new: the card's kind |
+| `lane` | string |  | edit: the lane an order is on, by the id the board lists; empty takes it off |
 | `link` | object |  |  |
 | `name` | string |  | board_new: the board's folder name |
 | `options` | array of string |  | decision: two options or more |
+| `plain` | object |  | card_new, decision and edit: the card in plain words for the person, one line each, with no code names, paths or decision numbers |
 | `project` | string |  | board_new: the project |
 | `recommend` | string |  | decision: the option you recommend |
 | `scope` | string |  | board_new: what is in and out |
@@ -346,24 +381,36 @@ Change a HighFive board (Drive). action: card_new (kind research, fact, decision
 | `to` | string |  | move: the column (research, waiting, decided, mock, order, running, done) |
 | `why` | string |  | decision: why you recommend it |
 
+### hub_board_submit
+
+Tell the hub that a draft order is ready and that you, the terminal the person picked to lead the board, stand behind it. The hub checks that you are that terminal (the person's pick on this hub, and board.md), reads the order file itself and keeps its hash with your session and the time. Submit after you have read the person's answers to the decisions the order rests on; an answer that comes later, or any edit of the order file, needs a new submit. It publishes nothing: publishing a draft stays the person's, and the board shows beside each draft what it still lacks. Give base (the order file's hash as hub_board_read plan showed it) to say which text you read; when the file changed since, it is refused. Returns the order and the hash kept, or the refusal in one line.
+
+| Argument | Type | Required | What it is |
+|---|---|---|---|
+| `order` | string | yes | the draft order's id, such as 2026.12.22-06 |
+| `base` | string |  | the order file's hash (or its first eight characters or more) as you read it |
+| `board` | string |  | the board's key (<project>/<board>) or name; leave it out when the hub has one board |
+
 ## With an artifact host node
 
 Listed when the hub has an artifact host node. A hub with none lists hub_artifact_publish alone when a connected hub lets it publish artifacts there (write.artifacts): leave hub out and it goes where the person collects this hub's artifacts.
 
 ### hub_artifact_publish
 
-Publish a static artifact (HTML/bundle, Markdown, image, or PDF) to a Quilt ArtifactHost node, on this hub or on a connected hub (hub). Creates an immutable new version (v1, v2, ...) independent of which agent or account created previous versions, and returns the live view URL. On a connected hub the version records this hub, agent and account; if that hub is not reachable now, this hub holds the bundle for 24 hours and sends it when it is back, and the answer says it is held. On a hub with no artifact node, leave hub out: it goes to the hub the person collects this hub's artifacts on (its settings: Artifacts); the first time the person is asked where, the call waits up to five minutes for the answer, and past that the publish is held and goes once they answer — do not publish it again.
+Publish a static artifact (HTML/bundle, Markdown, image, or PDF) to a Quilt ArtifactHost node, on this hub or on a connected hub (hub). Creates an immutable new version (v1, v2, ...) independent of which agent or account created previous versions, and returns the live view URL. On a connected hub the version records this hub, agent and account; if that hub is not reachable now, this hub holds the bundle for 24 hours and sends it when it is back, and the answer says it is held. On a hub with no artifact node, leave hub out: it goes to the hub the person collects this hub's artifacts on (its settings: Artifacts); the first time the person is asked where, the call waits up to five minutes for the answer, and past that the publish is held and goes once they answer — do not publish it again. For a mock (tag it mock), give board and card: the version goes on that card, the person is shown it, and what they pin on it comes back to your terminal; later versions go on the same card by themselves. A card that does not take it never stops the publish: the answer says why.
 
 | Argument | Type | Required | What it is |
 |---|---|---|---|
 | `slug` | string | yes | URL-safe artifact slug (lowercase letters, digits, dots, dashes, underscores) |
+| `board` | string |  | With card: the HighFive board of this hub the card is on, by its key (<project>/<board>) or name; leave it out when the hub has one board |
+| `card` | string |  | The card this artifact is for: its id, or the end of one (task-03). Give it with the first version; the next ones follow |
 | `content` | string |  | Inline text content for single-file publishing (HTML or Markdown), alternative to path |
 | `filename` | string |  | Filename when using inline content (e.g. index.html or report.md) |
 | `hub` | string |  | A connected hub to publish on, by its name or alias (a loose spelling is fine); leave out for this hub. That hub must let this one write artifacts (write.artifacts in the connection) |
 | `note` | string |  | Version note summarizing what changed |
 | `path` | string |  | Local file or directory bundle path to publish (symlinks are rejected) |
 | `piece` | string |  | ArtifactHost node name (optional if the hub — this one, or the one named by hub — has exactly one ArtifactHost node) |
-| `tags` | array of string |  | Optional tags |
+| `tags` | array of string |  | Optional tags; mock says it is a mock for the person to look at on a board |
 | `thumbnail_path` | string |  | Optional PNG, JPEG or GIF of the artifact (a screenshot of the page) shown in the app's list instead of a live preview |
 | `title` | string |  | Human-readable title |
 

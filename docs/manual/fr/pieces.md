@@ -1,35 +1,69 @@
 ---
 title: Nœuds
-description: Les types de nœuds, les lieux où travaillent les agents, comment en ajouter, l'écran d’un nœud, comment confier du travail à un nœud shell, et les serveurs en lecture seule.
+description: Un nœud est un ordinateur. Emplacement, connexion et autorisation, cet ordinateur et les emplacements d’exécution qu’il contient, les trois questions de Add a node, l'écran d’un nœud, comment confier du travail à un nœud shell, et les ordinateurs en lecture seule.
 ---
 
 # Nœuds
 
-Un nœud est un lieu où un agent travaille à l'écart du reste. Un dossier sur cette machine, un conteneur, une machine virtuelle, une autre machine joignable en SSH ou un dossier de documents peuvent être un nœud, tout comme un serveur Linux qui ne fait qu'envoyer (un nœud en lecture seule). Quand l'agent d’un nœud fait quelque chose au-delà de la lecture, les [règles d’approbation](gate-policy.md) l'autorise, le refuse ou le retient dans l'Inbox en attendant une personne.
+Un nœud est un **ordinateur** sur lequel le hub exécute des commandes ou qu'il surveille. La liste des nœuds ne contient que des ordinateurs. Les documents et les artefacts sont devenus des fonctions de base du hub, dans `Réglages › Fonctions de base` ; les serveurs de modèles sont devenus des adresses de modèles, dans `Réglages › Agents et modèles › Serveurs de modèles`. Les écrans de tous les jours sont Documents et Artifacts de la barre d'icônes. Rien de ce que vous pouviez faire n'a disparu. Quand l'agent d’un nœud fait quelque chose au-delà de la lecture, les [règles d’approbation](gate-policy.md) l'autorisent, le refusent ou le laissent en attente d'une personne dans l'Inbox.
 
-## Types
+## Les trois mots d'un ordinateur
 
-| Type | Ce que c'est | Ce qu'il faut |
+Chaque ordinateur montre son emplacement, sa connexion et son autorisation, en tête de son écran et dans sa ligne de la liste des nœuds.
+
+- **L'emplacement** dit où est l'ordinateur : `Cet ordinateur` (celui où tourne le hub), `Autre ordinateur` (un serveur à la maison ou au travail, un autre Mac ou PC) ou `Cloud`.
+- **La connexion** dit comment le hub l'atteint : `Direct` (l'ordinateur où tourne le hub), SSH (le hub s'y connecte) ou `Se connecte depuis son côté` (c'est lui qui se connecte au hub, donc aucun port ne s'ouvre chez lui).
+- **L'autorisation** dit jusqu'où un agent peut aller : `Lecture seule` (seuls son état et ses listes arrivent ; aucune commande ni aucun terminal ne s'ouvre), `Exécuter après approbation` (les commandes qui lisent s'exécutent aussitôt ; celles qui modifient quelque chose attendent votre feu vert) ou `Exécuter aussitôt` (les commandes s'exécutent sans demander ; les dangereuses attendent toujours).
+
+Ce qui s'allume et s'éteint affiche `activé` et `désactivé` ; un ordinateur qui se connecte affiche `connecté` ou `non connecté`, avec la dernière fois où il a été vu. On ne dit jamais d'un ordinateur qui se connecte qu'il est « arrêté ». La connexion à un serveur cloud (AWS SSM, Google Cloud, Azure) n'est pas encore faite ; dans Add a node, ces choix sont désactivés.
+
+Les fichiers qui enregistrent les nœuds gardent leurs types et leurs champs. Le hub calcule l'emplacement, la connexion et l'autorisation à partir de la définition existante et les transmet à l'écran, si bien que les nœuds créés avant se lisent comme avant. Avec un ancien hub qui n'envoie pas ces trois informations, l'écran garde son ancien aspect.
+
+## Cet ordinateur
+
+`Cet ordinateur` est unique pour chaque hub, toujours en haut de la liste des nœuds, et ne peut pas être supprimé. L'ordinateur d'un autre hub ne s'appelle pas « cet ordinateur » : on l'appelle par le nom ou l'alias de ce hub. L'écran de cet ordinateur montre son emplacement, sa connexion et son autorisation, ainsi que les emplacements d’exécution et les conteneurs qu'il contient.
+
+## Les emplacements d’exécution dans un ordinateur
+
+Dans un ordinateur se trouvent les lieux où les agents travaillent à l'écart du reste. Dans la liste des nœuds ils se placent sous l'ordinateur, et l'écran de l'ordinateur liste dans `Places to run` ceux que Quilt a créés.
+
+| Emplacement | Ce que c'est | Ce qu'il faut |
 |---|---|---|
-| Local folder | Un dossier sur cette machine. Il démarre tout de suite et partage cette machine | Rien (tmux pour les sessions shell) |
-| Container | Une boîte Linux isolée qui contient un navigateur et un bureau | Docker Desktop sur Mac, Docker sur Linux |
-| Virtual machine | Une machine Linux entière. L'isolation la plus forte, et le réveil le plus long | QEMU sur Mac, KVM et QEMU sur Linux |
-| Remote machine | Un serveur ou un autre ordinateur où tourne `quilt-piece`. C'est lui qui se connecte d'abord à ce hub, et le hub n'y installe rien et ne s'y connecte pas | `quilt-piece` sur cette machine |
-| Knowledge base | Un dossier de documents que toutes les sessions cherchent et lisent. Aucun agent n'y tourne, et ce qu'on voudrait y changer arrive dans l'Inbox comme proposition. Dans la barre latérale, il apparaît sous Documents ([Documents et recherche dans la KB](documents.md)) | Rien |
-| Read-only | Un serveur Linux qui envoie seulement ce qui le compose (système, paquets, conteneurs). Le hub n'y ouvre ni terminal, ni commande, ni fichier | `curl` sur le serveur |
-| Model server | LM Studio ou Ollama de cette machine, ou le serveur SGLang d'une équipe. Ni session ni dossier ; les nœuds d'agent, les agents par défaut et les flux utilisent ses modèles ([Modèles locaux](local-models.md)) | Le serveur |
+| Dossier | Un dossier de cet ordinateur. Démarre aussitôt et partage cet ordinateur | Rien (les sessions shell utilisent tmux) |
+| Conteneur | Un environnement Linux isolé avec navigateur et bureau | Docker Desktop sur Mac, Docker sur Linux |
+| Machine virtuelle | Un ordinateur Linux entier. L'isolation la plus forte, et la plus lente à réveiller | QEMU sur Mac, KVM et QEMU sur Linux |
 
-Un type que cette machine ne peut pas exécuter est bloqué au moment du choix, avec la raison et le moyen de l'obtenir (`This device › Install and update` ou `hub image`). Ce qui fonctionne sur chaque système d'exploitation figure dans le tableau de [Installer, mettre à jour, revenir en arrière](install.md).
+Un emplacement que cet ordinateur ne peut pas exécuter est affiché désactivé au moment du choix, avec la raison et la façon de s'y préparer (`Réglages › Installation et mises à jour` ou `hub image`). Ce qui fonctionne sur chaque système d'exploitation est dans le tableau de [Installer, mettre à jour, revenir en arrière](install.md).
+
+**Les conteneurs déjà présents.** Les conteneurs que Quilt n'a pas créés sont aussi listés, sous `Containers on it` sur l'écran de l'ordinateur, avec nom, image, activé ou désactivé, et le nombre de GPU s'ils en utilisent. Ceux que Quilt a créés portent `créé par Quilt`. Ils sont lus avec des commandes de lecture seulement, à l'ouverture de l'écran et quand vous appuyez sur `Relire`, jamais en boucle. Pour un ordinateur qui se connecte depuis son côté, vous voyez la dernière liste qu'il a envoyée, et quand. Quand une lecture échoue, la raison est une phrase à part : Docker n'est pas installé là-bas, le compte que Quilt utilise ne peut peut-être pas le lire (groupe docker), Docker ne répond pas, le hub n'atteint pas cet ordinateur, ou les règles d'approbation de cet ordinateur refusent la lecture.
+
+Chaque conteneur a `Voir le journal`, qui lit et affiche son journal. C'est de la lecture seulement. Quilt ne crée, n'arrête ni ne supprime aucun conteneur. Exécuter une commande dans un conteneur suit l'autorisation et les règles d'approbation de cet ordinateur, et ne s'ouvre pas sur un ordinateur en lecture seule. Quand un conteneur ressemble à un serveur de modèles, `Ajouter aux modèles` ouvre le formulaire d'ajout de `Réglages › Agents et modèles › Serveurs de modèles` avec son adresse ; une personne confirme avant l'ajout ([Modèles locaux](local-models.md)).
+
+Pas encore fait : choisir un conteneur déjà présent comme lieu de travail d'un agent ou d'un flux, et se connecter à des ordinateurs du cloud (AWS SSM, Google Cloud, Azure).
 
 ## Ajouter un nœud
 
-1. Ouvrez l'assistant avec le `+` de la ligne Nodes de la barre latérale, `Add a node` dans la palette de commandes (⌘K), ou l'étape Add a node de `This device › Setup`.
-2. Dans **Find**, choisissez le type.
-3. Dans **Choose**, définissez le nom, le dossier (ou l'adresse) et les agents. Le dossier se choisit dans l'arborescence qu'ouvre `choose…`. Cette arborescence est celle de la machine où tourne le hub : vous pouvez donc choisir un dossier de cette machine même depuis un téléphone ou une autre machine. Le champ agents suit l'ordre Claude Code · Codex · Antigravity, et ceux qui sont absents de la machine sont désactivés avec `not found on <machine>`.
-4. Dans **Changes**, vérifiez les réglages qui vont changer et appliquez-les.
-5. Dans **Check**, voyez le résultat du réveil. Pour un nœud distant ou en lecture seule, la ligne à coller sur cette machine s'affiche. Si cela ne vous convient pas, `Undo`.
+1. Ouvrez-le depuis `Add a node` du panneau Nodes de la barre d'icônes, `Add a node` dans la palette de commandes (⌘K), ou l'étape d'ajout d'un nœud de `Réglages › Démarrer`. Sur un téléphone, seul un autre ordinateur s'ajoute ; ajoutez celui-ci depuis l'ordinateur.
+2. Il y a trois questions, et à droite vous voyez toujours ce qui est ajouté et **ce qui reste sur cet ordinateur**.
+   - **Où** — `Cet ordinateur` (un dossier, un conteneur ou une machine virtuelle de l'ordinateur où tourne le hub), `Un autre ordinateur` ou `Cloud`.
+   - **Comment** — sur cet ordinateur : un dossier (le plus rapide ; il partage cet ordinateur), un conteneur (à part de cet ordinateur ; demande Docker), une machine virtuelle (l'isolation la plus forte ; elle met du temps à démarrer). Sur un autre ordinateur : `Connexion SSH` (le hub se connecte à cet ordinateur) ou `Il se connecte de son côté` (adapté à un serveur derrière un pare-feu ; une commande s'exécute sur cet ordinateur). Pour le cloud, AWS SSM, Google Cloud et Azure sont listés mais désactivés.
+   - **Jusqu'où** — `Lecture seule`, `Exécuter après approbation` ou `Exécuter aussitôt`. La lecture seule vaut pour un ordinateur qui se connecte depuis son côté. Un emplacement que le hub crée sur cet ordinateur exécute ce que vous autorisez : vous choisissez donc l'une des deux autres. `Exécuter aussitôt` revient à régler les `console commands` du nœud sur envoi direct (plus bas).
+3. Ne remplissez que les champs que la façon choisie exige : un nom, un dossier ou une adresse, la manière de se connecter. Le champ du dossier se choisit dans la liste qu'ouvre « Choisir… ». Cette liste est celle de l'ordinateur du hub : depuis un téléphone ou un autre ordinateur, vous choisissez donc quand même un dossier de cet ordinateur. Les agents et les modèles se choisissent sur le nœud une fois créé.
+4. Un choix impossible est désactivé, avec la raison en une ligne. Ce qu'il faut (Docker, par exemple) est affiché une seule fois en dessous.
+5. Dans **Ce qui change**, vous voyez les réglages qui vont changer, puis vous appliquez. Avec `Il se connecte de son côté` et `Lecture seule`, la dernière étape donne une ligne à coller sur cet ordinateur. Si cela ne vous convient pas, « Annuler ».
 
-Laissez la mise en veille, le modèle et les ports à leurs valeurs par défaut, et modifiez-les plus tard dans la carte du nœud, dans `<hub> settings › Nodes`. Le `add node` de cette section ajoute aux réglages une carte de nœud, sans assistant, dont vous remplissez vous-même les champs. Dans le terminal, `hubctl piece add <nom> --folder <dossier>` crée un nœud dossier.
+Ce qui reste sur cet ordinateur dépend du choix. Un dossier ne laisse rien de nouveau. Un conteneur ou une machine virtuelle laisse sur cet ordinateur un conteneur créé à partir de l'image de Quilt, ou le disque d'une machine virtuelle. SSH avec un mot de passe laisse là-bas une ligne, la clé du hub, dans `~/.ssh/authorized_keys` (la prochaine connexion se fait sans mot de passe) ; avec un fichier de clé, rien ne reste. `Il se connecte de son côté` et `Lecture seule` y font tourner le programme de connexion `quilt-piece` ; en lecture seule il tourne en mode envoi seul et n'envoie que ce dont l'ordinateur est fait.
+
+Un serveur de modèles et un hôte d'artefacts ne sont pas des ordinateurs : ils ne font donc pas partie des choix de Add a node, et un lien hors de la liste indique où ils se trouvent maintenant.
+
+La mise en veille, le modèle et les ports restent à leurs valeurs par défaut ; changez-les ensuite sur la carte du nœud dans `Réglages › Nœuds`. `add piece` dans cette section ajoute une carte de nœud aux réglages sans assistant, et vous remplissez les champs vous-même. Dans un terminal, `hubctl piece add <nom> --folder <dossier>` crée un nœud de dossier.
+
+## Où les choses sont passées
+
+- **Documents (KB)** — Documents de la barre d'icônes et `Réglages › Fonctions de base › Documents` (le dossier de documents, son historique, les règles de travail strata-kit ; les règles de travail sont facultatives). Inutile de créer un dossier de documents d'avance : la première fois qu'on crée un tableau, la question est posée une fois, sur place ([Documents et recherche dans la KB](documents.md)).
+- **Artefacts** — Artifacts de la barre d'icônes et `Réglages › Fonctions de base › Artefacts` (où les garder et où on peut les voir). La première fois que vous publiez une maquette ou un artefact, on vous demande une fois, sur place, où les garder. Voir « Garder les artefacts : Artifact host » plus bas.
+- **Serveurs de modèles** — `Réglages › Agents et modèles › Serveurs de modèles` ([Modèles locaux](local-models.md)).
+- **Ordinateurs distants** — ce sont des `Autre ordinateur`. **Lecture seule** n'est pas un type mais une autorisation : un autre ordinateur dont l'autorisation est `Lecture seule` (plus bas).
 
 ## Métiers de nœud : Node jobs
 
@@ -71,7 +105,7 @@ La copie neuve d'un flow est un clone de son nœud modèle, le jeton la suit don
 
 ## L'écran d’un nœud
 
-Il s'ouvre quand vous appuyez sur la ligne d’un nœud dans la barre latérale. En tête figurent son état et `wake`, `sleep`, `stop` ; les onglets sont la session (Conversation ou Console), Terminal, Files et Desktop. Un nœud se réveille quand du travail arrive, et se met en veille après un moment sans utilisation.
+Appuyez sur la ligne d'un ordinateur dans le panneau Nodes de la barre d'icônes pour l'ouvrir. Dans la liste des nœuds, cet ordinateur est toujours en haut, les dossiers, conteneurs et machines virtuelles qu'il contient viennent dessous, puis les autres ordinateurs avec `connecté` ou `non connecté, vu pour la dernière fois …`. Le hub retient l'ordre comme une seule liste, donc il est identique dans toutes les consoles. L'en-tête montre l'emplacement, la connexion et l'autorisation ; un autre ordinateur montre aussi son état et `wake`, `sleep` et `stop`, et ses onglets sont la session (Conversation ou Console), Terminal, Files et Desktop. Un nœud se réveille quand du travail arrive et s'endort après un moment sans usage.
 
 Si l'onglet Terminal est coupé (le serveur a redémarré, la connexion a été perdue, ou le shell s'est terminé avec `exit`), `Disconnected` et `reconnect` restent dans la bande du haut. Appuyez dessus ou tapez Entrée dans le terminal pour vous reconnecter dans le même onglet.
 
@@ -90,29 +124,29 @@ Sur la carte d'un nœud dans `<hub> settings › Nodes`, **console commands** ch
 
 - **Toujours demander** (par défaut) — tout ce qui fait plus que lire attend l'accord d'une personne.
 - **Selon les règles d'approbation** — elle s'exécute quand les [règles d'approbation](gate-policy.md) l'autorisent (allow) et attend quand elles demandent (ask).
-- **Envoyer tout de suite — ne demander que pour les commandes sensibles** — elle s'exécute sans demander. Les commandes sensibles attendent toujours une personne : supprimer (`rm -rf` et semblables), git forcé (`push --force`, `reset --hard`), disques et systèmes de fichiers, permissions en masse, alimentation, arrêt de processus en masse, retrait de paquets, de conteneurs ou de ressources Kubernetes, et toute forme que le hub ne peut pas lire, comme `sh -c`, `eval`, `$(…)` ou `curl … | sh`. Une commande qui correspond à une règle ask attend aussi, et une qui correspond à une règle deny est toujours refusée. Une demande d'un autre hub connecté attend comme avec Toujours demander. Les commandes exécutées tout de suite sont aussi enregistrées.
+- **Envoyer tout de suite — ne demander que pour les commandes sensibles** — elle s'exécute sans demander. Les commandes sensibles attendent toujours une personne : supprimer (`rm -rf` et semblables), git forcé (`push --force`, `reset --hard`), disques et systèmes de fichiers, permissions en masse, alimentation, arrêt de processus en masse, retrait de paquets, de conteneurs ou de ressources Kubernetes, arrêt ou redémarrage de conteneurs, ces mêmes commandes dans un conteneur (`docker exec web rm -rf …`), et toute forme que le hub ne peut pas lire, comme `sh -c`, `eval`, `$(…)` ou `curl … | sh`. Une commande qui correspond à une règle ask attend aussi, et une qui correspond à une règle deny est toujours refusée. Une demande d'un autre hub connecté attend comme avec Toujours demander. Les commandes exécutées tout de suite sont aussi enregistrées.
 
 Envoyer tout de suite est une protection contre les erreurs, pas une limite de sécurité : bloquez ce qui ne doit jamais s'exécuter avec une règle deny dans les règles d'approbation. Les nœuds en lecture seule n'ont pas ce réglage.
 
-## Nœud en lecture seule : un serveur qui ne fait qu'envoyer
+## Ordinateurs en lecture seule : des serveurs qui ne font qu'envoyer
 
-Un nœud en lecture seule est un serveur Linux qui ne fait qu'envoyer au hub son système d'exploitation, ses paquets, ses conteneurs et des journaux comme les connexions réseau, les ouvertures de session et les élévations de privilèges. Aucun terminal, aucune commande, aucune requête de fichier ne part vers ce serveur. Le hub les refuse avec une raison (`read-only node: it only sends`), et le `quilt-piece` du serveur les refuse aussi de lui-même. Utilisez-le quand vous voulez qu'un agent lise l'état d'un serveur de production sans pouvoir y toucher.
+Un ordinateur dont l'autorisation est `Lecture seule` est un serveur Linux qui ne fait qu'envoyer au hub son système, ses paquets, ses conteneurs et des traces comme les connexions réseau, les ouvertures de session et les élévations de privilèges. Aucun terminal, aucune commande, aucune demande de fichier n'y va. Le hub refuse avec une raison (`read-only piece: it only sends`), et le `quilt-piece` du serveur n'en accepte pas non plus de lui-même. On s'en sert quand des agents doivent lire l'état d'un serveur de production sans y toucher. La lecture seule ne se choisit que pour un ordinateur qui se connecte depuis son côté ; les emplacements que le hub crée sur cet ordinateur ne l'ont pas.
 
-1. Le hub doit accepter les connexions des nœuds (`<hub> settings › Incoming: reach this one`).
-2. Dans Add a node, choisissez **Read-only** et saisissez un nom.
-3. À la dernière étape, la ligne à coller sur le serveur s'affiche. Collez-la dans le shell du serveur (Linux). Le code de connexion de cette ligne ne sert qu'une fois, dans les 10 minutes. Une ligne destinée à un serveur qui a déjà `quilt-piece` est fournie aussi.
+1. Le hub doit accepter les connexions des nœuds (`Réglages › Réseau`).
+2. Dans Add a node, choisissez `Autre ordinateur` › `Il se connecte de son côté` › `Lecture seule`, et saisissez un nom.
+3. La dernière étape donne une ligne à coller sur le serveur. Collez-la dans le shell du serveur (Linux). Le code de connexion de cette ligne ne sert qu'une fois, dans les 10 minutes. Il y a aussi une ligne pour un serveur qui a déjà `quilt-piece`.
 
-![La dernière étape de l'ajout d’un nœud en lecture seule : la ligne à coller sur le serveur, puis la même pour un serveur qui a déjà quilt-piece. La clé épinglée et le code à usage unique sont masqués.](/captures/guide/pieces.webp)
+![La dernière étape de l'ajout d'un ordinateur en lecture seule : la ligne à coller sur le serveur, et la ligne pour un serveur qui a déjà quilt-piece. L'empreinte de la clé et le code à usage unique sont masqués.](/captures/guide/pieces.webp)
 
-L'écran du nœud a quatre vues : Snapshot, Network, Audit et Containers. Snapshot montre de quoi le serveur est fait (système, paquets, images et conteneurs), Network et Audit les lots de connexions et les connexions, élévations de privilèges et changements de paquets reçus, et Containers, du plus récent au plus ancien, quand un conteneur a démarré, s'est arrêté ou a changé d'image. **View in Security ›**, sur chaque vue, ouvre sur l'écran Security ce que le noyau de sécurité juge à corriger sur ce serveur. Pour changer de type, supprimez le nœud et ajoutez-le de nouveau avec un autre type, pour recevoir un nouveau code de connexion.
+Son écran a quatre onglets : Snapshot, Network, Audit et Containers. Snapshot montre de quoi le serveur est fait (système, paquets, images et conteneurs). Network et Audit montrent les lots de connexions reçues et les ouvertures de session, élévations de privilèges et changements de paquets. Containers montre le démarrage et l'arrêt des conteneurs et les changements d'image, du plus récent au plus ancien. **View in Security ›** sur chaque onglet ouvre, dans l'écran Security, ce que le cœur de sécurité juge à corriger sur ce serveur. Pour changer l'autorisation, supprimez le nœud et reconnectez-vous depuis ce serveur pour obtenir un nouveau code de connexion.
 
-**Ajouter un shell SSH.** Si vous avez besoin du shell de ce serveur, saisissez l'adresse, l'utilisateur et la méthode de connexion (mot de passe ou fichier de clé) dans la section Remote shell (SSH) de la carte de ce nœud, dans `<hub> settings › Nodes`. Les onglets Console et Terminal apparaissent alors ; les règles d’approbation tranchent chaque commande, et tout ce qui n'est pas de la simple lecture attend l'autorisation d'une personne. À l'écran, un nœud dont le shell est ouvert s'appelle Remote shell. Retirez SSH et il redevient Read-only.
+**Ajouter un shell SSH.** Si vous avez besoin du shell de ce serveur, sur la carte du nœud dans `Réglages › Nœuds`, remplissez l'élément Remote shell (SSH) avec l'adresse, l'utilisateur et la manière de se connecter (un mot de passe ou un fichier de clé). Les onglets Console et Terminal apparaissent alors, chaque commande est jugée par les règles d'approbation, et ce qui n'est pas de la simple lecture attend l'accord d'une personne. Un nœud avec un shell s'appelle Remote shell à l'écran. Retirez le SSH et il redevient en lecture seule.
 
 ## Une machine neuve à chaque exécution : Template
 
 Un nœud conteneur, microVM ou VM peut servir de modèle aux flux. Activez **Template** sur la carte du nœud dans `<hub> settings › Nodes` : chaque exécution d’un flux dont des étapes ont `A fresh copy for each run` activé reçoit sa propre copie de ce nœud. La copie est faite à partir du disque du modèle à cet instant ; les outils, connexions et métier que vous y avez mis la suivent, et les fichiers de deux exécutions ne se mélangent jamais.
 
-- Une copie s’appelle `<modèle>~<id d’exécution>` et apparaît dans la barre latérale comme une ligne en retrait sous son modèle. Un clic ouvre l’écran de la copie, où Terminal permet de regarder dedans.
+- Une copie s’appelle `<modèle>~<id d’exécution>` et apparaît dans le panneau Nodes comme une ligne en retrait sous son modèle. Un clic ouvre l'écran de la copie, où vous pouvez regarder à l'intérieur avec Terminal.
 - Quand l’exécution réussit, sa copie est mise en veille et son disque supprimé aussitôt. Quand elle échoue, s’arrête ou dépasse son temps, la copie est gardée en veille 24 heures puis supprimée ; entre-temps elle affiche `kept` et `kept until <heure>`. Pour la supprimer plus tôt, appuyez sur **Discard** sur l’écran de la copie. Une copie qu’une exécution utilise encore ne peut pas être supprimée.
 - **at most** est le nombre de copies de ce modèle utilisables à la fois (vide : 4). La limite du hub entier, tous modèles confondus, est le champ Fresh machines de `<hub> settings › Flows` (vide : 8). Au-delà de l’une ou l’autre, l’étape indique `waiting for a machine` et attend une place.
 - Un modèle ne peut pas être ephemeral (ses copies le sont). Les nœuds locaux, distants et en lecture seule n’ont pas de machine à copier et ne peuvent pas être des modèles.
@@ -124,9 +158,9 @@ Un nœud conteneur, microVM ou VM peut servir de modèle aux flux. Activez **Tem
 Dans la carte du nœud, dans `<hub> settings › Nodes`, vous l'activez, le désactivez, modifiez ses réglages et le supprimez. Une fois supprimé, la connexion de ce nœud est coupée et son jeton révoqué : même si vous l'ajoutez de nouveau sous le même nom, l'ancien jeton ne fonctionne plus.
 
 
-## Nœud d'hébergement statique : Artifact host
+## Garder les artefacts : Artifact host
 
-**Artifact host** est un nœud de service (sans session, jamais réveillé) permettant à tout agent ou compte de publier des paquets HTML, Markdown rendu, images et PDF en versions immuables (`v1`, `v2`, …) sur un port HTTP statique à origine séparée.
+L'**Artifact host** est la fonction de base du hub qui garde et montre les artefacts. Il n'est pas dans la liste des nœuds ; on le gère dans Artifacts de la barre d'icônes et dans `Réglages › Fonctions de base › Artefacts`. S'il n'y a pas encore d'endroit où les garder, créez-en un depuis le lien `Artifact host` de Add a node. Il n'a pas de sessions et n'est jamais réveillé. N'importe quel agent (Claude, Codex, Antigravity, sLLM local) ou compte peut y publier des maquettes HTML et des lots, du Markdown (affiché en HTML sûr), des images et des PDF sous forme de versions immuables (`v1`, `v2`, …), servies depuis un port HTTP statique d'origine distincte.
 
 - **Isolation d'origine et authentification** : Les scripts CDN externes sont isolés sur un port distinct de la console et l'aperçu utilise strictement `<iframe sandbox="allow-scripts">` (jamais `allow-same-origin`). Protection optionnelle par `token` ou `password` : Credentials, dans l'onglet Network & sharing, garde le jeton, ou le mot de passe haché lentement, dans le coffre d'identifiants du hub (ci-dessous) ; un ancien fichier `0600` est encore lu et copié dans le coffre.
 - **Où il s'ouvre** : `bind: tailnet` n'ouvre que sur l'adresse Tailscale de cette machine. Sans adresse Tailscale, il n'ouvre que sur cette machine (`127.0.0.1`), jamais sur tous les réseaux, et l'écran dit pourquoi en une ligne. Une fois Tailscale actif, il passe à l'adresse Tailscale quand les nœuds sont relues.
@@ -141,7 +175,7 @@ Les artefacts servent à réunir en un seul endroit ce que font vos sessions, qu
 - **Autorisation.** Sur le hub qui a le nœud, activez l'élément Write `Écrire des pages partagées` (`write.artifacts`) de ce sens sur la [carte de connexion](handoffs.md). Il est désactivé par défaut. Une liaison en Full trust faite désormais l'inclut, mais une liaison faite avant que l'élément existe l'a désactivé : activez-le. Les sessions de ce hub publient alors ici en donnant à `hub_artifact_publish` le nom de ce hub (`hub`). La version garde le hub, l'agent et le compte, et apparaît aussitôt dans la liste. La rendre visible à l'extérieur reste l'affaire d'une personne sur cette machine.
 - **Quand le côté qui reçoit est éteint.** Le hub qui envoie garde le lot 24 heures (`Artifact to send` dans l'Inbox) et l'envoie quand l'autre côté revient. Après 24 heures il le signale par `Artifact not sent`, et le lot est conservé, pas supprimé.
 - **Un hub sans nœud d'artefacts.** Quand une session publie sans `hub`, l'artefact va à l'endroit où vous les réunissez. S'il n'y en a pas encore, l'Inbox demande une fois : `<hub> — from now on`, `This time only` (quand il n'y a qu'une destination possible) ou `Don't publish`. La session attend cinq minutes puis repart avec le lot gardé ; quand vous répondez, tout ce qui attendait part. Pour changer l'endroit plus tard, utilisez `hubctl artifact target set <hub>` ou `hubctl artifact target clear` ; il n'y a pas encore d'écran de réglages pour cela.
-- **Une seule liste.** L'écran des artefacts montre ceux de ce hub puis, groupés par hub, ceux des hubs reliés qui accordent à celui-ci leur élément Read `Liste des sessions` (`read.sessions`). Un groupe injoignable garde la liste vue en dernier avec son heure ; retirer l'autorisation enlève le groupe. La version d'un autre hub s'affiche à sa propre adresse, et Share est désactivé pour elle, car la partager revient à la personne de ce côté. Un hub sans nœud d'artefacts a une ligne Artifacts dans la barre latérale quand un tel hub relié existe.
+- **Une seule liste.** L'écran des artefacts montre ceux de ce hub puis, groupés par hub, ceux des hubs reliés qui accordent à celui-ci leur élément Read `Liste des sessions` (`read.sessions`). Un groupe injoignable garde la liste vue en dernier avec son heure ; retirer l'autorisation enlève le groupe. La version d'un autre hub s'affiche à sa propre adresse, et Share est désactivé pour elle, car la partager revient à la personne de ce côté. Un hub sans endroit où garder des artefacts a une ligne dans le panneau Artifacts quand un tel hub relié existe.
 
 ### Partager : qui l'ouvre
 

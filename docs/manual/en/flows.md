@@ -45,7 +45,7 @@ When there are no flows, the Flows screen shows an example. The person writes a 
 
 ## Drawing
 
-The **Flows** row in the hub box in the sidebar opens the Flows screen. If there are no flows, start in one of two ways.
+**Flows** in the rail opens a panel with, for each hub, a row to the Flows screen, and that row opens it. If there are no flows, start in one of two ways.
 
 - **New flow…** — write what you want done in plain words, and the [helper model](highfive.md) draws a draft on the canvas. The steps are Find → Choose → Changes → Check. Only the names of nodes and sessions go to the helper along with your words; secret values and tokens are not sent. Without a helper, you start from an empty canvas.
 - **new flow** — give only a name and draw it yourself on an empty canvas.
@@ -68,7 +68,7 @@ Edit the chosen step in the panel on the right. `Save` writes the draft to the h
 - **Run** — runs the approved published version. To run it on a set schedule or webhook, use run a flow in `<appliqué> settings › Jobs` ([HighFive and Jobs](highfive.md)).
 - **Export** — exports the approved version as an executable that runs without Quilt.
 
-Choose a run in the list below and the canvas shows the path that run took and where it is now. Each step goes through that node's approval rules. HighFive does not answer for you on publishing a flow, or on questions and commands from a flow's steps. Do not put person steps in a flow that must run to the end while you are away.
+Choose a run in the list below and the canvas shows the path that run took and where it is now. Each step goes through that node's approval rules. HighFive does not answer for you on publishing a flow, or on commands from a flow's steps. A question from a person step is answered only inside the boundary, and only while Cover is on. It picks by itself a choice with no effect outside, and it picks approval before writing outside or a final confirmation only for a step you chose and handed over with `Hand to Cover` (see 'When it answers flow questions and publishes orders' in [HighFive and Jobs](highfive.md)). The run list shows for each run who started it (you, an agent terminal, a schedule or webhook of the hub, another flow) and whether Cover answered. Do not put person steps in a flow that must run to the end while you are away.
 
 ## Running another flow for each item: the flow step
 
@@ -93,6 +93,18 @@ What you choose in the inspector:
 - Stopping the parent, or the parent's time limit, stops the children going. After the hub starts again, it goes on from the items not started yet. A `flow` step cannot be exported with Export.
 
 The two limits are in `<appliqué> settings › Flows`: one step's limit (16 when empty) and the whole hub's (32 when empty). Runs over the limit wait for room, and their step says so. In a terminal, `hubctl flow runs` shows the same line and `hubctl flow children <run> [--failed]` the children's table.
+
+## Where a step runs
+
+The inspector of a command step and of a pipe step has two fields for where the step runs.
+
+- **On which computer** — this computer, or another computer of this hub. A view-only computer is listed off, because no command runs there.
+- **How separate** — three choices, from the weakest separation to the strongest.
+  - **Local** — runs on that computer itself. On this computer it can also run in a folder node.
+  - **Container** — runs in a container node on this computer. A container marked Template gives each run a new copy, removed when the run succeeds and kept 24 hours when it fails. A pipe can also use the flow's own container.
+  - **Virtual machine** — runs in a virtual machine node on this computer. The template rule is the same as for a container.
+
+On another computer only Local is offered. A pipe runs on this computer only. Person, ask-a-model and condition steps have no place to run, so they have no such field. A choice that cannot be made is off, with the reason in one line. The flow file keeps its old fields, so flows made earlier run unchanged. The copies and their cleanup are described below in 'On a fresh machine for each run' and in Template of [Nodes](pieces.md).
 
 ## On a fresh machine for each run: fresh
 

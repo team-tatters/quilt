@@ -7,7 +7,7 @@ description: From setting Quilt up for the first time, through the features you 
 
 Quilt runs the AI agents you use on your own subscriptions (Claude Code, Codex, Antigravity) under one hub per device. The hub starts agent sessions, passes work between sessions, and uses a policy to block what an agent wants to do or to ask a person about it. Everything that needs your hand gathers in one Inbox, and you decide it there, on the Mac or on your phone.
 
-![A hub's Overview: what is waiting for you, the default agents claude-1 and codex-1, the nodes and their states, recent work shown with open work, and jobs.](/captures/guide/applique.webp)
+![A hub's Summary: what is waiting for you, the nodes and their states, recent work shown with open work, and jobs.](/captures/guide/applique.webp)
 
 ## How to read this manual
 
@@ -17,7 +17,7 @@ If you are new, start with [Getting started](getting-started.md). It takes you i
 |---|---|
 | [Getting started](getting-started.md) | You install for the first time and want to hand off a first node of work |
 | [Hubs and the default agent](appliques.md) | You want to know how the console's screens are laid out, where settings live, or how to change the default agent |
-| [Nodes](pieces.md) | You add a folder, container, other machine or read-only server for agents to work in |
+| [Nodes](pieces.md) | You add a computer (this one or another) and the folders, containers and virtual machines inside it |
 | [Terminals](terminals.md) | You open a terminal in the app, leave it running after you close it, attach a terminal's agent to the hub, or carry on in a new conversation when the conversation is full |
 | [Inbox](inbox.md) | You handle approvals, questions, work handed to you, files and proposals, or look at past decisions |
 | [Approval rules](gate-policy.md) | You decide what agents may do without asking and what waits for a person |
@@ -36,11 +36,11 @@ If you are new, start with [Getting started](getting-started.md). It takes you i
 
 ## Screen names and languages
 
-Quilt's screen titles, menus, buttons and status labels are in English in every language, with one exception: the settings (their pages, sections and fields) and the setup wizard's steps and buttons are shown in the screen's language. This manual writes them exactly as they appear in the app. A place in the settings is written with the real titles the console's links carry. For example, `<appliqué> settings › Node approval rules` is the Approval rules section (on the Safety page) of that hub's settings, with the hub's name in place of `<appliqué>` (the console shows `alpha settings › Node approval rules`). This device's are written like `This device › Notifications`. The hub settings are the Hub pages of the separate settings window (⌘, or Ctrl+,, or Settings at the bottom of the sidebar) in the desktop app, and the hub screen's Settings tab on the phone and in the browser. In the manual's other languages, the explanatory sentences and the settings' names are translated; the other screen names stay in English.
+Quilt's screen titles, menus, buttons and status labels are in English in every language, with one exception: the settings (their pages, sections and fields) and the setup wizard's steps and buttons are shown in the screen's language. This manual writes them exactly as they appear in the app. A place in the settings is written with the real titles the console's links carry. For example, `<appliqué> settings › Node approval rules` is the Approval rules section (on the Safety page) of that hub's settings, with the hub's name in place of `<appliqué>` (the console shows `alpha settings › Node approval rules`). This device's are written like `This device › Notifications`. The hub settings are the Hub pages of the separate settings window (⌘, or Ctrl+,, or Settings at the foot of the rail) in the desktop app, Settings at the foot of the rail in a browser, and `Settings ↗` on the hub screen or Settings in the ≡ menu on the phone. In the manual's other languages, the explanatory sentences and the settings' names are translated; the other screen names stay in English.
 
 ## What Quilt is made of
 
-- **Hub.** A background service that runs on each device, together with its nodes and its default agent. It starts agent sessions, keeps records, and connects to other hubs. In the console's sidebar each hub shows as one box.
+- **Hub.** A background service that runs on each device, together with its nodes and its default agent. It starts agent sessions, keeps records, and connects to other hubs. In the console's panel, each area's list is grouped by hub.
 - **Console.** The app you use to see and work the hub. The Mac and Linux desktop apps, the iPhone and Android apps, and the browser all use the same screens.
 - **Node.** A place where an agent works apart from everything else. It can be a folder on this machine, a container, a virtual machine, another machine, or a folder of documents.
 - **hubctl.** The command that does the same things from a terminal. On the hub's machine, `~/.quilt/bin/hubctl` reaches that hub with no setup.

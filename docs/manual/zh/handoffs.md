@@ -11,10 +11,10 @@ description: 会话之间的发送、提问、交接，以及与自己的其他�
 
 - **对终端中的代理说。** 把工作告诉通过终端桥接接入的代理，该代理会用中枢工具（`hub_send`）向其他会话发送工作、提问或交接。默认代理的输入一开始是锁定的，所以工作通过终端交出（[中枢与默认代理](appliques.md)）。
 - **用 @名称提问。** 在会话画面的输入框中写 `@codex-1 …`，就会向该会话提问。已连接中枢的会话是 `@<中枢>/<名称>`。
-- **Inbox 中的 Send…。** 从这个中枢和已连接中枢的会话中选择，发送消息或提问。Overview 上的 `Hand off work` 也会打开同一个面板。
+- **Inbox 中的 Send…。** 从这个中枢和已连接中枢的会话中选择，发送消息或提问。Summary 上的 `Hand off work` 也会打开同一个面板。
 - **分给多个终端。** 大的工作由终端中的代理担任构建者提交分配方案，由人确认后运行（[分工](work-split.md)）。
 
-会话交出去的工作汇集在该会话画面的 **Handed out** 标签页和 sent 列表中，Overview 用 `open handoffs` 统计尚未结束的工作。会话之间往来的行在 Inbox 的 **Agents** 筛选标签后面，未结的工作会说明它进行到了哪里（[Inbox](inbox.md)）。
+会话交出去的工作汇集在该会话画面的 **Handed out** 标签页和 sent 列表中，Summary 用 `open handoffs` 统计尚未结束的工作。会话之间往来的行在 Inbox 的 **Agents** 筛选标签后面，未结的工作会说明它进行到了哪里（[Inbox](inbox.md)）。
 
 **Explain：交接之前先看。** 每个把工作交出去的地方，主按钮左侧都有 `Explain`。点击后，它会用五栏（What you need to do、What will happen、What will change、What may ask you、Risks and unknowns）预估这项工作会做些什么。中枢掌握的事实和模型的推测会分开标示，并且不会执行任何东西。
 
@@ -26,7 +26,7 @@ description: 会话之间的发送、提问、交接，以及与自己的其他�
 
 ### 查找、选择、请求、获得允许
 
-打开 `This device › Setup` 的第四个环节 **Other devices & hubs**，选择 `Connect a hub`。所有连接的入口都打开这同一个环节：命令面板中的 `Connect a hub`、侧边栏 Hubs 的 `+`、`This device › Hubs here` 和 `<中枢> settings › Connections` 标题处的同一个按钮、`This device › Connect to a hub`，以及画面底部条带中的 connection，都会打开它并预先选好该分支。从这些入口打开时，会跳过 Find 从 Choose 开始，顶部显示 `Setup · station 4 of 4 · opened from <that place>`，返回按钮（`Back to <that place>`）会回到那里。连接画面位于该环节的 Choose 中，下方的 `Connected now: …` 一行指向已经连接的内容，在 `<中枢> settings › Incoming: connected here` 中。手机上不能选择这个分支，要在有中枢的机器上连接。
+打开 `This device › Setup` 的第四个环节 **Other devices & hubs**，选择 `Connect a hub`。所有连接的入口都打开这同一个环节：命令面板中的 `Connect a hub`、Hubs 面板中的 `+`、`This device › Hubs here` 和 `<中枢> settings › Connections` 标题处的同一个按钮、`This device › Connect to a hub`，以及画面底部条带中的 connection，都会打开它并预先选好该分支。从这些入口打开时，会跳过 Find 从 Choose 开始，顶部显示 `Setup · station 4 of 4 · opened from <that place>`，返回按钮（`Back to <that place>`）会回到那里。连接画面位于该环节的 Choose 中，下方的 `Connected now: …` 一行指向已经连接的内容，在 `<中枢> settings › Incoming: connected here` 中。手机上不能选择这个分支，要在有中枢的机器上连接。
 
 1. **查找。** 中枢会询问私有网络中的各台机器上是否有 Quilt 响应。每一行显示机器、操作系统、Quilt 的版本和状态（`answers`、`no answer`、`offline`、`connected`、`this machine`）。不是 Tailscale 的网络时，在 `addresses to ask` 中填写地址。
 2. **选择。** 点击 `connect`，选择那台机器归谁所有（`Mine` 或 `Someone else's`）以及允许什么。
@@ -62,14 +62,14 @@ description: 会话之间的发送、提问、交接，以及与自己的其他�
 
 ## 连接之后
 
-已连接的中枢在侧边栏 Hubs 中占一行，并以**连接卡片**显示在 `<中枢> settings › Incoming: connected here` 的最上方。卡片上有何时、经由什么途径（同一台机器、Tailscale 直连或中继）连接，以及“这边 → 那边”“那边 → 这边”两句说明。
+已连接的中枢在 Hubs 面板中占一行，并以**连接卡片**显示在 `<中枢> settings › Incoming: connected here` 的最上方。卡片上有何时、经由什么途径（同一台机器、Tailscale 直连或中继）连接，以及“这边 → 那边”“那边 → 这边”两句说明。
 
 - `change` 修改许可。这边在对方那里能做的事只能缩减，扩大则由对方的人来做。
-- `cut off` 询问一次后，在两个中枢上都删除对方的令牌和侧边栏中的位置。
+- `cut off` 询问一次后，在两个中枢上都删除对方的令牌和 Hubs 面板中的位置。
 
 **地址变化时。** 已连接的中枢靠密钥互相认出，每次打招呼时交换各自可访问的地址。一方在 Reach 中更换网络配置时，会立即把新地址告诉已连接的中枢。哪里都找不到的连接会带着旧地址留在卡片上。在那张卡片上填入新地址并点击 `use this address`，中枢就会向连上的那个中枢询问其他已连接中枢的当前地址，把断开的也一起修好。有两个以上断开时，卡片上方会有一行提示：只需修好一个。用另一把密钥应答的地址不会被采用。
 
-**以 Send work 连接的中枢。** 由于画面无法打开，侧边栏的行上会标有 `sends work only`，点击也不会打开。工作从 Inbox `Send…` 列表的末尾（`<中枢>/<会话> · sends work only`）发送。对方的人放行后才会执行，答案回来后出现在这边的 For you 中。如果被拒绝，会连同那个人的备注一起结束；如果一天内没有送达，则以取消结束。
+**以 Send work 连接的中枢。** 由于画面无法打开，Hubs 面板中的行上会标有 `sends work only`，点击也不会打开。工作从 Inbox `Send…` 列表的末尾（`<中枢>/<会话> · sends work only`）发送。对方的人放行后才会执行，答案回来后出现在这边的 For you 中。如果被拒绝，会连同那个人的备注一起结束；如果一天内没有送达，则以取消结束。
 
 ## 消息到达的路径
 

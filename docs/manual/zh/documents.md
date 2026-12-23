@@ -5,7 +5,7 @@ description: 人和会话共用中枢文档的 Documents。创建文档集、查
 
 # Documents 与 KB 搜索
 
-**Documents** 是人和会话共用中枢文档的地方。你指定的 Markdown 文件夹或上传的文件（PDF、Office 文档、表格、邮件等）都会成为文档。你查找得到的结果与会话用 `kb_search` 查找得到的结果相同；会话不能直接修改文档，而是留下提议。由侧边栏中枢框中的 Documents 行打开，其下方的文档集行会在选中该文档集的状态下打开。标签页有 Ask、Search、Manage、Proposals 四个。
+**Documents** 是人和会话共用中枢文档的地方。你指定的 Markdown 文件夹或上传的文件（PDF、Office 文档、表格、邮件等）都会成为文档。你查找得到的结果与会话用 `kb_search` 查找得到的结果相同；会话不能直接修改文档，而是留下提议。由图标栏的 Documents 面板（`All documents`）打开，其中的文档集行会在选中该文档集的状态下打开。标签页有 Ask、Search、Manage、Proposals 四个。
 
 ![Documents › Search：匹配的行显示在各自的章节标题下，旁边打开着该文档。](/captures/guide/documents.webp)
 

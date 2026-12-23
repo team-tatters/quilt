@@ -15,15 +15,15 @@ Un téléphone est un écran qui affiche les sessions, l'Inbox et les terminaux 
 
 ## À la première ouverture
 
-Une app de téléphone qui n'est pas encore rattachée à un hub s'ouvre sur son propre premier écran : une phrase sur ce qu'est Quilt, une autre qui dit que le hub tourne sur un Mac ou un PC, et trois étapes.
+Une app de téléphone qui n'est pas encore rattachée à un hub s'ouvre sur son propre premier écran. Il dit d'abord que l'app est une télécommande de Quilt sur votre ordinateur et qu'elle ne fait rien toute seule : il lui faut l'app Quilt en marche sur un ordinateur de bureau (Mac, Windows ou Linux), et le téléphone connecté à elle. Viennent ensuite trois étapes.
 
-1. Installez Quilt sur le Mac ou le PC où tournent vos agents.
+1. Installez et ouvrez Quilt sur l'ordinateur de bureau où tournent vos agents.
 2. Sur cette machine, ouvrez Add a device. Un QR s'affiche.
 3. Pointez l'app appareil photo du téléphone vers le QR. Quilt s'ouvre et demande de quel hub il s'agit avant de se connecter. Un lien envoyé depuis le Mac et ouvert sur le téléphone fonctionne aussi.
 
 L'app n'a pas de scanner de QR intégré. Quand l'app Appareil photo lit le QR, Quilt s'ouvre par un lien `quilt://`, et l'app demande de quel hub il s'agit avant de se connecter (voir « Associer un téléphone » plus bas). Ouverte par un lien, elle va droit à cette question, sans passer par le premier écran.
 
-Avant la connexion, Inbox · Home · Terminals dans la barre du bas disent chacun en une phrase ce que l'onglet montrera une fois connecté, avec un bouton `Connect to a hub` qui ramène au premier écran. `no hub`, au bout de la barre du haut, ouvre aussi le premier écran. Le premier écran dit aussi que, pour joindre le Mac hors de chez vous, le Mac et le téléphone ont besoin de Tailscale, connecté avec le même compte, avec `Get Tailscale`, et avertit de l'usage sur le même Wi-Fi seulement. Si vous ne pouvez pas viser le QR, ouvrez `Advanced — paste a link` et collez le lien copié sur la machine du hub. `This device › Connect to a hub`, dans Settings, est le même endroit.
+Avant la connexion, le menu ≡ contient Terminals, Inbox, `No hub yet` et Réglages, et les écrans Terminals et Inbox disent chacun en une phrase ce qu'ils montreront une fois connectés, avec un bouton `Connect to a hub` qui ramène au premier écran. `no hub`, au milieu de la barre du haut, ouvre aussi le premier écran. Le premier écran dit aussi que, pour joindre le Mac hors de chez vous, le Mac et le téléphone ont besoin de Tailscale, connecté avec le même compte, avec `Get Tailscale`, et avertit de l'usage sur le même Wi-Fi seulement. Si vous ne pouvez pas viser le QR, ouvrez `Advanced — paste a link` et collez le lien copié sur la machine du hub. `This device › Connect to a hub`, dans Réglages, est le même endroit.
 
 Quand un lien ne se connecte pas, une phrase dit quoi corriger, et les mots du hub lui-même sont repliés dessous, dans `the hub's words`.
 
@@ -66,7 +66,7 @@ Enregistrez comme profils les lieux entre lesquels vous passez, comme le réseau
 
 ![Quilt sur un téléphone après avoir scanné un code QR : le nom, l'adresse et la clé épinglée du hub, avec connect et cancel.](/captures/guide/phone.webp)
 
-Un QR et son lien ne servent qu'une fois, dans les 10 minutes. Si vous scannez un QR déjà utilisé ou expiré, l'app vous dit pourquoi et ne fait rien : créez-en un nouveau. Le téléphone ne détient le jeton que d'un seul hub, et les autres hubs reliés à ce hub apparaissent dans la barre latérale en passant par lui.
+Un QR et son lien ne servent qu'une fois, dans les 10 minutes. Si vous scannez un QR déjà utilisé ou expiré, l'app vous dit pourquoi et ne fait rien : créez-en un nouveau. Le téléphone ne détient le jeton que d'un seul hub, et les autres hubs reliés à ce hub apparaissent en passant par lui, sous Hubs dans le menu ≡.
 
 ## Quand le réseau change
 
@@ -76,11 +76,31 @@ Si une adresse répond avec une autre clé, ce hub n'est pas utilisé et la lign
 
 ## Utiliser le téléphone
 
-Le téléphone affiche la même console à la largeur d'un téléphone. La barre du bas contient Inbox · Home · Terminals · Settings, et le bouton de menu ouvre la liste des cartes de hubs.
+Le téléphone est une télécommande : le terminal dans lequel vous travaillez occupe tout l'écran, et tout le reste est à un geste.
 
-- **Inbox.** Ce qui demande votre intervention d'abord, ce qu'il suffit de lire en dessous. Les approbations se décident avec Approve, Deny (avec une note) ou Later.
-- **Terminaux.** Il y a la barre de touches, un champ de saisie de texte, et l'envoi de photos ou de fichiers ([Terminaux](terminals.md)).
+**La barre du haut** est la même sur tous les écrans. À gauche se trouve ≡, le menu des zones. À droite se trouve l'icône Inbox avec le nombre d'éléments qui vous attendent ; elle ouvre l'Inbox comme une feuille depuis n'importe quel écran. Au milieu se trouve ce que vous regardez :
+
+- **Sur un terminal**, le nom du terminal, son hub et son état avec ▾. Appuyez dessus pour la liste des terminaux, groupés par hub : chaque ligne avec le mot de son état et ×, `New terminal on <machine>` pour chaque hub, et les terminaux terminés repliés sous `Past terminals`. × termine le terminal et demande toujours confirmation avant ; le terminal d'un agent peut se terminer avec ou sans écrire une passation. Balayez sur le côté sur le nom pour passer au terminal en cours suivant ou précédent. Maintenez une ligne pour +30 min, `Change to watch only`, `Take back`, `Share with…` et `Reorder`.
+- **Ailleurs**, le nom de cette zone. Sur l'écran d'un hub et sur Flows, Artifacts, Documents et Security, ▾ choisit le hub quand il y en a plus d'un ; sur Boards et sur un tableau, ▾ choisit le tableau.
+
+**La bande sous la barre du haut** n'apparaît que sur un terminal, et affiche topic · account · Boards · ⚙.
+
+- **Topic** ouvre `Name, topic and icon` : le nom, le sujet, le projet, si le terminal apparaît dans l'Inbox des autres hubs, et l'icône.
+- **Account** (pour Claude et Codex) ouvre les comptes de l'agent avec ce que chacun a utilisé, `Sign in or add an account…` et `Hand work to another agent…`, qui ouvre Send….
+- **Boards** ouvre, dans une feuille par le bas, ce que le tiroir à côté d'un terminal montre sur un ordinateur : un tableau, avec d'abord ce qui vous attend, puis le travail de ce terminal, les groupes vers l'objectif et les autres tableaux ([HighFive et Jobs](highfive.md)).
+- **⚙** ouvre les réglages du terminal : ce qui s'y exécute et son modèle, comme quoi il est rattaché, son compte, son utilisation, son contexte et son état, puis `Name, topic and icon…`, `Switch account…`, Boards, `Show in other hubs`, `Terminal bridge`, `Copy folder` et le partage, et `End terminal…` tout en bas.
+
+**Le menu ≡** arrive par la gauche. De haut en bas : Terminals, avec jusqu'à quatre terminaux récents dessous pour y aller directement et `Show all · New terminal` ; Inbox ; Boards ; Hubs, une ligne par hub ; et sous More, Agents, Nodes, Flows, Artifacts, Documents, Security et Réglages. L'endroit où vous êtes est mis en évidence. Maintenez la ligne d'un hub pour réordonner les hubs.
+
+**Choisir une zone** ferme le menu et la zone occupe tout l'écran. En haut, `Back to <terminal>` revient au dernier terminal que vous avez regardé. Terminals va au dernier terminal ; s'il n'y en a aucun d'ouvert, il ouvre l'écran des terminaux, dont les onglets sont Open, Past et Bridges. Sous Past, `Clear past terminals` les masque sur ce téléphone et ne supprime rien. Un hub ouvre son écran avec les mêmes onglets que sur le bureau (Summary, Activity, un par agent par défaut) et `Settings ↗`. Agents et Nodes sont des listes groupées par hub.
+
+**Boards** liste chaque tableau ouvert sur une ligne, son terminal pilote et ce qu'il fait, la prochaine étape, et ce qui attend une décision ou est bloqué. Les tableaux qu'aucun terminal ne dirige, ou dont le pilote n'est pas connecté, viennent en premier. `Boards by hub` et `Start a new goal` sont sous la liste.
+
+- **Inbox.** La feuille de l'icône montre ce qui attend ; les approbations s'y décident directement avec Approve, Deny (avec une note) ou Later, et `Open Inbox` ouvre l'Inbox entier, comme Inbox dans le menu ≡. Dans l'Inbox, ce qui demande votre intervention vient d'abord, ce qu'il suffit de lire en dessous.
+- **Terminaux.** Il y a la barre de touches, un champ de saisie de texte, et l'envoi de photos ou de fichiers ([Terminaux](terminals.md)). Maintenir le texte donne Copy, Copy as shown, Paste et Select All.
 - **Réglages.** Vous y voyez les réglages du hub. Les étapes qui ne peuvent se faire que sur la machine du hub l'indiquent avec « Applies on <machine> ». Exception : les changements de skills et de plugins s'appliquent aussi depuis un téléphone associé ([Skills et plugins](skills.md)).
+
+**Retour sur Android** ferme d'abord ce qui est le plus proche : une feuille, puis la liste des terminaux ou le menu ≡, puis l'écran de la zone, qui revient au dernier terminal. Sur un terminal, retour met l'app en arrière-plan.
 
 ![Sur le téléphone : codex-1 veut exécuter une commande. Approuvez-la, refusez-la avec une note, ou remettez-la à plus tard.](/captures/android-phone-approval-412.webp)
 
@@ -114,5 +134,5 @@ Les appareils rattachés apparaissent dans `<hub> settings › Incoming: connect
 ![Les réglages Connections d'un hub : les consoles et téléphones associés, les nœuds dont chaque appareil peut ouvrir les terminaux, et si le travail envoyé par d'autres hubs s'exécute aussitôt ou attend dans l'Inbox.](/captures/devices.webp)
 
 - **machine terminals.** Les terminaux de la machine où tourne le hub elle-même. Désactivés au départ, ils ne s'activent que depuis la machine du hub. Chaque appui part aussitôt vers le hub : il n'y a rien à enregistrer. Une fois désactivés, l'écran de terminal de cet appareil se détache en moins d'une seconde, mais les terminaux et leurs programmes restent.
-- **Terminaux et fichiers des nœuds.** Ils s'autorisent nœud par nœud. Un nœud en lecture seule ne s'ouvre depuis aucun appareil.
+- **Terminaux et fichiers des nœuds.** Ils s'autorisent nœud par nœud. Un ordinateur dont l'autorisation est la lecture seule ne s'ouvre depuis aucun appareil.
 - `cut off` déconnecte ce seul appareil. L'adresse de notification push du téléphone disparaît aussi.

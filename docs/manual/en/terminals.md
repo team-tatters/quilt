@@ -5,28 +5,31 @@ description: Terminals you open in the app that keep running after you close the
 
 # Terminals
 
-**Terminals** in the sidebar opens a terminal on the machine the hub runs on, inside the console. A keeper process (`quilt-term`) that runs apart from the hub holds this terminal, so the program in it keeps running when you close the tab, quit the app or restart the hub. Open it again and the screen from the meantime comes back. It disappears only when you reboot the machine. An agent started in a terminal attaches to the hub as a **terminal bridge** and exchanges work with other sessions.
+**Terminals** in the rail opens a terminal on the machine the hub runs on, inside the console. A keeper process (`quilt-term`) that runs apart from the hub holds this terminal, so the program in it keeps running when you close the tab, quit the app or restart the hub. Open it again and the screen from the meantime comes back. It disappears only when you reboot the machine. An agent started in a terminal attaches to the hub as a **terminal bridge** and exchanges work with other sessions.
 
 ## Opening one
 
-1. Press `+` on Terminals in the sidebar to open the new terminal panel.
+1. Press `+` in the Terminals panel to open the new terminal panel.
 2. Choose a **folder**. Choose it from the folder tree of the machine the hub runs on, or type `~/…` in the path line. Recent folders and this machine's folder nodes appear at the top as shortcuts.
 3. In **what to run**, choose what to start: Shell, Claude Code, Codex or Antigravity. An agent that is not on that machine is disabled with `not found on <hub name>`. You can change the launch arguments on the line below (for example `claude --resume`).
-4. Press `open terminal` and the terminal opens in a tab.
+4. If the agent (Claude Code or Codex) has two or more accounts, **account** appears below it. Each account shows who is signed in and its 5-hour and 7-day usage; the last row is the agent's own folder (`~/.claude`, `~/.codex`), with the same sign-in as outside Quilt. Choosing one changes the line to run to `hubctl account exec <account> -- claude`, so you see what will run first, and nothing runs until you press the button. The account you chose last, here or by switching a terminal's account, is chosen beforehand. An account that needs signing in or is turned off is disabled, with the reason.
+5. Press `open terminal` and the terminal opens in a tab.
 
 Even when you open it with a command line, it runs inside a login shell, so PATH is the same as in your usual terminal, and the shell remains when the agent ends. `new terminal` in the command palette (⌘K) opens the same panel, and `new shell in home` opens a shell in your home folder without asking.
+
+The account applies to the agent started then. If you end it and type just `claude` again in that shell, it starts on its own folder. In a folder that account has not opened before, Claude Code may ask in the terminal whether you trust the folder.
 
 ![Opening a new terminal: choose a folder on the machine the hub runs on, and what to run in it (shell, Claude Code, Codex, Antigravity).](/captures/topic-new-checked.webp)
 
 ## It keeps running when you close it
 
-Closing a tab detaches the screen. The terminal stays in the sidebar list, and when you press it to reattach, the current screen and past output (5,000 lines by default) come back. Several screens (a Mac and a phone) can attach to one terminal together, and what you type on one shows on the other at once.
+Closing a tab detaches the screen. The terminal stays in the Terminals panel's list, and when you press it to reattach, the current screen and past output (5,000 lines by default) come back. Several screens (a Mac and a phone) can attach to one terminal together, and what you type on one shows on the other at once.
 
 There are two ways to end a terminal. When the program in it ends (`exit` in the shell), it leaves the list by itself. Or press `close terminal` in the Name and icon panel that the row's `…` opens; this ends the program in it and closes it (it asks once).
 
 ## Icons and status marks
 
-This is where you find what has become your turn when you have several terminals open. The tab and the sidebar row show the same thing. The **icon** before the name says what is running (the symbol of Claude Code, Codex or Antigravity, otherwise a terminal icon), and the **mark** after the name says what has happened.
+This is where you find what has become your turn when you have several terminals open. The tab and the panel row show the same thing. The **icon** before the name says what is running (the symbol of Claude Code, Codex or Antigravity, otherwise a terminal icon), and the **mark** after the name says what has happened.
 
 | Mark | Name | Meaning |
 |---|---|---|
@@ -38,7 +41,7 @@ This is where you find what has become your turn when you have several terminals
 
 A tab that is needs you or new output turns the accent colour, and goes back to normal when you bring that tab to the front. What you have seen is remembered separately by each console.
 
-**How much of the conversation is used.** For a terminal running Claude Code · Codex · Antigravity, how much of the conversation has been used shows as a number and a short bar before the mark (on the tab and the pane head); from 80% it is in the warning colour. On the sidebar row it is a small ring instead: the arc is how full the conversation is, green below 60%, the warning colour from 60% and the error colour from 80%, and the numbers are in its tooltip. The default agent's row shows its session, a node's row its fullest session, and a row with no reading has no ring. The tooltip says where and when it was read; if there is no reading, or it is more than 5 minutes old, a dash and the reason appear instead of 0%. Continuity below is proposed from this percentage.
+**How much of the conversation is used.** For a terminal running Claude Code · Codex · Antigravity, how much of the conversation has been used shows as a number and a short bar before the mark (on the tab and the pane head); from 80% it is in the warning colour. On the panel row it is a small ring instead: the arc is how full the conversation is, green below 60%, the warning colour from 60% and the error colour from 80%, and the numbers are in its tooltip. The default agent's row shows its session, a node's row its fullest session, and a row with no reading has no ring. The tooltip says where and when it was read; if there is no reading, or it is more than 5 minutes old, a dash and the reason appear instead of 0%. Continuity below is proposed from this percentage.
 
 **Changing the name and icon.** Right-click a tab or row, or press the row's `…`, to open the **Name and icon** panel. Write a name, choose an icon from the grid or put one character (an emoji works too) in Or type, and press `Save`. Use it to tell terminals apart when you have opened several in the same folder. Save with both empty to go back to what is chosen automatically. Changes are saved on the hub, so they are the same on other devices.
 
@@ -92,7 +95,7 @@ After that, when you start an agent in a terminal, that terminal attaches to the
 
 ### The Terminal bridges screen
 
-When there is at least one bridge, a **Terminal bridges** row appears under Terminals in the sidebar. Press it and you see, on the left, a table with one row per bridge (folder, agent, which terminal, state here · away · left, unread count), and on the right, the record of what passed through the chosen bridge. Incoming lines in the record give their state as `waiting · not read`, `read 14:02` or `answered`.
+When there is at least one bridge, a **Terminal bridges** row appears in the Terminals panel. Press it and you see, on the left, a table with one row per bridge (folder, agent, which terminal, state here · away · left, unread count), and on the right, the record of what passed through the chosen bridge. Incoming lines in the record give their state as `waiting · not read`, `read 14:02` or `answered`.
 
 - **Send a message** sends a message to that bridge.
 - **Go to terminal** goes to that terminal if Quilt opened it.

@@ -5,7 +5,7 @@ description: ハブにつながらないとき、デフォルトエージェン�
 
 # トラブルシューティングとよくある質問
 
-まず確認する場所は 2 つです。サイドバー最下部の疑問符（**Guide**）は、表示中のハブで何ができて何が足りないかと、直す場所を示します。**This device › Setup** は、使いはじめるまでの 4 つのステップのうち手を入れるべきものを、`needs attention` と 1 行の理由で知らせます。以下は、よくある事象とその対処です。
+まず確認する場所は 2 つです。レール下端の疑問符（**Guide**）は、表示中のハブで何ができて何が足りないかと、直す場所を示します。**This device › Setup** は、使いはじめるまでの 4 つのステップのうち手を入れるべきものを、`needs attention` と 1 行の理由で知らせます。以下は、よくある事象とその対処です。
 
 ## ハブにつながりません
 
@@ -24,7 +24,7 @@ description: ハブにつながらないとき、デフォルトエージェン�
 ## デフォルトエージェントが起動しません
 
 - **「not started yet — the first message starts it」** はエラーではありません。最初のメッセージを送ると起動します。
-- エージェントがそのマシンになければ、Overview にカードが表示されます。`copy the install command` でインストールし、`restart` を押します。別のエージェントをデフォルトエージェントにするには、`<appliqué> settings › Default agent` で選んで `save and restart the hub`。
+- エージェントがそのマシンになければ、Summary にカードが表示されます。`copy the install command` でインストールし、`restart` を押します。別のエージェントをデフォルトエージェントにするには、`<appliqué> settings › Default agent` で選んで `save and restart the hub`。
 - ログインの期限が切れていれば、ターミナルでログインし直します（`claude auth login`、`codex login`、`agy`）。`<appliqué> settings › Default agent` の `check again` で状態を読み込み直します。
 - nvm、asdf、Homebrew でインストールしたエージェントも、ハブはログインシェルの PATH から見つけます。それでも見つからなければ、Default agent の Advanced › command にパスを入力します。
 

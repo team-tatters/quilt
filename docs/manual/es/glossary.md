@@ -9,8 +9,11 @@ Quilt reúne en un hub por dispositivo los lugares donde trabajan los agentes (l
 
 | Término | En pantalla | Significado |
 |---|---|---|
-| Hub | hub | Un servicio en segundo plano que se ejecuta uno por dispositivo. Inicia las sesiones de los agentes, pasa trabajo, guarda un registro y se conecta con otros hubs |
-| Nodo | node | Un lugar donde un agente trabaja aparte del resto: una carpeta de esta máquina, un contenedor, una máquina virtual, otra máquina, una carpeta de documentos o un servidor de solo lectura. En pantalla, el conjunto de nodos es Nodes |
+| Hub | hub | Un servicio en segundo plano que se ejecuta uno por dispositivo. Inicia las sesiones de los agentes, pasa trabajo, guarda un registro y se conecta con otros hubs. En pantalla cada hub es una fila del panel Hubs, y sus nodos y su agente por defecto se agrupan por hub en los paneles Nodes y Agents |
+| Nodo | node | Un equipo en el que el hub ejecuta comandos o que vigila. Se describe con lugar, conexión y permiso. En pantalla, la lista de nodos es Nodes |
+| Equipo | This computer · Other computer | Una fila de la lista de nodos. `Este equipo` es uno por hub y no se puede borrar; otro equipo muestra `conectado` o `no conectado` |
+| Lugar · conexión · permiso | Place · Connection · Permission | Las tres palabras de un equipo: dónde está, cómo llega a él el hub y hasta dónde puede llegar un agente allí |
+| Lugares de ejecución | Places to run | Dentro de un equipo, donde un agente trabaja aparte del resto: una carpeta, un contenedor, una máquina virtual |
 | Agente predeterminado | default agent | La sesión propia del hub, no la de un nodo (`claude.main`, `codex.main`, `antigravity.main`). Está siempre disponible, recibe trabajo y arranca con el primer mensaje. En pantalla aparece con un nombre como `claude-1` |
 | Sesión | session | Una sesión de agente (Claude Code · Codex · Antigravity que ejecuta el hub), una sesión de shell (cada turno es un comando y la salida es la respuesta) o una conversación que una persona usa desde una terminal |
 | Consola | console | La app con la que ves y manejas el hub. Las apps de Mac y Linux, las apps del móvil y el navegador tienen las mismas pantallas |
@@ -30,12 +33,13 @@ Quilt reúne en un hub por dispositivo los lugares donde trabajan los agentes (l
 | Aviso de correo | New hub mail | Que el hub escriba una línea en una terminal en reposo para avisar de que hay correo en su buzón |
 | Colección | collection | Un conjunto de documentos dentro de Documents. Es una carpeta indicada o archivos subidos |
 | Modelo auxiliar | Helper model | El modelo que escribe borradores de flujos, instrucciones de HighFive y Explain. No decide nada |
-| Nodo de servidor de modelos | model server | Un nodo que tiene un servidor LM Studio, Ollama o SGLang. Los nodos de agente y los agentes predeterminados trabajan con sus modelos en lugar de con una cuenta ([Modelos locales](local-models.md)) |
+| Servidores de modelos | Model servers | Las direcciones de modelos. El LM Studio, Ollama y SGLang encontrados en este equipo y las direcciones compatibles con OpenAI que añadiste están en una sola lista en `Ajustes › Agentes y modelos › Servidores de modelos`. No son nodos ([Modelos locales](local-models.md)) |
+| Funciones básicas | Basic features | Documentos y artefactos. Donde tableros, maquetas y búsqueda guardan sus archivos; no son nodos. `Ajustes › Funciones básicas` |
 | Skills y plugins | Skills and plugins | Los plugins, marketplaces y skills que han instalado los agentes. Solo una persona los aplica; los agentes solo proponen |
 | Código de conexión | connection code | Un código de un solo uso para conectar un dispositivo o un hub. Funciona una vez, en un plazo de 10 minutos |
 | Tarjeta de conexión | connection card | La tarjeta que muestra un hub conectado y los permisos en cada dirección. Está en `<hub> settings › Incoming: connected here` |
 | Full trust | Full trust, both ways | Una conexión entre hubs en la que cada lado abre las pantallas y terminales del otro, y el trabajo enviado se ejecuta al instante |
 | Send work | Send work, ask first | Una conexión entre hubs en la que cada lado solo pasa trabajo al otro, y ese trabajo espera hasta que el otro lado lo deja pasar |
-| Nodo de solo lectura | Read-only | Un servidor Linux que solo envía su propio entorno. El hub no abre nada en él |
+| Solo ver | View only | Un permiso: solo llegan su estado y sus listas, y no se abre ningún comando ni terminal. Puede tenerlo un servidor que se conecta desde su lado |
 | hubctl | hubctl | El comando para manejar el hub desde una terminal |
 | Carpeta de inicio del hub | `~/.quilt` | La carpeta con los ajustes, tokens y registros que usa el hub |

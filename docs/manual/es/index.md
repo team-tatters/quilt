@@ -7,7 +7,7 @@ description: Desde poner en marcha Quilt por primera vez hasta las funciones de 
 
 Quilt es una herramienta que ejecuta los agentes de IA que usas con tu propia suscripción (Claude Code, Codex, Antigravity) reunidos en un hub por dispositivo. El hub inicia las sesiones de los agentes, pasa trabajo entre sesiones y, según una política, bloquea lo que un agente quiere hacer o se lo pregunta a una persona. Todo lo que necesita tu mano se reúne en un único Inbox, y lo decides ahí, desde el Mac o desde el móvil.
 
-![El Overview de un hub: lo que te espera, los agentes predeterminados claude-1 y codex-1, los nodos y sus estados, el trabajo reciente junto con lo que sigue abierto, y las tareas.](/captures/guide/applique.webp)
+![El Summary de un hub: lo que te espera, los nodos y sus estados, el trabajo reciente junto con lo que sigue abierto, y las tareas.](/captures/guide/applique.webp)
 
 ## Cómo leer este manual
 
@@ -17,7 +17,7 @@ Si es tu primera vez, empieza por [Primeros pasos](getting-started.md). Te lleva
 |---|---|
 | [Primeros pasos](getting-started.md) | Instalas por primera vez y pasas tu primer trabajo |
 | [Hubs y el agente predeterminado](appliques.md) | Quieres conocer las pantallas de la consola, dónde están los ajustes o cambiar el agente predeterminado |
-| [Nodos](pieces.md) | Añades una carpeta, un contenedor, otra máquina o un servidor de solo lectura donde trabajen los agentes |
+| [Nodos](pieces.md) | Añades un equipo (este u otro) y las carpetas, contenedores y máquinas virtuales de dentro |
 | [Terminales](terminals.md) | Abres terminales dentro de la app, las dejas funcionando aunque las cierres, conectas al hub los agentes de una terminal y continúas en una conversación nueva cuando la conversación se llena |
 | [Inbox](inbox.md) | Gestionas aprobaciones, preguntas, trabajo recibido, archivos y propuestas, y consultas decisiones anteriores |
 | [Reglas de aprobación](gate-policy.md) | Decides qué pueden hacer los agentes sin preguntar y qué debe esperar a una persona |
@@ -36,11 +36,11 @@ Si es tu primera vez, empieza por [Primeros pasos](getting-started.md). Te lleva
 
 ## Los nombres de pantalla y el idioma
 
-Los títulos de pantalla, menús, botones e indicadores de estado de Quilt están en inglés en todos los idiomas, con una excepción: los ajustes (sus páginas, secciones y campos) y los pasos y botones del asistente de configuración se muestran en el idioma de la pantalla. Los demás nombres de pantalla, este manual los escribe tal como aparecen en la app. Un lugar de los ajustes se escribe con los títulos en inglés que llevan los enlaces de la consola; esos nombres en inglés también sirven para buscar en los ajustes. Por ejemplo, `<hub> settings › Node approval rules` es la sección Node approval rules (en el apartado Safety) de los ajustes de ese hub, con el nombre del hub en lugar de `<hub>` (la consola muestra `alpha settings › Node approval rules`). Los de This device se escriben como `This device › Notifications`. Los ajustes del hub son, en la app de escritorio, los apartados de Hub de la ventana de ajustes aparte (⌘, o Ctrl+,, o Settings al final de la barra lateral), y en el móvil y el navegador, la pestaña Settings de la pantalla del hub. Las frases que explican están traducidas al español.
+Los títulos de pantalla, menús, botones e indicadores de estado de Quilt están en inglés en todos los idiomas, con una excepción: los ajustes (sus páginas, secciones y campos) y los pasos y botones del asistente de configuración se muestran en el idioma de la pantalla. Los demás nombres de pantalla, este manual los escribe tal como aparecen en la app. Un lugar de los ajustes se escribe con los títulos en inglés que llevan los enlaces de la consola; esos nombres en inglés también sirven para buscar en los ajustes. Por ejemplo, `<hub> settings › Node approval rules` es la sección Node approval rules (en el apartado Safety) de los ajustes de ese hub, con el nombre del hub en lugar de `<hub>` (la consola muestra `alpha settings › Node approval rules`). Los de This device se escriben como `This device › Notifications`. Los ajustes del hub son, en la app de escritorio, los apartados de Hub de la ventana de ajustes aparte (⌘, o Ctrl+,, o Ajustes al pie de la barra de iconos) en la app de escritorio, Ajustes al pie de la barra de iconos en un navegador, y `Settings ↗` en la pantalla del hub o Ajustes en el menú ≡ en el móvil. Las frases que explican están traducidas al español.
 
 ## Qué forma Quilt
 
-- **Hub.** Un servicio en segundo plano que se ejecuta uno por dispositivo. Inicia las sesiones de los agentes, guarda un registro y se conecta con otros hubs. En la barra lateral de la consola, cada hub aparece como un recuadro con sus nodos y su agente predeterminado.
+- **Hub.** Un servicio en segundo plano que se ejecuta uno por dispositivo. Inicia las sesiones de los agentes, guarda un registro y se conecta con otros hubs. En el panel de la consola, la lista de cada área está agrupada por hub.
 - **Consola.** La app con la que ves y manejas el hub. La app de escritorio para Mac y Linux, las apps para iPhone y Android y el navegador usan las mismas pantallas.
 - **Nodo.** Un lugar donde un agente trabaja aparte del resto. Puede ser una carpeta de esta máquina, un contenedor, una máquina virtual, otra máquina o una carpeta de documentos.
 - **hubctl.** El comando que hace lo mismo desde una terminal. En la máquina del hub, `~/.quilt/bin/hubctl` llega a ese hub sin configurar nada.

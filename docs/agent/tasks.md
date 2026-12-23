@@ -61,6 +61,8 @@ At a fork that is the person's to decide, call `hub_ask` with the question and t
 
 Start with commands that only read. A command that does more waits for the person's yes in the Inbox, and `hub_exec` waits and tells you what was decided; one the approval rules refuse stays refused. Keep output short (`head`, `tail`, `--no-pager`) and avoid programs that wait for input.
 
+Output over 8 KB comes shortened: the exit status, the beginning, the end and the lines between that look like errors. The answer names the exact call for the rest, `hub_read` with a key and an offset. Read only the part you need; do not run the command again to see it. The original is kept for one hour, for your session only.
+
 ## Read what a node's terminal shows
 
 `hub_screen` with the node reads what its terminal shows now: a build, a log, a top. Ask for the last few lines with lines when that is enough.
@@ -96,6 +98,12 @@ To publish on a connected hub's artifact node, give `hub` its name or alias; tha
 
 A hub with no artifact host node lists `hub_artifact_publish` alone when a connected hub lets it write artifacts, and `hub_artifact_list` when one lets it read. Publish there without `hub`: the bundle goes to the hub the person collects artifacts on. If none is chosen yet the person is asked once in the Inbox and the call waits up to five minutes; when the answer says it is held, it goes once they answer, so do not publish it again.
 
+### A mock on its board card
+
+Publish a mock with the tag `mock`, and with `board` and `card` for the card it is for. The version goes on that card, and the person is shown it as something to open. Once opened it is seen, commented when they send pins, accepted when they accept it. The next versions go on the same card by themselves, with no card said again. When the answer says the mock is on no card, give `board` and `card` with the next version, or the person picks a card for it. A card that does not take it (not there, a closed board) never stops the publish: the answer says why.
+
+The person pins opinions on the mock and sends them together. They come to your terminal's inbox in one message with each pin's number, spot and words, new pins, changed ones and answers told apart, so you can change the mock without opening anything else; when your terminal is closed they go to the one that leads the board. Publish the changed mock under the same slug. Opening a mock, accepting it and sending pins are the person's: the hub refuses an agent.
+
 Putting an artifact outside (a Quilt public link, a public copy, revoking either) is the person's, from the app's Share; an agent has no tool for it.
 
 ## Send files with a message
@@ -105,6 +113,8 @@ Putting an artifact outside (a Quilt public link, a public copy, revoking either
 ## Find past records
 
 `hub_read` with query finds words in the hub's events, newest first; three or more characters use the index. since and until (RFC 3339) read a time range. selector trace with a turn_id follows one turn and the turns it started. Use these instead of reading the whole transcript.
+
+An answer over 8 KB comes shortened with a key. A line marked `[whole: offset N, …]` has only the start of its text: `hub_read` with that key and offset gives it whole, a page of at most 8 KB at a time. A key that expired says so: read the records again.
 
 ## Wait for an approval
 

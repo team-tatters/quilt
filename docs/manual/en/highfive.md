@@ -9,7 +9,7 @@ description: HighFive, which answers approvals and questions for you while you a
 
 ## Turning HighFive on
 
-Open `<appliqué> settings › HighFive` (on the While you're away page). Holding the `Cover` row at the bottom of the sidebar's HighFive group, or its menu, and the HighFive button in the bottom strip when it is on, also open this section. A plain press on that row turns it on or off.
+Open `<appliqué> settings › HighFive` (on the While you're away page). Holding the `Cover` row at the bottom of the Boards panel, or its menu, and the HighFive button in the bottom strip when it is on, also open this section. A plain press on that row turns it on or off.
 
 ![HighFive: scope, freedom, until, and a table of what is holding it right now.](/captures/guide/highfive.webp)
 
@@ -31,11 +31,33 @@ Whatever the freedom, the following are not answered for you and wait for you in
 
 - Proposals (work that changes something you own): document proposals, whether to let in work another hub sent, and messages to you from another hub.
 - Proposals to install · update · remove skills and plugins ([Skills and plugins](skills.md)).
-- Publishing a flow, questions and commands from a flow's steps, and flows other hubs shared ([Flows and flow sharing](flows.md)).
+- Publishing a flow, commands from a flow's steps, and flows other hubs shared ([Flows and flow sharing](flows.md)). Questions from a flow's steps are answered only inside the boundary below.
 - Requests to connect hubs.
 - Files other hubs sent ([Sending files](files.md)).
 
 A call the approval rules set to deny is refused in the node at once and never even reaches HighFive.
+
+## When it answers flow questions and publishes orders
+
+Cover answers a flow's question or publishes a draft order on the HighFive board only when Cover is on, you are not at the console, the freedom is not `low`, and the judging model and your guidance are both there. The boundary has three layers. What is safe it does by itself, what cannot be checked it does only when you handed it over once, and what cannot be undone it does not do even when handed over. `<appliqué> settings › HighFive` lists this under `decided for you`.
+
+**Flow questions.** In a run of a published flow, Cover picks one of the set choices and writes nothing.
+
+- By itself: a step that only read and failed is retried once. When there are two or more choices, it picks the one with no effect outside.
+- Only steps you handed over: approval before writing a result outside, a choice where you cannot tell what follows, and the final confirmation. On the flow screen, pick a person step and press `Hand to Cover`; the commands and addresses that follow it are shown as they are, and then it is handed over. The flow does not need to be published again, and if that step or a step after it changes in a new version, the handover is lifted. You can take a handed-over step back from the list in the same section.
+- It does not: an answer that leads to a step that cannot be undone, such as deleting, deploying or a force push, and a question about something you have to do yourself. A question with only one choice waits unless you handed it over. In a run started by a webhook, an outside request or an agent, it gives no handed-over answer.
+
+Once it settles on an answer it does not apply it at once but waits 5 minutes. The Inbox and your phone get "Cover will answer '…' at HH:MM" with the reason, and if you answer before then, your answer stays. A run takes up to three answers, and the same step up to two. If you answer differently from Cover or stop that run, Cover does not answer that flow until you turn Cover on again. The run record shows Cover as the one who answered.
+
+**Publishing an order.** The leading terminal has handed the draft to the hub (`hub_board_submit`), you have answered every decision the order rests on, and there is a task that can start now. Each draft row on the board shows, one line at a time, what is missing.
+
+- By itself: an order whose tasks all sit inside the project's code and documents and do not touch an always-waiting folder.
+- Only orders you handed over: an order that measures or installs on a real device, specs and mockups, decision records, a vault or another repository, or anything involving accounts, permissions or deletion. Press `Hand to Cover` on the draft row on the board. If the leading terminal changes a task, the handover is lifted.
+- It does not: an order that touches deploying, releases, stores, money, public repositories and sites, keys, device links and approval rules, or Cover's own permissions.
+
+The **always-waiting folders** are set per project, with the repository path, under `decided for you`. In a project with no list, Cover does not publish by itself. The list and the handovers are recorded only in the hub, and an agent writing them in a file does not count.
+
+When Cover publishes, the Inbox and your phone get "Cover published the order '…'", and the leading terminal is told 5 minutes later. `Undo the publish` on that row, if nobody has touched it yet, turns the order back into a draft, and publishes and reopens the folded card again. If the order file changed, a task started, a work split was proposed, or the folded card changed, it does not undo and shows why. `Confirm` keeps the publication and makes it impossible to undo. A board has one unfinished order that Cover published, and three in all during one time it is on. The work split, worktrees, merging, deploying and releasing are always yours.
 
 ## When it rests and stops by itself
 
@@ -54,59 +76,88 @@ In `runs`, each time you turned it on is one row. It has when it was turned on a
 
 ## Boards: a goal as cards
 
-A **board** spreads one goal out as cards and shows on one screen what is decided, what waits for your decision, and what is held up and why. On a board you answer decisions, comment, move, make and end cards, and close the board. Pick one **leading terminal** for each board: its agent keeps the cards in order and carries the work on, and that terminal opens right under the board. A board's truth is files in the vault, and every change is one file in one commit (see "Where a board comes from" below).
+A **board** spreads one goal out as cards. When you open it, its first screen shows from the top what waits on you, the flow to the goal from what is done to what comes next, and what happened day by day. On a board you answer decisions, comment, move, make and end cards, start orders, look at mocks and close the board. Pick one **leading terminal** for each board: its agent keeps the cards in order and carries the work on, and that terminal opens right under the board. A board's truth is files in the vault, and every change is one file in one commit (see "Where a board comes from" below).
 
-On the board screen the tabs, columns, buttons and state names are in English in every language, like the other screens; the sidebar's HighFive group and the drawer beside a terminal are in the screen's language.
+On the board screen the tab names, the column names, the state names and most buttons are in English in every language, like the other screens. The sentences, list names and headings, and the Boards panel and the drawer beside a terminal, are in the screen's language.
 
-### The HighFive group in the sidebar
+### The HighFive group in the Boards panel
 
-Press `HighFive` at the top of the group to open the board list, and the + beside it to start a new goal. Under it is one row for each open board. Each row has the board's title, the number of cards waiting for your decision (`waiting n`), the number of held cards (`blocked n`), the finished tasks and a progress bar; one press on a row opens the board screen. Closed boards (done or folded) stay below in the `Closed boards n` fold with the date they closed, and are not deleted. The `Cover` row at the bottom of the group is the switch of Cover, described above. On a phone the group has an `All boards` row and a `Start a new goal` row.
+Press `HighFive` at the top of the group to open the board list, and the + beside it to start a new goal. Under it is one row for each open board. Each row has the board's title, the number of cards waiting for your decision (`waiting n`), the number of held cards (`blocked n`), the finished tasks and a progress bar; one press on a row opens the board screen. Closed boards (done or folded) stay below in the `Closed boards n` fold with the date they closed, and are not deleted. The `Cover` row at the bottom of the group is the switch of Cover, described above. On a phone, Boards opens on the board list first: every open board in a row with its lead terminal and what is next. At its foot, `Boards by hub` opens the boards grouped by hub, where `All boards` brings back the list and `Start a new goal` starts a goal; the list has its own `Start a new goal` at its foot too.
 
 **A new goal** starts when you write the goal and send it to a terminal. That terminal's agent proposes a board, and the board is made when you approve it in the Inbox. The terminal that proposed the board is its first leading terminal.
 
-For boards to appear, the hub needs an open local KB node whose vault has `projects/<project>/boards/<board>/board.md`. Boards of a borrowed KB do not appear.
+For boards to appear, the hub needs an open document folder (a local KB) whose vault has `projects/<project>/boards/<board>/board.md`. The document folder is in `Settings › Basic features › Documents`; if there is none yet, you are asked once when you first make a board. Boards of a borrowed KB do not appear.
 
 ### The board list
 
 The `Boards` screen shows every open board in a row. The columns are `Board` (the title), `Lead · now` (the leading terminal and what it is doing now), `Next` (what comes next, in one line), `Decide`, `Blocked` and `Progress`. Boards that no terminal leads (`no lead`) or whose leading terminal is not connected (`not connected`) come first, because nothing goes on there until you pick one. A row opens its board; closed boards are in the fold below, and `Start a new goal` is at the foot. On a narrow screen each board is a card of its own.
 
-**The blocked count is the real blocks only.** The blocked count in the sidebar and the list, and `Blocked` at the top of a board, count the cards that a person or something outside has to free. A card that only waits for the cards before it to finish is not held but waiting its turn, and is counted apart as `In turn` at the top of the board.
+**The blocked count is the real blocks only.** The blocked count in the Boards panel and the list, and `Blocked` at the top of a board, count the cards that a person or something outside has to free. A card that only waits for the cards before it to finish is not held but waiting its turn, and is counted apart as `In turn` at the top of the board.
 
 ### The board screen
 
 The first line at the top has the title and the numbers, `New card` and `Close the board`. The numbers are `Decide` (cards waiting for your decision), `Blocked` (cards a person or something outside has to free), `In turn` (cards waiting their turn behind cards before them), `From handoffs` (blocks read from handoffs, only when there are some) and `Tasks` (finished / all). The goal's `Problem`, `Scope` and `Done when` unfold with ▸. The second line is the leading terminal (`Lead`; see "The terminal that leads a board" below).
 
-Below are seven columns.
+The screen has two tabs, `Flow` and `Board`. A board opens on `Flow`, and after that on the tab you last used on it. The Report, Map, Plan and old Flow tabs are gone: what they showed is now in the two tabs and in the split window, and a board remembered on one of them opens on `Flow`.
+
+### The Flow tab
+
+**The head sentence** says how many lanes are left to the goal, how many cards are being done, and how many wait on you. A board without lanes says only the last two.
+
+**Your turn** lists, one card each, what waits on you: a decision, a block only you can free, a task written as yours, an order waiting for you to start it, and a mock you have not looked at yet. Each card says what it is in plain words and, after `Frees:`, what goes on once you deal with it. Press it and the right place opens: a decision or a block opens the card's drawer, an order waiting to start opens the split window, and a mock opens its viewer. The number in the head is the number of cards in this list. A block on no card is not counted.
+
+**The flow to the goal** has one band for each lane, with its name and one sentence. From left to right the columns are `Done`, `Now`, `Next`, `Then` and `Goal`. Done shows the latest finished card of each lane and `n done before`; Now holds what is in progress, what waits on you and what can start now; Next holds what waits for the cards in Now, and Then what comes after; anything further is folded into `n more after`. Each card says what it does in plain words and its state: `In progress`, `Your turn`, `Ready to start`, or `Waits on` and the card it waits for. Cards that wait on each other in a loop say so.
+
+**A line is drawn only where an open card holds another open card**, and it always runs to the right. A solid line is an order written on the board; a dashed line to the goal means nobody has decided yet whether the goal needs that lane. Freed blocks, where a card came from and related cards are not drawn; you read them when you choose the card.
+
+**Choose a card** and only the cards before and after it stay clear; the rest fade. Under the flow, the card's words appear: `Why`, `What changes`, `Hands on`, `It takes` (the cards it waits for, freed ones marked, and where it came from) and `Related`, and `Open card` opens its drawer. On the keyboard, ← and → move to the card it waits on and the card it holds, and ↑ and ↓ to the previous and next card. A card with no plain words shows `No description yet` beside its original title; nothing is made up for it.
+
+**Mocks** come under the flow when the board has any (see "Mocks and pins" below). **Orders not tied to the goal** lists the orders that belong to no lane, each with its name and one line. A draft order or an order that can start now has `Split`; an order the board names that has no file yet says `Not written yet`; the others say how many of their tasks are done.
+
+**History** shows, day by day, the cards finished and the decisions you made, four days at first and more with `More`. A day's `n notes` opens that day's flow log lines. At the very bottom, `Every note by day` unfolds the whole flow log with its filters: what came from talk, research, terminals and workers, the repo, decisions, orders, the KB and artifacts. A line that became a card opens that card; `To a card` on a line that did not opens a new card with the line's words filled in.
+
+On a phone, Your turn comes first (three cards, then `+n`), and under it each lane runs from top to bottom as Now, Next and Then. The order and the `Waits on` words take the place of the lines.
+
+**Where the plain words come from.** An order, its tasks and a card can each have a short title and four lines in plain words: what it does, why, what changes when it is done, and what it hands on to the next work. Agents write them when they make an order or a card; when one is missing, the tool's answer names it in one line and nothing is held up. A board names its lanes in `board.md`, and an order says which lane it belongs to. Whether the goal needs an order (`needed`, `not needed`, or not decided) is for you alone to set: the hub refuses it from any agent, the leading terminal too. The screen has no button for it yet; use `hubctl board goal-need <order> --to needed|not_needed|undecided`.
+
+### The Board tab
+
+The Board tab is where you sort the cards. On this tab the head also has the three lists' chips, `Waiting on your decision n`, `Waiting for Publish n` and `In progress n`: each opens its list under the head (the decisions with the recommended option, the draft orders waiting for Publish with their task counts, and the running cards with who works on them, where, since when and their last line), and folds it again. A list shows three rows and then `See all`.
+
+Below are five columns.
 
 | Column | What stands in it |
 |---|---|
-| `Research` | Cards still being looked into |
+| `Research` | Cards still being looked into, and mock cards |
 | `Waiting on you` | Decision cards waiting for your decision |
-| `Decided` | Decisions that have an answer |
-| `Mock` | Mock cards |
-| `Order` | Orders and tasks not started yet |
+| `Decided` | Decisions that have an answer, and orders not started yet |
 | `Running · checking` | Tasks in progress or under review |
-| `Done` | Finished orders and tasks — only orders and tasks come to this column |
+| `Done` | Finished orders, tasks and fix cards. It starts folded as a narrow band; press it to unfold |
 
-An order card shows its tasks inside it, and research and mock cards absorbed into an order go inside that order card as folded evidence. Cards that ended without going into an order stay under the columns in `Cards ended outside an order`, in four groups: `decided` (to a decision record), `knowledge` (to the KB or an artifact), `folded` (dropped, with the reason) and `passed on` (to another board or project). Ended cards are not deleted either, so the same research is not done again.
+The files still keep their seven states; only the screen groups them into five. An order is one card that holds its tasks: it shows `tasks done/all` and a bar, and `Tasks` unfolds a row for each task. Each column shows five cards and then `n more`; an unfolded column folds again with `Show fewer`. When the card you choose is past the fifth, its column unfolds by itself. No column grows past the screen. On a phone one column is a screen wide: swipe sideways, or press one of the five buttons at the top to go straight to a column.
+
+Research and mock cards absorbed into an order go inside that order card as folded evidence. Cards that ended without going into an order stay under the columns in `Cards ended outside an order`, in four groups: `decided` (to a decision record), `knowledge` (to the KB or an artifact), `folded` (dropped, with the reason) and `passed on` (to another board or project). Ended cards are not deleted either, so the same research is not done again. Under them, the `Flow` ribbon shows the flow log in time order: blue dots became cards, green ones were decided.
 
 **A block is separate from the column.** The face of a held card shows why, as a mark and one line, and there are six reasons: `prior card`, `decision on hold`, `subscription limit`, `outside integration`, `a person's task` and `conflict review`. A card waiting on cards before it names the first of them by its title, `after <title>`, or `after <title> and n more` when there are several, so you can see what has to finish without looking up card numbers. Under it, the **`frees when`** line says what frees the card, in the words it was written with: the block's condition, or the order task's `unblocked_by` (for example "when task-01 is merged"). It is labelled so it does not read as the reason.
 
-The screen's tabs are `Board`, `Map`, `Flow`, `Plan` and `Report`.
-
-- **Flow** shows the board's flow log day by day in time order: what came from talk, research, terminals and workers, the repo (PRs, merges), decisions, orders, the KB and artifacts. A line that became a card opens that card when pressed; `To a card` on a line that did not opens a new card with the line's words filled in. Filters at the top narrow it to lines that became cards, lines that did not, or one source. The flow ribbon under the Board tab shows the same log: blue dots became cards, green ones were decided.
-- **Plan** shows the board's orders as a proposal: for each task the days it may take and on what basis (the finished tasks of the same layer; with fewer than three, every finished task, and it says the range is wide), the order the tasks go in by `depends_on`, the work trees that could run side by side (four at most), the accounts to use, least used first, the cards bound to each order, and the next orders the board names that have no file yet. Plan writes nothing and makes no work tree. The leading terminal may write an order file as `status: draft`; when you press that order's `Publish` and confirm, its status goes from `draft` to `planned` (one line, one commit). Publishing also folds the open research, fact, mock, spec and fix cards bound to that order into it as its folded evidence (nothing is deleted), and records Plan's estimate on the order's card: each card is one more commit, and the confirm tells you beforehand which cards fold in and that the estimate is recorded. Decision cards are not folded. Once the order is done, Plan's `Estimate` column shows the estimate recorded at publishing beside the days it took (from the order's date to the day its last task was done). Handing its tasks to workers is a separate step after that: `Ask the driving terminal to split` on a published order sends the leading terminal a message to propose the work split, and you run the split.
-- **Report** is a report you can read without asking: the numbers in `Now on this board`, what waits for your decision, each held card with why it is held and what frees it, and the blocks written in handoffs that point at no card.
-
 A closed board opens the same way, and its top says when and how it closed. When another hub writes the board, its name shows at the top, and a write from here is refused.
+
+### The split window: starting an order
+
+The split window shows one order's remaining tasks before you start it. Open it with `Split` on an order under Orders not tied to the goal, with an order waiting to start in Your turn, or with `Publish` in the Waiting for Publish list. There is no standing plan table any more.
+
+- **On the left** are the rounds from left to right: what goes first, and what can go side by side. Each task says what it does, who does it (`Worker n`, or ◆ `You` for a task of yours) and the days it may take. A task that waits on another order says so and is not put in a round. Finished tasks are not counted.
+- **On the right** are the estimate for all the tasks and what it is based on (the finished tasks of the same layer; with fewer than three, every finished task, and then it says the range is wide), how many run at once and how many work trees that takes, and the accounts to hand them to, with each account's 5-hour usage. You pick the account; the first pick is a suggestion, the least used one. Work trees are made only after you press `Start`, and only what passed its tests is merged.
+- **`Start`** is the one button. For a draft order the window first shows the publish confirmation and the cards that fold into the order; pressing `Start` then publishes it and sends the leading terminal one request to propose the work split, with the account you picked. Publishing turns the order's status from `draft` to `planned` (one line, one commit), folds the open research, fact, mock, spec and fix cards bound to the order into it as folded evidence (nothing is deleted; decision cards are not folded), and records the estimate on the order's card. For an order already published, `Start` only sends the request.
+- When the board has no leading terminal, the window offers a terminal to pick and `Lead` in place of `Start`. When the hub refuses, its reason stays in the window. When the order was published but the request did not go, the window says so and `Send again` sends only the request. `Later` changes nothing. On another hub's board the window only shows.
+
+You run the work split, the worktrees and the merging; the window only asks the leading terminal to propose them.
 
 ### Cards and relation lines
 
 Press a card and its drawer opens beside the board. It has the kind and state, where it was read from (`Read from`), `Now`, the block box (`Why`, `Since`, `Freed when`, `Who can free it`, `Meanwhile`), `Relations` (the cards holding this one, the cards it holds, related cards and their states — every relation, freed ones too), `Chain to done` and `Free first`, the evidence in the order it built up, attachments and comments. An order task's card also shows the task's to-do items (`To do`), how to check it (`How to check`) and its `Layer`.
 
-**The Board tab draws only the lines that still hold.** Point at a card and, a moment later, its lines show; press it to keep them (on a phone, only a press does). They are the cards holding it and the chain before them (fainter from the second link on), the cards it holds, and related cards. Only a holding line carries a word, `holds`; the other kinds are told by their colour and the legend. A relation already freed (`freed`) is not drawn on the Board tab: with many finished cards the freed lines tangled into something hard to read. You find freed relations in the card's `Relations` and on the Map tab.
-
-**The Map tab** draws every relation from left to right in column order (freed ones in grey). A finished order folds into one node and opens only when the chosen card is inside it. Ended cards are in a strip below. On a phone the Map is a list from top to bottom, the waiting chains first.
+**The Board tab draws only the lines that still hold.** Point at a card and, a moment later, its lines show; press it to keep them (on a phone, only a press does). They are the cards holding it and the chain before them (fainter from the second link on), the cards it holds, and related cards. Only a holding line carries a word, `holds`; the other kinds are told by their colour and the legend. A relation already freed (`freed`) is not drawn: you find it in the card's `Relations` and in the card's words on the Flow tab.
 
 ### Writing on a board
 
@@ -114,7 +165,7 @@ From the card drawer and the top of the board you can:
 
 - **Answer a decision.** In a decision card's `Your answer`, pick an option (the one an agent recommends is marked `recommended`), add your own words if you like, and press `Answer`. The answer goes into the file the decision lives in (the board's decision card, or the order's `decisions_needed`), and the card keeps an evidence line with the answer. The hub does not write the decision record (DEC); the project's session takes the answer and writes it. An answered card says in one line who carries it on, and when.
 - **Comment or add evidence.** `Comment`, or `Add evidence` to keep it as evidence. These are appended, so they are not refused when someone changed the card in the meantime.
-- **Move or end a card.** In `Change the card`, `Move to` then `Move`, or `End as` then `End`. Only the columns and ends the card can take are offered. Only an order or task with nothing open before it and no block of its own can go to `Done`; cards such as research and mocks never go to `Done` and end only by one of the ends.
+- **Move or end a card.** In `Change the card`, `Move to` then `Move`, or `End as` then `End`. Only the columns and ends the card can take are offered. Only an order, a task or a fix card with nothing open before it and no block of its own can go to `Done`; when something is left, the hub names it. Cards such as research and mocks never go to `Done` and end only by one of the ends.
 - **Make a card.** `New card` at the top: choose `Kind`, `Column`, `Title`, `First evidence` and `Relation`, then `Make the card`.
 - **Close the board.** `Close the board`, then `Close as done` or `Fold the board` (a fold needs a reason). Closing as done is refused while cards are open, and those cards are named. A closed board is read only.
 
@@ -122,9 +173,19 @@ A card read from an order or a decision record keeps its state in that file, so 
 
 Only the board's home hub (`home` in `board.md`) writes it. Each change is one file in one commit, by `<person>@<hub>`. The hub only commits; pushing to the remote repository is done by the session's handoff.
 
-### Mock pins
+### Mocks and pins
 
-When a card has an artifact version attached, `Pins n` opens that version. Move between versions, put a pin on a spot with `Place a pin` or on the whole version with `Pin on the whole version`, and answer in each pin's thread with `Reply`. `To a fix card` makes a card to fix what the pin says, and the pin's thread keeps a link to that card. Pins stick to the mock's content, so they stay in place when you change the width (1280, 768, 390) or scroll. Only the person who put a pin may edit or delete it; anyone may `Close the pin` or `Reopen` it. Closed pins are faded and folded under `Closed pins n`.
+**The mock list** on the Flow tab shows the board's mocks with a preview, the title, the version and the state, four at first and the rest with `See all`. Its head counts each state. The states are `To see` (not opened yet), `Commented`, `Seen` (opened, with no comment and not accepted) and `Accepted`, and they stand in that order. To see is also one line in Your turn, counted once; Seen leaves Your turn and stays in the list. A board with no mocks has no list.
+
+**Mocks join their card by themselves.** When an agent publishes a mock and names the board and the card, that version is attached to the card, and its next versions follow without naming it again. When the agent names no card, the tool says so in one line and the mock is still published. Mocks on no card gather under `n mocks are not on a card`, only those of the board's project; `Pick a card` lets you pick the mock by its preview and the card by its plain title, then `Put it on this card`. Mocks whose project is not known show only inside `See all`.
+
+**The viewer.** Press a mock and it opens with its pins beside it; a pin and its thread point at each other. Pick the version and the width (1280, 768, 390) at the top. `Place a pin` and then a spot puts a pin there, and `Pin on the whole version` puts one on the whole version. Pins stick to the mock's content, so they stay in place when you change the width or scroll. A version you open while it is To see becomes Seen.
+
+**Send your comments at once.** A new pin, an edit and a reply wait as `not sent yet`, and you may still change or delete them. `Send n comments` sends them together to the terminal that made the mock, or to the board's leading terminal when that one is closed; with neither, they stay on the board. One line says where they went. A pin with unsent comments asks you to send them before you close it. Pins put before this change count as sent. Pins put from an older app without the send button show at once, as before, and go to no terminal.
+
+**`Accept`** is yours alone; the hub refuses it from an agent. When a new version comes after you accepted, the mock is To see again, and the accepted version stays in the record.
+
+`Reply` answers in a pin's thread, and `To a fix card` makes a card to fix what the pin says; the thread keeps a link to that card. Only the person who put a pin may edit or delete it; anyone may `Close the pin` or `Reopen` it. Closed pins are faded and folded under `Closed pins n`. From the card drawer, `Pins n` beside an attached version opens the same viewer. On a phone the list has one mock a row and the viewer fills the screen. Comparing a version side by side with the one before, and placing a pin by a long press on a phone, are not there yet.
 
 ### The terminal that leads a board
 
@@ -133,11 +194,11 @@ When a card has an artifact version attached, `Pins n` opens that version. Move 
 The hub decides what the leading terminal may and may not do.
 
 - When the leading terminal's agent makes a card, raises a decision card, moves a card, adds a block or a relation, or ends a card as knowledge, it is written on the board at once, by `highfive`. When an agent in another terminal asks for the same, it waits for your approval in the Inbox. Any agent may add evidence and comments without approval.
-- Answering a decision, merging decisions, folding or passing on a card, publishing an order, changing a task's status, running the work split, merging, closing the board, switching to another account of the same agent, deploying and picking the leading terminal are yours, and the hub refuses them whoever asks. When the leading terminal asked, the hub raises one decision card "… — for the person" ("… — 사람이 할 일" when the hub's language is Korean) in `Waiting on you`, and raises none while the same card is open. Answering a decision raises no card: that decision card is waiting on you already. When an agent in another terminal asked, nothing is written.
+- Answering a decision, merging decisions, folding or passing on a card, publishing an order, changing a task's status, running the work split, merging, closing the board, switching to another account of the same agent, deploying and picking the leading terminal are yours, and the hub refuses them whoever asks. Publishing an order alone is also done by Cover when it is on and every condition above is met (a publication the leading terminal asks for is still refused then). When the leading terminal asked, the hub raises one decision card "… — for the person" ("… — 사람이 할 일" when the hub's language is Korean) in `Waiting on you`, and raises none while the same card is open. Answering a decision raises no card: that decision card is waiting on you already. When an agent in another terminal asked, nothing is written.
 - When a decision card you did not make (one the leading terminal raised, a proposal you approved, or a "for the person" card the hub raised) comes to `Waiting on you`, you get one Inbox notice and a phone push for that card, once. When you answer it, or the card ends or leaves the column, the notice closes. Decisions read from an order are not told: the session running the order asks them.
 - When the leading terminal's account reaches its usage limit, the hub puts a `subscription limit` block on the card the terminal was leading (on a card read from an order, an evidence line instead) and raises a decision card asking whether to hand the work to another agent, once a board. When the limit frees, the block goes. When you have turned on `Hand over to another agent` in the accounts settings, the hub hands the work to another agent with a handoff instead: the cards get an evidence line saying where the work went rather than a block, and the board's leading terminal becomes the session that took it over. The hub never switches to another account of the same agent by itself.
 
-**What you write reaches the leading terminal.** When you answer a decision, comment, move a card or publish an order, the hub puts one line in the leading terminal's hub mailbox. The card shows that line's state: `Sent to <terminal> · not seen yet`, `Seen by <terminal> HH:MM`, or `Sent to <terminal> · not connected`. "Seen" means the terminal's agent took the line from its mailbox, not that a person looked at the terminal. If the line is not seen within 10 minutes, or the leading terminal is not connected, or the board has none, you get one Inbox notice and a phone push; if it is seen later, that notice closes. A new card and a pin are not sent: the leading terminal sees them at its next read of the board.
+**What you write reaches the leading terminal.** When you answer a decision, comment, move a card or publish an order, the hub puts one line in the leading terminal's hub mailbox. The card shows that line's state: `Sent to <terminal> · not seen yet`, `Seen by <terminal> HH:MM`, or `Sent to <terminal> · not connected`. "Seen" means the terminal's agent took the line from its mailbox, not that a person looked at the terminal. If the line is not seen within 10 minutes, or the leading terminal is not connected, or the board has none, you get one Inbox notice and a phone push; if it is seen later, that notice closes. A new card is not sent: the leading terminal sees it at its next read of the board. Pins go only when you press `Send n comments`.
 
 ### The terminal under the board
 
@@ -147,26 +208,34 @@ On a phone (720 wide or less) there is one terminal chip under the board; press 
 
 ### Boards beside a terminal
 
-A terminal's head has a chip, `decide n`, while cards wait for your decision. On a desktop the chip opens and closes a drawer on the terminal's right. The drawer does not compete with split panes for room. On a phone the same chip opens a sheet from the bottom. The drawer shows, for each board, the cards waiting for your decision and the first few blocks; press one to open that card on the board screen. The hub does not yet say which boards each terminal read, so the drawer shows all open boards.
+A terminal's head has a `Board` button; while cards wait on you it reads `Board · Your turn n`. On a desktop it opens and closes a drawer on the terminal's right, which does not compete with split panes for room. The drawer shows one board, so you can follow it while you work without going to the board screen, and it shows no card numbers. From the top:
+
+- **The head**: the board's name and a picker for the other boards, a `Lead` mark when this terminal leads it, `Flow` to open the board screen, and `Close`. The board this terminal leads comes first. In a tab split into panes, the drawer follows the board of the pane you pressed last, and picking a board changes only what the drawer shows.
+- **Your turn**: the first decision is answered right there, with its options and `Answer`; this writes the same record as answering in the card's drawer. The rest follow two lines at a time with `n more`. Orders waiting for you to start them, and mocks to see, stand here too; press one to open it on the board screen.
+- **This terminal's work**: the cards whose order or card names this terminal as the one doing them, each with its state and, after `then:`, what follows when it is done. Nothing is guessed from who leads; with none, it says `No work assigned here.`
+- **To the goal**: one line for each lane, what is now and what is next. Press it to see what comes after that.
+- **Other boards**: one line each, with how many wait on you.
+
+A board of another Mac that is not connected shows when it was last read, and only shows: it has no `Answer`. On a phone, `Boards` in the strip under a terminal's top bar opens the same contents in a sheet from the bottom.
 
 ### Where a board comes from
 
 A board's truth is files in the vault; the hub reads them and indexes them in quilt.db. The screens and agents read the index, and when a file changes, the next read reads again only what changed. The hub looks at the files on every read, after each write, and every 2 minutes when nobody asks.
 
-- **The board folder** `projects/<project>/boards/<board>/`: the goal card `board.md` (with the leading terminal `lead` and the home hub `home`), one file per card in `cards/<id>.md`, and a flow log per day in `flow/<date>.jsonl`. A flow log has one event per line, its words in `text`. A line with no `text` is not shown as an empty entry: it is reported as a line that could not be read.
-- **Cards read from orders**: from the `_order.yaml` of the orders `board.md` lists (or that a card points at), each entry of `decisions_needed` becomes a decision card (decided when it has an answer), and each task a task card. A task's status decides its column, `depends_on` becomes a relation, and something outside the order, such as another order's PR, shows as a `prior card` block. The task's `summary`, `what`, `verify`, `layer`, `hold` (why it waits) and `unblocked_by` (what frees it) show on its card too.
+- **The board folder** `projects/<project>/boards/<board>/`: the goal card `board.md` (with the leading terminal `lead`, the home hub `home` and the lanes `lanes`), one file per card in `cards/<id>.md`, and a flow log per day in `flow/<date>.jsonl`. A flow log has one event per line, its words in `text`. A line with no `text` is not shown as an empty entry: it is reported as a line that could not be read.
+- **Cards read from orders**: from the `_order.yaml` of the orders `board.md` lists (or that a card points at), each entry of `decisions_needed` becomes a decision card (decided when it has an answer), and each task a task card. A task's status decides its column, `depends_on` becomes a relation, and something outside the order, such as another order's PR, shows as a `prior card` block. The task's `summary`, `what`, `verify`, `layer`, `hold` (why it waits) and `unblocked_by` (what frees it) show on its card too. An order may also have `plain` (the plain words), `lane` and `goal_need`, and a task `plain` and `owner` (who does it; `person` or `사람` marks your own task).
 - **Decision records**: the decision notes the board and its cards name become decided cards. A superseded decision stays as `superseded` and is linked to the new one.
 - **Handoffs**: in the project's latest handoff, the blocker of each in-progress item becomes a block. If the item names a card or an order's task, the block goes on that card; otherwise it is a block of the whole board (`From handoffs`). When the item leaves the handoff, the block goes too.
 
-A read card's state lives only in its original file. Even when the vault has a card file for the same card, the state follows the order or decision record, and the card file adds only evidence and comments. You may edit the vault files directly in an editor; the hub follows them on the next read. If some file or line cannot be read, the board opens with the rest and shows `n files could not be read`. Files under the KB node's `kb.never` are shown on no screen and to no agent.
+A read card's state lives only in its original file. Even when the vault has a card file for the same card, the state follows the order or decision record, and the card file adds only evidence and comments. You may edit the vault files directly in an editor; the hub follows them on the next read. If some file or line cannot be read, the board opens with the rest and shows `n files could not be read`. A board, order or card written before lanes and plain words opens as it is, with those parts empty. Files under the KB node's `kb.never` are shown on no screen and to no agent.
 
 ### How agents read and write a board
 
-On a hub with an open KB node, agents read boards with the `hub_board_read` tool. The default is a short summary. The first read gives only the numbers, the cards waiting for your decision and the held cards; after that, each read gives only the cards that changed since the last, one line each, and a single line when nothing changed. In the numbers line, `blocked N (in turn T)`, N is every held card and T those of them waiting their turn. A held card's line names the cards it waits on by title and adds `frees when:` with what frees it. To read one card whole (with its relations, its chain and what to free first) an agent gives `card`; for the whole board, `full`. So after a session is cleared, one summary is enough for the agent to recover the board's decisions and blocks.
+On a hub with an open document folder (KB), agents read boards with the `hub_board_read` tool. The default is a short summary. The first read gives only the numbers, what waits on you, and the held cards; after that, each read gives only the cards that changed since the last, one line each, and a single line when nothing changed. In the numbers line, `blocked N (in turn T)`, N is every held card and T those of them waiting their turn. A held card's line names the cards it waits on by title and adds `frees when:` with what frees it. To read one card whole (with its relations, its chain and what to free first) an agent gives `card`; for the whole board, `full`. So after a session is cleared, one summary is enough for the agent to recover the board's decisions and blocks.
 
-Agents add evidence or comments to a card with `hub_board_note`, and ask for a card, a decision card, a move, a block, a relation, an end as knowledge or a new board with `hub_board_propose`. What is written at once and what waits for your approval is as in "The terminal that leads a board" above. A new board always waits for your approval, even when the leading terminal asks.
+Agents add evidence or comments to a card with `hub_board_note`, and ask for a card, a decision card, a move, a block, a relation, an end as knowledge, a change of plain words or of an order's lane, or a new board with `hub_board_propose`. What is written at once and what waits for your approval is as in "The terminal that leads a board" above. A new board always waits for your approval, even when the leading terminal asks. An agent attaches a mock to a card by giving the board and the card to `hub_artifact_publish`.
 
-You see the same in a terminal: `hubctl board ls` lists the boards with their numbers, `hubctl board read [<board>]` gives the summary, `--card <id>` one card, and `--full` the whole board. `hubctl board decide|comment|move|new|end|close|pin|absorb` does what the screen's writes do. Reading boards takes the same permission as reading sessions; another connected hub cannot read or write this hub's boards yet.
+You see the same in a terminal: `hubctl board ls` lists the boards with their numbers, `hubctl board read [<board>]` gives the summary, `--card <id>` one card, and `--full` the whole board. `hubctl board decide|comment|move|new|end|close|pin|absorb|goal-need|lane|plain|mock` does what the screen's writes do, and `hubctl board mocks` lists a board's mocks. Reading boards takes the same permission as reading sessions; another connected hub cannot read or write this hub's boards yet.
 
 ## Jobs: running work on a schedule
 
@@ -184,8 +253,8 @@ When nobody answers an Inbox proposal to carry a terminal whose conversation is 
 Regardless of HighFive, the hub does two things by itself for every agent session the hub started. Change the thresholds in `<appliqué> settings › Sessions` (on the Continuity page).
 
 - **Renewal.** When an idle session's context goes over 70%, the hub has it write a handoff, and restarts the session as a new conversation that reads that handoff and carries on. The session's row on the Overview is marked `renewed` or `writing handoff`.
-- **Limit pause.** When the 5-hour usage window reaches 90% or the weekly window reaches 95%, the hub sends no turns a person did not send (jobs, a flow's agent steps, HighFive's judging, renewal) until the window opens again. Messages you send are not paused. While paused, the Overview has one line: `automatic turns paused until …`. How full the windows are and when they reset is shown in Account limits under `<appliqué> settings › Account limits` and in the number at the bottom of the sidebar.
+- **Limit pause.** When the 5-hour usage window reaches 90% or the weekly window reaches 95%, the hub sends no turns a person did not send (jobs, a flow's agent steps, HighFive's judging, renewal) until the window opens again. Messages you send are not paused. While paused, the Overview has one line: `automatic turns paused until …`. How full the windows are and when they reset is shown in Account limits under `<appliqué> settings › Account limits` and in the number at the bottom of the panel.
 
 ## The helper model
 
-In `<appliqué> settings › Helper model` (on the Accounts and models page; also opened by `Models and Helper Model…` on the LM Studio row in the sidebar), choose the model that writes drafts (flow drafts, HighFive guidance, Explain). It is one of a local model on the hub's machine (LM Studio, Ollama), a model on your team's SGLang server whose address you wrote down, a model from your account, or none. Write the address in Model servers in the same section. The helper model decides nothing, and it is not HighFive's judge. What you send to a local model stays on that machine, what you send to an SGLang model goes to that server, and an account's model sends it out.
+In `<appliqué> settings › Helper model` (on the Accounts and models page; also opened by `Models and Helper Model…` on the LM Studio row in the Terminals panel), choose the model that writes drafts (flow drafts, HighFive guidance, Explain). It is one of a local model on the hub's machine (LM Studio, Ollama), a model on your team's SGLang server whose address you wrote down, a model from your account, or none. Write the address in Model servers in the same section. The helper model decides nothing, and it is not HighFive's judge. What you send to a local model stays on that machine, what you send to an SGLang model goes to that server, and an account's model sends it out.

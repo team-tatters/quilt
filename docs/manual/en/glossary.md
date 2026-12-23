@@ -9,8 +9,11 @@ Quilt gathers the places where agents work (nodes) under one hub on each device,
 
 | Term | Meaning |
 |---|---|
-| hub | The background service on a device, together with its nodes and its default agent. It starts agent sessions, hands off work, keeps records, and connects to other hubs. One runs on each device, and several on one machine also work |
-| node | A place where an agent works apart from everything else: a folder on this machine, a container, a virtual machine, another machine, a folder of documents, or a read-only server. On screen, the group of nodes is Nodes |
+| hub | The background service on a device, together with its nodes and its default agent. It starts agent sessions, hands off work, keeps records, and connects to other hubs. On screen each hub is a row in the Hubs panel, and its nodes and default agent are grouped by hub in the Nodes and Agents panels. One runs on each device, and several on one machine also work |
+| node | A computer the hub runs commands on or watches. It is described by place, connection and permission. On screen, the list of nodes is Nodes |
+| computer | A row of the node list. `This computer` is one per hub and cannot be deleted; another computer shows `connected` or `not connected` |
+| place · connection · permission | The three words for a computer: where it is, how the hub reaches it, and how far an agent may go there |
+| places to run | Where an agent works apart from everything else inside a computer: a folder, a container, a virtual machine |
 | default agent | The hub's own session rather than a node's (`claude.main`, `codex.main`, `antigravity.main`). It is always up and receives work, and starts on the first message. On screen it shows by a name such as `claude-1` |
 | session | An agent session (Claude Code · Codex · Antigravity run by the hub), a shell session (a turn is a command and the output is the answer), or a conversation a person uses in a terminal |
 | console | The app for seeing and working the hub. The Mac · Linux app, the phone app and the browser have the same screens |
@@ -30,12 +33,13 @@ Quilt gathers the places where agents work (nodes) under one hub on each device,
 | New hub mail | The hub typing one line into an idle terminal to let it know there is mail in its mailbox (the mail nudge) |
 | collection | A collection of documents in Documents. Either a folder you point at or files you upload |
 | Helper model | The model that drafts flows, HighFive guidance and Explain. It decides nothing |
-| Model server node | A node that holds one LM Studio, Ollama or SGLang server. Agent nodes and default agents work with its models instead of an account ([Local models](local-models.md)) |
+| Model servers | The addresses of models. The LM Studio, Ollama and SGLang found on this computer and the OpenAI-compatible addresses you added are in one list in `Settings › Agents and models › Model servers`. They are not nodes ([Local models](local-models.md)) |
+| Basic features | Documents and artifacts. Where boards, mock-ups and search keep their files; they are not nodes. `Settings › Basic features` |
 | Skills and plugins | The plugins · marketplaces · skills agents have installed. Only a person applies changes; agents only propose |
 | connection code | A one-time code that connects a device or a hub. It can be used only once, within 10 minutes |
 | connection card | The card that shows a connected hub and the permissions in each direction. It is in `<appliqué> settings › Incoming: connected here` |
 | Full trust, both ways | A hub connection where each side opens the other's screens and terminals, and work sent runs at once |
 | Send work, ask first | A hub connection where each side only passes work, and that work waits until the other side lets it in |
-| Read-only | A Linux server that only sends its own environment. The hub opens nothing on it |
+| View only | A permission: only its state and lists come, and no command or terminal opens. A server that connects from its side can have it |
 | hubctl | The command for working the hub from a terminal |
 | `~/.quilt` | The hub's home folder, holding the settings, tokens and records the hub uses |

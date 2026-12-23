@@ -24,11 +24,11 @@ The chosen chip is not remembered. When you go to another screen and come back, 
 
 The hub marks every Inbox row as one of two things: something that **waits** for you (an approval, a question, a request to connect, work to let in, a file someone else sent) or a **notice** you only need to read (the update notice, a token or connection notice, the notice that storage moved, a file placed at once from your own machine, the answer to a question you sent, and events such as a node that failed to wake). For you shows them as two groups, **Waiting** and **Notices**.
 
-- There is one number for what waits. It is the number beside Inbox in the sidebar, and the Inbox tab, Needs you on the Overview, the Waiting group, the badge on the phone's Inbox tab and another hub's row in the sidebar all say the same. The hub counts it, so every device shows the same number.
-- Work between sessions is not counted. The count of open work is separate, as `open handoffs` on the Overview; pressing it opens the Inbox on Agents.
+- There is one number for what waits. It is the number on Inbox in the rail, and the Inbox tab, Needs you on the Summary, the Waiting group, the Inbox icon on the phone's top bar and another hub's group in the Inbox panel all say the same. The hub counts it, so every device shows the same number.
+- Work between sessions is not counted. The count of open work is separate, as `open handoffs` on the Summary; pressing it opens the Inbox on Agents.
 - A notice row has no `Approve` or `Deny`. `Seen` only marks it read and changes no number.
 - An update notice with something you must do (`must`) left stands at the top of Notices in bold, with a `must do` pill. It is still not counted among what waits.
-- The Overview has one filled main button. Notices are one quiet line under Needs you.
+- The Summary has one filled main button. Notices are one quiet line under Needs you.
 - On the phone, a band over screens other than Home shows the one next thing to do. It hides while you have that item open.
 - In a terminal `hubctl inbox`, and for an agent the `hub_inbox_summary` tool, give the same number, with the few that have waited longest and the number of notices.
 
@@ -91,7 +91,7 @@ When there are connected hubs, a hub picker appears next to the Inbox title: `ev
 
 ## Sending: Send…
 
-`Send…` at the top sends a message or question to a session straight from the Inbox. `Hand off work` on the Overview opens the same panel. The list has this hub's sessions and the sessions of connected hubs, grouped by hub.
+`Send…` at the top sends a message or question to a session straight from the Inbox. `Hand off work` on the Summary opens the same panel. The list has this hub's sessions and the sessions of connected hubs, grouped by hub.
 
 At first the list shows only the rows you can use now: default agents, node sessions, terminals that are attached or briefly away, connected hubs' open terminals, a hub's person, the three targets this device sent to last (even when they are not open now), and the row you chose. The rest (terminals closed days ago, say) are folded into one row at the end of each hub's group, `Not open now (n)`, which opens that group when pressed. Typing in the search box finds in every row, folded ones included. The targets sent to last are remembered on this device only. The phone's Send sheet and a held request's `Let in to` and `Hand to a terminal` pickers are the same list.
 

@@ -5,7 +5,7 @@ description: 连不上中枢、默认代理无法启动、手机收不到通知�
 
 # 故障排除与常见问题
 
-首先要看的地方有两个。侧边栏底部的问号（**Guide**）显示当前查看的中枢中哪些可用、缺少什么，以及在哪里修复。**This device › Setup** 会用 `needs attention` 加一行原因，指出开始使用前四个环节中需要处理的地方。下面是常见的情况及处理办法。
+首先要看的地方有两个。图标栏最下方的问号（**Guide**）显示当前查看的中枢中哪些可用、缺少什么，以及在哪里修复。**This device › Setup** 会用 `needs attention` 加一行原因，指出开始使用前四个环节中需要处理的地方。下面是常见的情况及处理办法。
 
 ## 连不上中枢
 
@@ -24,7 +24,7 @@ description: 连不上中枢、默认代理无法启动、手机收不到通知�
 ## 默认代理无法启动
 
 - **“not started yet — the first message starts it”** 不是错误。发送第一条消息它就会启动。
-- 如果那台机器上没有该代理，Overview 上会出现一张卡片。用 `copy the install command` 安装后点击 `restart`。若想让其他代理担任默认代理，在 `<中枢> settings › Default agent` 中选择后点击 `save and restart the hub`。
+- 如果那台机器上没有该代理，Summary 上会出现一张卡片。用 `copy the install command` 安装后点击 `restart`。若想让其他代理担任默认代理，在 `<中枢> settings › Default agent` 中选择后点击 `save and restart the hub`。
 - 如果登录已过期，在终端中重新登录（`claude auth login`、`codex login`、`agy`）。`<中枢> settings › Default agent` 中的 `check again` 会重新读取状态。
 - 用 nvm、asdf、Homebrew 安装的代理，中枢也会从登录 shell 的 PATH 中查找。仍然找不到时，在 Default agent 的 Advanced › command 中填写路径。
 

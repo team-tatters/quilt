@@ -5,7 +5,7 @@ description: Qué mirar cuando no llegas al hub, cuando el agente predeterminado
 
 # Solución de problemas y preguntas frecuentes
 
-Hay dos lugares que mirar primero. El signo de interrogación (**Guide**), al pie de la barra lateral, muestra qué funciona y qué falta en el hub que estás viendo, y dónde arreglarlo. **This device › Setup** te avisa, con `needs attention` y una línea de motivo, de cuál de las cuatro paradas hasta empezar a usarlo necesita un ajuste. A continuación están los casos frecuentes y cómo resolverlos.
+Hay dos lugares que mirar primero. El signo de interrogación (**Guide**), al pie de la barra de iconos, muestra qué funciona y qué falta en el hub que estás viendo, y dónde arreglarlo. **This device › Setup** te avisa, con `needs attention` y una línea de motivo, de cuál de las cuatro paradas hasta empezar a usarlo necesita un ajuste. A continuación están los casos frecuentes y cómo resolverlos.
 
 ## No llego al hub
 
@@ -24,7 +24,7 @@ Cuando el hub vuelve a responder, el aviso desaparece solo.
 ## El agente predeterminado no arranca
 
 - **"not started yet — the first message starts it"** no es un error. Arranca cuando envías el primer mensaje.
-- Si el agente no está en esa máquina, aparece una tarjeta en el Overview. Instálalo con `copy the install command` y pulsa `restart`. Para que lo dirija otro agente, elígelo en `<hub> settings › Default agent` y pulsa `save and restart the hub`.
+- Si el agente no está en esa máquina, aparece una tarjeta en el Summary. Instálalo con `copy the install command` y pulsa `restart`. Para que lo dirija otro agente, elígelo en `<hub> settings › Default agent` y pulsa `save and restart the hub`.
 - Si la sesión ha caducado, vuelve a iniciar sesión en la terminal (`claude auth login`, `codex login`, `agy`). `check again`, en `<hub> settings › Default agent`, vuelve a leer el estado.
 - El hub también encuentra los agentes instalados con nvm, asdf o Homebrew en el PATH de la shell de inicio de sesión. Si aun así no lo encuentra, escribe la ruta en Advanced › command de Default agent.
 

@@ -1,21 +1,27 @@
 ---
 title: Local models
-description: Keeping this machine's LM Studio or Ollama, or a team's SGLang server, as a model server node, so agent nodes, default agents and flows work with its models. Loading and unloading models, and the tab that asks one directly.
+description: Putting LM Studio and Ollama on this computer, a team's SGLang server and OpenAI-compatible addresses on the list of model servers, and letting agent nodes, the default agent and flows work with their models. Loading and unloading models, and the tab for asking one directly.
 ---
 
 # Local models
 
-You can use LM Studio or Ollama on the machine the hub runs on, or a team's SGLang server whose address you know, from inside Quilt. Keep one server as a **model server node**, and agent nodes and default agents work with that server's models instead of an account, and a flow's `ask` step asks them. What you send to this machine's models does not leave this machine.
+You can use, inside Quilt, LM Studio or Ollama on the computer the hub runs on, a team's SGLang server you know the address of, and any OpenAI-compatible server. These are not nodes but **addresses of models**, and they are in one list in `Settings › Agents and models › Model servers`. Agent nodes and the default agent work with a server's models instead of an account, and the helper model and a flow's `ask` step can choose them too. What you send to a model on this computer does not leave this computer.
 
-Quilt does not download models. Get them in LM Studio or Ollama first; loading and unloading happen on the model server screen below, only after you have seen the command and allowed it.
+Quilt does not download models. You fetch them in LM Studio or Ollama; loading and unloading is done only from the model server screen below, after you have seen the command and allowed it.
 
-## Adding a model server node
+## The list of model servers
 
-1. Open Add a node with `+` on the sidebar's Nodes line and pick `Model server` in **Find**.
-2. Pick the server in **Choose**. The LM Studio and Ollama the hub found on this machine are listed with their state. For SGLang, write the server's address.
-3. Look over **Changes** and apply.
+`Settings › Agents and models › Model servers` has two groups.
 
-`Add as Model Server…` in the menu of the sidebar's LM Studio app row opens the same place. A model server node has no session and no folder, and is never woken or put to sleep. In the sidebar it shows `model server` instead of a state.
+- **Found on this computer.** The LM Studio, Ollama and SGLang the hub found at their usual places on this computer. If there are none, it says you do not need one. One that is installed but not running is shown so.
+- **Addresses added.** `Add an address` adds an address that answers the way OpenAI does (a team inference server, or a server on another computer). Type the address and a name and press `Check`: the hub really asks that address, shows whether it answers and its list of models, and only after that can you press `Add`. No answer, an untrusted https certificate, a key it asks for, a key it refused, and not being OpenAI-compatible are each their own sentence. A key it needs is kept in the hub's credential store and never shown again.
+
+Each line shows whether it answers (answers · does not answer), how many models it has, and **who uses it** (the default agent, the helper model, an agent on a node, a flow). If a server is off, the line says what its users do then (use the agent's own account, use another provider, or fail until changed). If you try to remove an address something uses, you are told first and asked `Remove it all the same` or `Keep it`. This list does not start a server or load or unload a model.
+
+**From a container.** When a container on a computer's screen looks like a model server, `Add to models` opens this list's add form with its address. It does not add by itself; a person presses `Add` after checking.
+
+A server you set up earlier as a model server node keeps working. Below in this chapter, "model server node" means that.
+
 
 ## Choosing it for an agent node
 
@@ -35,13 +41,13 @@ When the node wakes and the server is off or has no model, the node's sessions d
 
 ## Choosing it for a default agent
 
-The Claude Code and Codex parts of `<appliqué> settings › Default agent` have `where the model runs`. Pick the agent's own account, a model server node or a hub.json provider. A model server node can be picked even while its server is off, and its line shows the state now. A server that is not a node yet is shown off: add it as a model server node in Add a node first.
+In `Settings › Agents and models › Default agent`, the Claude Code and Codex fields have `where the model runs`. Choose one of the agent's own account, a model server, or a hub.json provider. A model server node can be chosen even while its server is off, and its line shows its state now. A server that is not a node yet appears as an off line.
 
 The hub reads this value when it starts, so after a change restart the hub with `save and restart the hub`. From then on the hub looks for the server every time the default agent starts. When the server is off, the default agent does not start and says why, like `claude.main is not started: …`.
 
 ## The model server screen
 
-Click a model server node in the sidebar to open it.
+This is the screen of a server set up as a model server node.
 
 - **At the top.** The server's state and address, and the agent nodes and flows that use it.
 - **The models.** For each model, whether it is loaded and its context length, and the agents the last check turned on. A loaded model has `Ask` and `Unload…`; one that is not loaded has `Load…`. Beside LM Studio's `Load…` is a context length field; left empty, LM Studio chooses.
@@ -55,7 +61,7 @@ An SGLang node, and a server on another machine, show their state only and have 
 
 ## Asking a model directly
 
-`Ask` on the model server screen, or `Ask <model>…` on the sidebar's LM Studio app row, opens an ask tab in the work area. Write a prompt and send it with `⌘ Enter`; under the answer come the time it took and the tokens, and what the model thought is folded apart under `Thinking`. Switch the model at the top of the tab, and ask the server again with `Refresh`.
+`Ask` on the model server screen, or `Ask <model>…` on the LM Studio app row in the Terminals panel, opens an ask tab in the work area. Write a prompt and send it with `⌘ Enter`; under the answer come the time it took and the tokens, and what the model thought is folded apart under `Thinking`. Switch the model at the top of the tab, and ask the server again with `Refresh`.
 
 The conversation stays only while the tab is open and is saved nowhere. A model that is not loaded is off with `Load it first`; when the server has a model server node, `Load it on its model server…` goes to that screen.
 

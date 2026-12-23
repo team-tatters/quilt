@@ -5,7 +5,7 @@ description: What to check when you cannot reach the hub, the default agent does
 
 # Troubleshooting and common questions
 
-There are two places to look first. The question mark at the bottom of the sidebar (**Guide**) shows what works and what is missing on the hub you are looking at, and where to fix it. **This device › Setup** tells you which of the four stops to first use needs work, with `needs attention` and one line of reason. Below are things you commonly run into and the way through.
+There are two places to look first. The question mark at the foot of the rail (**Guide**) shows what works and what is missing on the hub you are looking at, and where to fix it. **This device › Setup** tells you which of the four stops to first use needs work, with `needs attention` and one line of reason. Below are things you commonly run into and the way through.
 
 ## You cannot reach the hub
 
@@ -24,7 +24,7 @@ When the hub answers again, the notice goes away by itself.
 ## The default agent does not start
 
 - **"not started yet — the first message starts it"** is not an error. Send the first message and it starts.
-- If the agent is not on that machine, a card appears on the Overview. Install it with `copy the install command` and press `restart`. To make another agent the default agent, choose it in `<appliqué> settings › Default agent` and press `save and restart the hub`.
+- If the agent is not on that machine, a card appears on the Summary. Install it with `copy the install command` and press `restart`. To make another agent the default agent, choose it in `<appliqué> settings › Default agent` and press `save and restart the hub`.
 - If the login has expired, log in again in a terminal (`claude auth login`, `codex login`, `agy`). `check again` in `<appliqué> settings › Default agent` reads the state again.
 - The hub also finds agents installed with nvm, asdf or Homebrew on the login shell's PATH. If it still cannot find one, write the path in Default agent's Advanced › command.
 

@@ -24,11 +24,11 @@ El chip elegido no se recuerda. Si vas a otra pantalla y vuelves, estarás de nu
 
 El hub marca cada fila del Inbox como una de dos cosas: algo que te **espera** (una aprobación, una pregunta, una petición de conexión, trabajo por dejar entrar, un archivo que envió otra persona) o un **aviso** que solo hay que leer (el aviso de actualización, un aviso de token o de conexión, el aviso de que el almacenamiento se movió, un archivo colocado al momento desde tu propia máquina, la respuesta a una pregunta que enviaste, y sucesos como un nodo que no pudo despertar). For you los muestra en dos grupos, **Waiting** y **Notices**.
 
-- Hay un solo número para lo que espera. Es el número junto a Inbox en la barra lateral, y la pestaña Inbox, Needs you en el Overview, el grupo Waiting, la insignia de la pestaña Inbox del teléfono y la fila de otro hub en la barra lateral dicen lo mismo. Lo cuenta el hub, así que todos los dispositivos muestran el mismo número.
-- Lo que se pasaron las sesiones no se cuenta. El número de trabajos abiertos está aparte, en `open handoffs` del Overview, y al pulsarlo el Inbox se abre en Agents.
+- Hay un solo número para lo que espera. Es el número de Inbox en la barra de iconos, y la pestaña Inbox, Needs you en el Summary, el grupo Waiting, el icono Inbox de la barra superior del teléfono y el grupo de otro hub en el panel Inbox dicen lo mismo. Lo cuenta el hub, así que todos los dispositivos muestran el mismo número.
+- Lo que se pasaron las sesiones no se cuenta. El número de trabajos abiertos está aparte, en `open handoffs` del Summary, y al pulsarlo el Inbox se abre en Agents.
 - Una fila de aviso no tiene `Approve` ni `Deny`. `Seen` solo la marca como leída y no cambia ningún número.
 - Un aviso de actualización al que le queda algo obligatorio (`must`) va arriba de Notices, en negrita y con una píldora `must do`. Aun así no cuenta entre lo que espera.
-- El Overview tiene un solo botón principal relleno. Los avisos son una línea discreta bajo Needs you.
+- El Summary tiene un solo botón principal relleno. Los avisos son una línea discreta bajo Needs you.
 - En el teléfono, una banda sobre las pantallas que no son Home muestra lo siguiente que hay que hacer. Se oculta mientras tienes ese elemento abierto.
 - En una terminal `hubctl inbox`, y para un agente la herramienta `hub_inbox_summary`, dan el mismo número, con los pocos que más tiempo llevan esperando y el número de avisos.
 
@@ -91,7 +91,7 @@ Si hay hubs conectados, junto al título Inbox aparece un selector de hub: `ever
 
 ## Enviar: Send…
 
-`Send…`, arriba, envía un mensaje o una pregunta a una sesión directamente desde el Inbox. `Hand off work`, en el Overview, abre el mismo panel. En la lista están las sesiones de este hub y las de los hubs conectados, agrupadas por hub.
+`Send…`, arriba, envía un mensaje o una pregunta a una sesión directamente desde el Inbox. `Hand off work`, en el Summary, abre el mismo panel. En la lista están las sesiones de este hub y las de los hubs conectados, agrupadas por hub.
 
 Al principio la lista muestra solo las filas que puedes usar ahora: los agentes predeterminados, las sesiones de los nodos, las terminales conectadas o ausentes un momento, las terminales abiertas de los hubs conectados, la persona de un hub, los tres destinos a los que este dispositivo envió por última vez (aunque no estén abiertos ahora) y la fila que elegiste. El resto (terminales cerradas hace días, por ejemplo) queda plegado en una fila al final del grupo de cada hub, `No abiertos ahora (n)` (`Not open now (n)` con la pantalla en inglés), que al pulsarla abre ese grupo. Al escribir en el cuadro de búsqueda se busca en todas las filas, también en las plegadas. Los últimos destinos se recuerdan solo en este dispositivo. La hoja Send del teléfono y los selectores `Let in to` y `Hand to a terminal` de una petición retenida son la misma lista.
 

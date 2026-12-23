@@ -15,15 +15,15 @@ description: 把 iPhone 和 Android 应用与中枢配对、通过推送审批�
 
 ## 第一次打开时
 
-还没有连接到中枢的手机应用会打开它自己的首屏：一句话说明 Quilt 是什么，一句话说明中枢运行在 Mac 或 PC 上，还有三个步骤。
+还没有连接到中枢的手机应用会打开它自己的首屏：首先说明这个应用是你电脑上 Quilt 的遥控器，单靠它什么也做不了：需要桌面电脑（Mac、Windows 或 Linux）上运行着 Quilt 应用，并把手机连接到它。然后是三个步骤。
 
-1. 在运行智能体的 Mac 或 PC 上安装 Quilt。
+1. 在运行智能体的桌面电脑上安装并打开 Quilt。
 2. 在那台机器上打开 Add a device，会显示一个 QR 码。
 3. 用手机的相机应用扫描 QR 码。Quilt 会打开，并在连接前询问是哪个中枢。在手机上打开从 Mac 发来的链接也可以。
 
 应用内没有二维码扫描器。系统相机读取二维码后，会通过 `quilt://` 链接打开 Quilt，应用在连接前会先询问是哪个中枢（见下文“配对手机”）。通过链接打开时，不经过首屏，直接进入这个询问。
 
-连接之前，点击底部栏中的 Inbox · Home · Terminals，会用一句话说明该标签页连接后会显示什么，并有一个 `Connect to a hub` 按钮返回首屏。顶部栏末尾的 `no hub` 也会打开首屏。首屏还说明，要在外面连到 Mac，Mac 和手机都需要用同一账号登录 Tailscale，并提供 `Get Tailscale`，以及只在同一 Wi-Fi 下使用时的警告。无法扫描 QR 码时，展开 `Advanced — paste a link`，粘贴在中枢机器上复制的链接。Settings 中的 `This device › Connect to a hub` 也是同一个位置。
+连接之前，≡ 菜单中有 Terminals、Inbox、`No hub yet` 和设置，Terminals 和 Inbox 画面各用一句话说明连接后会显示什么，并有一个 `Connect to a hub` 按钮返回首屏。顶部栏中间的 `no hub` 也会打开首屏。首屏还说明，要在外面连到 Mac，Mac 和手机都需要用同一账号登录 Tailscale，并提供 `Get Tailscale`，以及只在同一 Wi-Fi 下使用时的警告。无法扫描 QR 码时，展开 `Advanced — paste a link`，粘贴在中枢机器上复制的链接。设置中的 `This device › Connect to a hub` 也是同一个位置。
 
 链接无法连接时，会用一句话说明要修正什么，中枢的原话折叠在下方的 `the hub's words` 中。
 
@@ -66,7 +66,7 @@ description: 把 iPhone 和 Android 应用与中枢配对、通过推送审批�
 
 ![扫描二维码后手机上的 Quilt：中枢的名称、地址和密钥指纹，以及 connect 和 cancel。](/captures/guide/phone.webp)
 
-QR 码和链接只能在 10 分钟内使用一次。扫描已用过或已过期的码时，应用会说明原因并且不做任何操作，请重新生成。手机只持有一个中枢的令牌，该中枢连接的其他中枢会经由该中枢显示在侧边栏中。
+QR 码和链接只能在 10 分钟内使用一次。扫描已用过或已过期的码时，应用会说明原因并且不做任何操作，请重新生成。手机只持有一个中枢的令牌，该中枢连接的其他中枢会经由该中枢显示在 ≡ 菜单的 Hubs 下。
 
 ## 网络变化时
 
@@ -76,11 +76,31 @@ QR 码和链接只能在 10 分钟内使用一次。扫描已用过或已过期�
 
 ## 在手机上使用
 
-手机以手机宽度显示同一个控制台。底部栏中有 Inbox、Home、Terminals、Settings，菜单按钮会打开中枢卡片列表。
+手机是遥控器：你正在操作的终端占满整个屏幕，其余一切一点即达。
 
-- **Inbox。** 需要你亲手处理的事项在前，只需阅读的事项在其下方。审批用 Approve、Deny（附备注）、Later 决定。
-- **终端。** 有按键栏、文字输入框，以及附加照片和文件的功能（[终端](terminals.md)）。
+**顶部栏**在每个画面上都一样。左边是 ≡，区域菜单。右边是 Inbox 图标和等待你处理的数量；它可以在任何画面上把 Inbox 作为弹层打开。中间是你正在看的内容：
+
+- **在终端上**，显示终端的名称、中枢和状态，以及 ▾。点击它会打开按中枢分组的终端列表：每行有状态词和 ×，每个中枢有 `New terminal on <机器>`，已结束的终端收在 `Past terminals` 下。× 会结束终端，并且总是先确认；代理的终端可以写交接后结束，也可以不写。在名称上左右滑动，可切换到下一个或上一个运行中的终端。长按一行可使用 +30 min、`Change to watch only`、`Take back`、`Share with…` 和 `Reorder`。
+- **在其他地方**，显示该区域的名称。在中枢画面以及 Flows、Artifacts、Documents、Security 上，有不止一个中枢时用 ▾ 选择中枢；在 Boards 和某个看板上，用 ▾ 选择看板。
+
+**顶部栏下方的条带**只在终端上出现，依次是 主题 · 账号 · Boards · ⚙。
+
+- **主题**打开 `Name, topic and icon`：名称、主题、项目、是否在其他中枢的 Inbox 中显示，以及图标。
+- **账号**（Claude 和 Codex）打开代理的各个账号及其各自的用量、`Sign in or add an account…`，以及打开 Send… 的 `Hand work to another agent…`。
+- **Boards** 从下方的面板打开桌面上终端旁的抽屉所显示的内容：一个看板，先是在等你的事，然后是这个终端的工作、通往目标的工作组和其他看板（[HighFive 与 Jobs](highfive.md)）。
+- **⚙** 打开终端的设置：其中运行的内容及其模型、以什么身份接入、账号、用量、上下文和状态，然后是 `Name, topic and icon…`、`Switch account…`、Boards、`Show in other hubs`、`Terminal bridge`、`Copy folder` 和共享，最下方是 `End terminal…`。
+
+**≡ 菜单**从左边滑出。自上而下是：Terminals（其下有最多四个可直接进入的最近终端和 `Show all · New terminal`）；Inbox；Boards；Hubs，每个中枢一行；以及 More 下的 Agents、Nodes、Flows、Artifacts、Documents、Security 和设置。当前所在位置会高亮。长按中枢行可调整中枢的顺序。
+
+**选择一个区域**会关闭菜单，该区域占满整个屏幕。它的顶部有 `Back to <终端>`，可回到你最后看过的终端。Terminals 会转到最后一个终端；没有打开的终端时，则打开终端画面，其标签页是 Open、Past 和 Bridges。在 Past 下，`Clear past terminals` 只在这部手机上隐藏它们，不会删除任何东西。中枢会打开其画面，标签页与桌面相同（Summary、Activity，每个默认代理一个），另有 `Settings ↗`。Agents 和 Nodes 是按中枢分组的列表。
+
+**Boards** 把每个未关闭的看板列为一行：带领它的终端及其正在做的事、下一步，以及等待决定或被阻塞的内容。没有终端带领的看板，或带领它的终端未连接的看板排在最前面。`Boards by hub` 和 `Start a new goal` 在列表下方。
+
+- **Inbox。** 点击图标打开的弹层中显示等待处理的事项；审批可以直接在那里用 Approve、Deny（附备注）、Later 决定，`Open Inbox` 则像 ≡ 菜单中的 Inbox 一样打开整个 Inbox。在 Inbox 中，需要你亲手处理的事项在前，只需阅读的事项在其下方。
+- **终端。** 有按键栏、文字输入框，以及附加照片和文件的功能（[终端](terminals.md)）。长按文字可使用 Copy、Copy as shown、Paste 和 Select All。
 - **设置。** 查看该中枢的设置。只能在中枢所在机器上进行的步骤会显示“Applies on <机器>”。例外的是，技能与插件的变更在已配对的手机上也可以应用（[技能与插件](skills.md)）。
+
+**Android 上的返回**会先关闭最靠近的内容：先是弹层，然后是终端列表或 ≡ 菜单，然后是区域画面，它会回到最后一个终端。在终端上，返回会让应用转到后台。
 
 ![在手机上：codex-1 想要运行一条命令。可以批准、附备注拒绝，或推迟到以后。](/captures/android-phone-approval-412.webp)
 
@@ -114,5 +134,5 @@ QR 码和链接只能在 10 分钟内使用一次。扫描已用过或已过期�
 ![中枢的 Connections 设置：已配对的控制台和手机、每台设备可以打开终端的节点，以及其他中枢发来的工作是立即运行还是在 Inbox 中等待。](/captures/devices.webp)
 
 - **machine terminals。** 中枢运行的机器本身的终端。一开始是关闭的，只能在中枢所在的机器上开启。点击即发送到中枢，因此无需另外保存。关闭后，该设备上的终端画面会在 1 秒内断开，而终端及其中的程序会保留。
-- **节点的终端和文件。** 按节点分别许可。只读节点在任何设备上都无法打开。
+- **节点的终端和文件。** 按节点分别许可。权限为仅查看的电脑在任何设备上都无法打开。
 - `cut off` 只断开这一台设备。手机的推送地址也会一起删除。

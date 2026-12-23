@@ -5,28 +5,31 @@ description: "Des terminaux ouverts dans l'app, qui continuent de tourner une fo
 
 # Terminaux
 
-**Terminals**, dans la barre latérale, ouvre dans la console un terminal sur la machine où tourne le hub. Ce terminal est tenu par un processus gardien (`quilt-term`) qui tourne indépendamment du hub : fermer l'onglet, quitter l'app ou relancer le hub laisse le programme qu'il contient tourner. Quand vous le rouvrez, l'écran de tout ce qui s'est passé entre-temps revient. Seul un redémarrage de la machine y met fin. Un agent lancé dans un terminal se rattache au hub comme **pont de terminal** et échange du travail avec les autres sessions.
+**Terminals**, dans la barre d'icônes, ouvre dans la console un terminal sur la machine où tourne le hub. Ce terminal est tenu par un processus gardien (`quilt-term`) qui tourne indépendamment du hub : fermer l'onglet, quitter l'app ou relancer le hub laisse le programme qu'il contient tourner. Quand vous le rouvrez, l'écran de tout ce qui s'est passé entre-temps revient. Seul un redémarrage de la machine y met fin. Un agent lancé dans un terminal se rattache au hub comme **pont de terminal** et échange du travail avec les autres sessions.
 
 ## Ouvrir un terminal
 
-1. Appuyez sur le `+` de Terminals dans la barre latérale : le panneau new terminal s'ouvre.
+1. Appuyez sur le `+` du panneau Terminals : le panneau new terminal s'ouvre.
 2. Choisissez le **dossier**. Choisissez-le dans l'arborescence de la machine où tourne le hub, ou tapez `~/…` dans la ligne du chemin. Les dossiers récents et les nœuds dossier de cette machine apparaissent en haut comme raccourcis.
 3. Dans **what to run**, choisissez ce qu'il faut lancer : Shell, Claude Code, Codex ou Antigravity. Un agent absent de cette machine est désactivé avec `not found on <nom du hub>`. La ligne du dessous permet de modifier les arguments de lancement (par exemple `claude --resume`).
-4. Appuyez sur `open terminal` : le terminal s'ouvre dans un onglet.
+4. Si l'agent (Claude Code ou Codex) a au moins deux comptes, **account** apparaît en dessous. Chaque compte indique l'adresse connectée et son utilisation sur 5 heures et 7 jours ; la dernière ligne est le dossier propre à l'agent (`~/.claude`, `~/.codex`), avec la même connexion qu'en dehors de Quilt. En choisir un change la ligne à lancer en `hubctl account exec <compte> -- claude` : vous voyez d'abord ce qui sera lancé, et rien ne se lance avant d'appuyer sur le bouton. Le dernier compte choisi, ici ou en changeant le compte d'un terminal, est déjà sélectionné. Un compte à connecter ou désactivé est grisé, avec la raison.
+5. Appuyez sur `open terminal` : le terminal s'ouvre dans un onglet.
 
 Même lancé avec une ligne de commande, il tourne dans un shell de connexion : le PATH est donc le même que dans votre terminal habituel, et le shell reste quand vous quittez l'agent. `new terminal` dans la palette de commandes (⌘K) ouvre le même panneau, et `new shell in home` ouvre un shell dans le dossier personnel sans rien demander.
+
+Le compte vaut pour l'agent lancé à ce moment-là. Si vous le quittez et retapez seulement `claude` dans ce shell, il démarre sur son propre dossier. Dans un dossier que ce compte n'a pas encore ouvert, Claude Code peut demander dans le terminal si vous lui faites confiance.
 
 ![Ouvrir un nouveau terminal : choisissez un dossier de la machine où tourne le hub, puis ce qui doit y tourner (shell, Claude Code, Codex, Antigravity).](/captures/topic-new-checked.webp)
 
 ## Il continue de tourner une fois fermé
 
-Fermer un onglet, c'est seulement en détacher l'écran. Le terminal reste dans la liste de la barre latérale ; appuyez dessus pour vous y rattacher, et l'écran actuel ainsi que la sortie précédente (5 000 lignes par défaut) reviennent. Plusieurs écrans (le Mac et le téléphone) peuvent être rattachés au même terminal, et ce que vous tapez d'un côté s'affiche aussitôt de l'autre.
+Fermer un onglet, c'est seulement en détacher l'écran. Le terminal reste dans la liste du panneau Terminals ; appuyez dessus pour vous y rattacher, et l'écran actuel ainsi que la sortie précédente (5 000 lignes par défaut) reviennent. Plusieurs écrans (le Mac et le téléphone) peuvent être rattachés au même terminal, et ce que vous tapez d'un côté s'affiche aussitôt de l'autre.
 
 Il y a deux façons de mettre fin à un terminal. Quand le programme qu'il contient se termine (`exit` dans le shell), il disparaît de lui-même de la liste. Ou bien, appuyez sur `close terminal` dans le panneau Name and icon qu'ouvre le `…` de sa ligne : le programme est arrêté et le terminal fermé (une confirmation vous est demandée une fois).
 
 ## Icônes et indicateurs d'état
 
-C'est là que vous repérez, parmi plusieurs terminaux ouverts, ceux où c'est votre tour. Les onglets et les lignes de la barre latérale montrent la même chose. L'**icône** devant le nom indique ce qui tourne (le symbole de Claude Code, Codex ou Antigravity, sinon une icône de terminal), et l'**indicateur** après le nom indique ce qui s'est passé.
+C'est là que vous repérez, parmi plusieurs terminaux ouverts, ceux où c'est votre tour. Les onglets et les lignes du panneau montrent la même chose. L'**icône** devant le nom indique ce qui tourne (le symbole de Claude Code, Codex ou Antigravity, sinon une icône de terminal), et l'**indicateur** après le nom indique ce qui s'est passé.
 
 | Indicateur | Nom | Signification |
 |---|---|---|
@@ -38,7 +41,7 @@ C'est là que vous repérez, parmi plusieurs terminaux ouverts, ceux où c'est v
 
 Un onglet en needs you ou new output passe à la couleur d'accent, et revient à la normale quand vous le mettez au premier plan. Ce que vous avez vu est mémorisé séparément pour chaque console.
 
-**Quelle part de la conversation est utilisée.** Pour un terminal où tourne Claude Code · Codex · Antigravity, la part de la conversation déjà utilisée s'affiche devant l'indicateur, en chiffre et en courte barre (onglet, en-tête du panneau). À partir de 80 %, elle passe à la couleur d'avertissement. Sur la ligne de la barre latérale, c'est à la place un petit anneau : l'arc est le remplissage de la conversation, vert sous 60 %, couleur d'avertissement dès 60 % et couleur d'erreur dès 80 %, et les chiffres sont dans son infobulle. La ligne de l'agent par défaut montre sa session, celle d’un nœud sa session la plus remplie, et une ligne sans valeur lue n'a pas d'anneau. L'infobulle dit où et quand la valeur a été lue ; si aucune valeur n'a été lue ou si elle date de plus de 5 minutes, un tiret et la raison s'affichent à la place de 0 %. C'est d'après ce pourcentage que la continuation ci-dessous est proposée.
+**Quelle part de la conversation est utilisée.** Pour un terminal où tourne Claude Code · Codex · Antigravity, la part de la conversation déjà utilisée s'affiche devant l'indicateur, en chiffre et en courte barre (onglet, en-tête du panneau). À partir de 80 %, elle passe à la couleur d'avertissement. Sur la ligne du panneau, c'est à la place un petit anneau : l'arc est le remplissage de la conversation, vert sous 60 %, couleur d'avertissement dès 60 % et couleur d'erreur dès 80 %, et les chiffres sont dans son infobulle. La ligne de l'agent par défaut montre sa session, celle d’un nœud sa session la plus remplie, et une ligne sans valeur lue n'a pas d'anneau. L'infobulle dit où et quand la valeur a été lue ; si aucune valeur n'a été lue ou si elle date de plus de 5 minutes, un tiret et la raison s'affichent à la place de 0 %. C'est d'après ce pourcentage que la continuation ci-dessous est proposée.
 
 **Changer le nom et l'icône.** Faites un clic droit sur un onglet ou une ligne, ou appuyez sur le `…` de la ligne : le panneau **Name and icon** s'ouvre. Saisissez un nom, choisissez une icône dans la grille ou mettez un seul caractère (un emoji fonctionne aussi) dans Or type, puis appuyez sur `Save`. C'est utile pour distinguer plusieurs terminaux ouverts dans le même dossier. Si vous videz les deux et enregistrez, la valeur automatique revient. Les modifications sont enregistrées sur le hub et sont identiques sur les autres appareils.
 
@@ -92,7 +95,7 @@ Ensuite, quand vous lancez un agent dans un terminal, ce terminal se rattache au
 
 ### L'écran Terminal bridges
 
-Dès qu'il existe au moins un pont, une ligne **Terminal bridges** apparaît sous Terminals dans la barre latérale. Appuyez dessus : à gauche, un tableau avec une ligne par pont (dossier, agent, terminal concerné, état here · away · left, nombre de non-lus) ; à droite, l'historique de ce qui est passé par le pont choisi. Les lignes entrantes de l'historique indiquent leur état avec `waiting · not read`, `read 14:02` ou `answered`.
+Dès qu'il existe au moins un pont, une ligne **Terminal bridges** apparaît dans le panneau Terminals. Appuyez dessus : à gauche, un tableau avec une ligne par pont (dossier, agent, terminal concerné, état here · away · left, nombre de non-lus) ; à droite, l'historique de ce qui est passé par le pont choisi. Les lignes entrantes de l'historique indiquent leur état avec `waiting · not read`, `read 14:02` ou `answered`.
 
 - **Send a message** envoie un message à ce pont.
 - **Go to terminal** vous amène au terminal, si c'est Quilt qui l'a ouvert.

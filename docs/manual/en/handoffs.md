@@ -11,10 +11,10 @@ Sessions pass work in three ways: **send**, **ask** (the answer comes back in th
 
 - **Talk to an agent in a terminal.** Tell an agent attached through the terminal bridge what to do, and it uses the hub's tools (`hub_send`) to send, ask or hand off work to other sessions. The default agent's input is locked at first, so give work through a terminal ([Hubs and the default agent](appliques.md)).
 - **Ask with @name.** Write something like `@codex-1 …` in the input on a session's screen to ask that session. A session on a connected hub is `@<appliqué>/<name>`.
-- **Send… in the Inbox.** Choose among the sessions of this hub and of connected hubs, and send a message or question. `Hand off work` on the Overview opens the same panel.
+- **Send… in the Inbox.** Choose among the sessions of this hub and of connected hubs, and send a message or question. `Hand off work` on the Summary opens the same panel.
 - **Split across several terminals.** For a large node of work, an agent in a terminal becomes the builder and puts up a plan, and a person checks it and runs it ([Work split](work-split.md)).
 
-Work a session handed off gathers in the **Handed out** tab and the sent list of that session's screen, and the Overview counts work not yet closed as `open handoffs`. Rows that passed between sessions are behind the Inbox's **Agents** chip, and open work says how far it has got ([Inbox](inbox.md)).
+Work a session handed off gathers in the **Handed out** tab and the sent list of that session's screen, and the Summary counts work not yet closed as `open handoffs`. Rows that passed between sessions are behind the Inbox's **Agents** chip, and open work says how far it has got ([Inbox](inbox.md)).
 
 **Explain: look before you hand off.** Every place you send work out has `Explain` to the left of the main button. Press it for an estimate, in five parts (What you need to do, What will happen, What will change, What may ask you, Risks and unknowns), of what that work will do. Facts the hub knows and the model's guesses are marked separately, and nothing is run.
 
@@ -26,7 +26,7 @@ For another hub to reach it, both hubs must listen on the private network. Press
 
 ### Find, choose, ask, and be allowed
 
-Open the fourth stop of `This device › Setup`, **Other devices & hubs**, and choose `Connect a hub`. Every way in to connecting opens this one station: `Connect a hub` in the command palette, the `+` on Hubs in the sidebar, the same button at the head of `This device › Hubs here` and `<appliqué> settings › Connections`, `This device › Connect to a hub`, and connection in the strip at the bottom of the screen open it with that branch already chosen. Opened from one of them, it starts at Choose (Find is passed), its head says `Setup · station 4 of 4 · opened from <that place>`, and the button back (`Back to <that place>`) returns there. The connection screen is inside that station's Choose, and the `Connected now: …` line under it points to what is already connected, in `<appliqué> settings › Incoming: connected here`. On the phone you cannot choose this branch; connect from a machine that has a hub.
+Open the fourth stop of `This device › Setup`, **Other devices & hubs**, and choose `Connect a hub`. Every way in to connecting opens this one station: `Connect a hub` in the command palette, the `+` in the Hubs panel, the same button at the head of `This device › Hubs here` and `<appliqué> settings › Connections`, `This device › Connect to a hub`, and connection in the strip at the bottom of the screen open it with that branch already chosen. Opened from one of them, it starts at Choose (Find is passed), its head says `Setup · station 4 of 4 · opened from <that place>`, and the button back (`Back to <that place>`) returns there. The connection screen is inside that station's Choose, and the `Connected now: …` line under it points to what is already connected, in `<appliqué> settings › Incoming: connected here`. On the phone you cannot choose this branch; connect from a machine that has a hub.
 
 1. **Find.** The hub asks the machines on the private network whether Quilt answers. Each row has the machine, operating system, Quilt version and state (`answers`, `no answer`, `offline`, `connected`, `this machine`). On a network other than Tailscale, write addresses in `addresses to ask`.
 2. **Choose.** Press `connect`, and choose whose machine it is (`Mine` or `Someone else's`) and what to allow.
@@ -62,14 +62,14 @@ Someone else's machine cannot receive this machine's nodes and settings, and tho
 
 ## After connecting
 
-A connected hub joins Hubs in the sidebar as one row, and shows as a **connection card** at the top of `<appliqué> settings › Incoming: connected here`. The card has when and by which route (same machine, Tailscale direct · relay) it was connected, and two sentences: "this side → that side" and "that side → this side".
+A connected hub joins the Hubs panel as one row, and shows as a **connection card** at the top of `<appliqué> settings › Incoming: connected here`. The card has when and by which route (same machine, Tailscale direct · relay) it was connected, and two sentences: "this side → that side" and "that side → this side".
 
 - `change` changes permissions. This side can only reduce what it may do on the other side; increasing it is done by the person on the other side.
-- `cut off` asks once, then deletes the other side's token and its place in the sidebar on both hubs.
+- `cut off` asks once, then deletes the other side's token and its place in the Hubs panel on both hubs.
 
 **When an address changes.** Connected hubs know each other by their keys and exchange the addresses they are reached at each time they greet. When one side changes its network profile in Reach, it tells the connected hubs its new address at once. A connection found nowhere stays on its card with its old address. Write the new address on that card and press `use this address`: the hub asks the one it reached for the current addresses of the other connected hubs and fixes the lost ones too. When two or more are lost, a line above the cards says so; fixing one is enough. An address that answers with another key is not taken.
 
-**A hub connected with Send work.** Its screens do not open, so its sidebar row is marked `sends work only` and does not open when pressed. Send work from the end of the Inbox's `Send…` list (`<hub>/<session> · sends work only`). It runs when the person on that side lets it in, and when an answer comes it appears in this side's For you. If they refuse, it closes with their note; if it is not reached within a day, it closes as cancelled.
+**A hub connected with Send work.** Its screens do not open, so its row in the Hubs panel is marked `sends work only` and does not open when pressed. Send work from the end of the Inbox's `Send…` list (`<hub>/<session> · sends work only`). It runs when the person on that side lets it in, and when an answer comes it appears in this side's For you. If they refuse, it closes with their note; if it is not reached within a day, it closes as cancelled.
 
 ## How messages get there
 

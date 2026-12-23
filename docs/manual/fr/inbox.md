@@ -24,11 +24,11 @@ La puce choisie n'est pas mémorisée. Si vous allez sur un autre écran et reve
 
 Le hub classe chaque ligne de l'Inbox dans l'une de deux catégories : ce qui vous **attend** (une approbation, une question, une demande de connexion, un travail à laisser entrer, un fichier envoyé par quelqu'un d'autre) ou un **avis** qu'il suffit de lire (l'avis de mise à jour, un avis de jeton ou de connexion, l'avis du déplacement du stockage, un fichier posé aussitôt depuis votre propre machine, la réponse à une question que vous avez envoyée, et des événements comme un nœud qui n'a pas pu se réveiller). For you les montre en deux groupes, **Waiting** et **Notices**.
 
-- Il y a un seul nombre pour ce qui attend. C'est le nombre à côté d'Inbox dans la barre latérale, et l'onglet Inbox, Needs you dans l'Overview, le groupe Waiting, la pastille de l'onglet Inbox du téléphone et la ligne d'un autre hub dans la barre latérale disent tous le même. Le hub le compte, donc chaque appareil affiche le même nombre.
-- Ce que les sessions se sont transmis n'est pas compté. Le nombre de travaux ouverts figure à part dans `open handoffs` de l'Overview ; appuyez dessus pour ouvrir l'Inbox sur Agents.
+- Il y a un seul nombre pour ce qui attend. C'est le nombre sur Inbox dans la barre d’icônes, et l'onglet Inbox, Needs you dans le Summary, le groupe Waiting, l'icône Inbox de la barre du haut du téléphone et le groupe d'un autre hub dans le panneau Inbox disent tous le même. Le hub le compte, donc chaque appareil affiche le même nombre.
+- Ce que les sessions se sont transmis n'est pas compté. Le nombre de travaux ouverts figure à part dans `open handoffs` du Summary ; appuyez dessus pour ouvrir l'Inbox sur Agents.
 - Une ligne d'avis n'a ni `Approve` ni `Deny`. `Seen` la marque seulement comme lue et ne change aucun nombre.
 - Un avis de mise à jour où il reste quelque chose d'obligatoire (`must`) se place en haut de Notices, en gras, avec une pastille `must do`. Il n'est pas compté pour autant parmi ce qui attend.
-- L'Overview n'a qu'un seul bouton principal plein. Les avis sont une ligne discrète sous Needs you.
+- Le Summary n'a qu'un seul bouton principal plein. Les avis sont une ligne discrète sous Needs you.
 - Sur le téléphone, une bande au-dessus des écrans autres que Home montre la prochaine chose à faire. Elle se cache tant que cet élément est ouvert.
 - Dans un terminal `hubctl inbox`, et pour un agent l'outil `hub_inbox_summary`, donnent le même nombre, avec les quelques éléments qui attendent depuis le plus longtemps et le nombre d'avis.
 
@@ -91,7 +91,7 @@ Si vous avez des hubs reliés, un sélecteur de hub apparaît à côté du titre
 
 ## Envoyer : Send…
 
-`Send…`, en haut, envoie directement depuis l'Inbox un message ou une question à une session. `Hand off work` dans l'Overview ouvre le même panneau. La liste contient les sessions de ce hub et celles des hubs reliés, regroupées par hub.
+`Send…`, en haut, envoie directement depuis l'Inbox un message ou une question à une session. `Hand off work` dans le Summary ouvre le même panneau. La liste contient les sessions de ce hub et celles des hubs reliés, regroupées par hub.
 
 Au départ, la liste ne montre que les lignes utilisables maintenant : les agents par défaut, les sessions des nœuds, les terminaux attachés ou brièvement absents, les terminaux ouverts des hubs reliés, la personne d'un hub, les trois destinataires auxquels cet appareil a envoyé en dernier (même s'ils ne sont pas ouverts maintenant) et la ligne choisie. Le reste (des terminaux fermés depuis des jours, par exemple) est replié dans une ligne en fin de groupe de chaque hub, `Pas ouverts maintenant (n)` (`Not open now (n)` sur un écran en anglais), qui ouvre ce groupe quand on la touche. Taper dans le champ de recherche cherche dans toutes les lignes, repliées comprises. Les derniers destinataires ne sont mémorisés que sur cet appareil. La feuille Send du téléphone et les sélecteurs `Let in to` et `Hand to a terminal` d'une demande retenue sont la même liste.
 
