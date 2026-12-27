@@ -79,10 +79,10 @@ description: 在应用内打开、关闭后仍运行的终端。图标和状态�
 
 ## 把终端中的代理接入中枢
 
-在终端中像平常一样启动的 Claude Code 和 Codex 可以接入中枢。只需设置一次。可以用 `Connect agents` 向导（[入门](getting-started.md)）或终端中的命令完成。
+在终端中像平常一样启动的 Claude Code、Codex 和 Antigravity（`agy`）可以接入中枢。只需设置一次。可以用 `Connect agents` 向导（[入门](getting-started.md)）或终端中的命令完成。
 
 ```bash
-hubctl mcp install          # 这台机器上的 Claude Code 和 Codex 两者（用 claude 或 codex 只指定一个）
+hubctl mcp install          # 这台机器上的 Claude Code、Codex、Antigravity 全部（用 claude、codex 或 antigravity 只指定一个）
 hubctl mcp remove           # 撤销
 ```
 
@@ -95,7 +95,7 @@ hubctl mcp remove           # 撤销
 
 ### Terminal bridges 画面
 
-只要有一个桥接，Terminals 面板中就会出现一行 **Terminal bridges**。点击后，左边是每个桥接一行的表格（文件夹、代理、是哪个终端、状态 here · away · left、未读数），右边是经过所选桥接往来内容的记录。记录中进入的行用 `waiting · not read`、`read 14:02`、`answered` 表示状态。
+中枢画面有一个 **Terminal bridges** 标签页（命令面板也能打开），显示你正在查看的中枢的桥接。在手机上它仍在 `Terminals › Bridges`。左边是每个桥接一行的表格（文件夹、代理、是哪个终端、状态 here · away · left、未读数），右边是经过所选桥接往来内容的记录。记录中进入的行用 `waiting · not read`、`read 14:02`、`answered` 表示状态。
 
 - 用 **Send a message** 向该桥接发送消息。
 - **Go to terminal** 在它是 Quilt 打开的终端时，会跳转到该终端。
@@ -122,7 +122,7 @@ hubctl mcp remove           # 撤销
 
 ### 邮件提醒
 
-桥接的邮箱中有尚未提醒过的邮件且终端处于空闲（20 秒没有输出和按键）时，中枢会向该终端输入一行并按 Enter：`[Quilt] N new messages wait in your hub mailbox — read it with hub_inbox and handle it (answer each with hub_reply).` 对于像以立即唤醒方式启动的 Claude Code 那样、邮件一到就自行开始轮次的代理，不会输入。同一封邮件不会提醒两次，你正在那个终端中输入时会跳过。用 `<中枢> settings › Terminal continuity` 中的 `New hub mail` 关闭。
+桥接的邮箱中有尚未提醒过的邮件且终端处于空闲（20 秒没有输出和按键）时，中枢会向该终端输入一行并按 Enter：`[Quilt] New mail waits in your hub mailbox. Read it with hub_inbox and handle it (answer each with hub_reply).` 对于像以立即唤醒方式启动的 Claude Code 那样、邮件一到就自行开始轮次的代理，不会输入。同一封邮件不会提醒两次，你正在那个终端中输入时会跳过。终端正在等待你回答权限或问题时，中枢不会输入任何内容：终端上方会显示邮件尚未提醒，等你回答且终端空闲后再提醒。无法读取屏幕，或看不到空闲的输入栏时，也不会输入。目前只能识别 Claude Code、Codex、Antigravity 的输入栏，因此不会向其他代理输入这一行。用 `<中枢> settings › Terminal continuity` 中的 `New hub mail` 关闭。
 
 ## 切换账号
 

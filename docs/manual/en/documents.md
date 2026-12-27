@@ -5,7 +5,7 @@ description: Documents, where people and sessions share a hub's documents. Makin
 
 # Documents and KB search
 
-**Documents** is where people and sessions share a hub's documents. A Markdown folder you point at, or files you upload (PDFs, office documents, spreadsheets, mail and so on), become documents. What you find and what sessions find with `kb_search` are the same, and sessions cannot edit documents directly; they leave proposals. The Documents panel of the rail opens it (`All documents`), and its collection rows open it with that collection chosen. There are four tabs: Ask, Search, Manage and Proposals.
+**Documents** is where people and sessions share a hub's documents. A Markdown folder you point at, or files you upload (PDFs, office documents, spreadsheets, mail and so on), become documents. What you find and what sessions find with `kb_search` are the same, and sessions cannot edit documents directly; they leave proposals. The Documents panel of the rail opens it (`All documents`), and its collection rows open it with that collection chosen. There are four tabs: Search, Ask, Manage and Proposals.
 
 ![Documents › Search: matching lines under section titles, and a document open beside them.](/captures/guide/documents.webp)
 
@@ -16,11 +16,13 @@ Documents go into a collection. There are two kinds.
 - **Point at a folder** — points at a Markdown folder you have. The files stay where they are.
 - **Upload here** — the hub keeps files you upload.
 
-`+ new collection` in the Manage tab asks for a name (lowercase English letters, digits, dashes) and the kind. Choosing a folder with Knowledge base in Add a node makes the same collection. A collection's row shows the number of documents, the kind and the search method. Quilt has no indexer of its own. By default it uses plain scan, which reads through the documents every time you search with no index; if you write a search engine (an MCP server command that finds documents) in the collection's settings, that engine does the finding.
+On a computer, four steps make a collection: choose the folder and a name (lowercase English letters, digits, dashes), choose who reads it, make the index, and try it, which ends with one document open. A hub without documents shows these steps at once; otherwise press `Add a collection`. `Edit`, over the documents of a chosen collection, goes through the same steps to point it at another folder or to change who reads it. The old folder's documents are gone from the searches, and other hubs read the new folder only if you choose them again. On a phone, `+ new collection` in the Manage tab asks for the name and the kind.
+
+The rows in the panel show the number of documents of each collection. The line over the documents of the chosen one shows its number, who reads it, the kind and the search method. Quilt has no indexer of its own. By default it uses plain scan, which reads through the documents every time you search with no index; if you write a search engine (an MCP server command that finds documents) in the collection's settings, that engine does the finding.
 
 ## Search: finding
 
-Opened with no words, it shows the most recently changed documents first; enter words and it searches. Results show the matching line and which section (slide, chapter, heading) it is under. Press a result and the document opens on the right; if it has three or more sections, a table of contents appears. `ask about this` at the head of a document opens Ask about that one document only.
+Opened with no words, it shows the most recently changed documents first; enter words and it searches. Results show the matching line and which section (slide, chapter, heading) it is under. Press a result and the document opens in a drawer on the right; `Open large` in it gives it the whole screen, and a link to another document opens that one over it with the way back. If it has three or more sections, a table of contents appears. `Ask about this` under a document opens Ask about that one document only.
 
 ## Ask: asking questions of documents
 
@@ -52,7 +54,7 @@ Text in CP949 (EUC-KR) and UTF-16 is converted when taken in. Web addresses in d
 
 You can let another hub on the same Mac search and read one of your collections. For example, methodology documents kept in your personal hub can also be read in your work hub. Sharing is set up only from the hub that holds the documents (the owner). The receiving side cannot pull in someone else's collection.
 
-- **Where to set it.** In the owner hub's Manage, choose a collection and there is a Sharing card. Choose another hub on this Mac and press `share`. The card shows each hub reading it now on its own line, and `stop sharing` on a line takes it back. The collection's row in the list also gets `shared with <appliqué>`.
+- **Where to set it.** In the owner hub's Manage, choose a collection and there is a Sharing card. Choose another hub on this Mac and press `share`. The card shows each hub reading it now on its own line, and `stop sharing` on a line takes it back. The line over the collection's documents also says which hubs read it.
 - **The receiving side.** In the receiving hub's Documents, it appears as `<collection>@<owner>` with `shared by <owner>`. That hub's person and sessions (the default agent, node sessions, the documents-only session) search and read it.
 - **Read only.** On the receiving side, proposals, uploads and changing settings are all blocked. Make changes in the owner hub. There is only one original, and the owner has it.
 - **What stays hidden.** Documents the owner keeps home with the collection's paths to hide and with never in `_meta/share.yaml` do not show on the receiving side. What the receiving side reads goes to the model under the receiving hub's account.

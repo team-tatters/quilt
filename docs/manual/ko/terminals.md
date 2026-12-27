@@ -79,10 +79,10 @@ needs you와 new output이 된 탭은 강조 색으로 바뀌고, 그 탭을 앞
 
 ## 터미널의 에이전트를 허브에 붙이기
 
-터미널에서 평소처럼 띄운 Claude Code와 Codex를 허브에 붙일 수 있습니다. 한 번만 설정하면 됩니다. 에이전트 연결 마법사([시작하기](getting-started.md))나 터미널의 명령으로 합니다.
+터미널에서 평소처럼 띄운 Claude Code, Codex, Antigravity(`agy`)를 허브에 붙일 수 있습니다. 한 번만 설정하면 됩니다. 에이전트 연결 마법사([시작하기](getting-started.md))나 터미널의 명령으로 합니다.
 
 ```bash
-hubctl mcp install          # 이 컴퓨터의 Claude Code와 Codex 둘 다 (claude 또는 codex로 하나만)
+hubctl mcp install          # 이 컴퓨터에 있는 Claude Code, Codex, Antigravity 모두 (claude, codex, antigravity로 하나만)
 hubctl mcp remove           # 되돌리기
 ```
 
@@ -95,7 +95,7 @@ hubctl mcp remove           # 되돌리기
 
 ### Terminal bridges 화면
 
-브리지가 하나라도 있으면 Terminals 패널에 **Terminal bridges** 줄이 생깁니다. 누르면 왼쪽에 브리지마다 한 줄(폴더, 에이전트, 어느 터미널인지, 상태 here · away · left, 읽지 않은 수)인 표가, 오른쪽에 고른 브리지로 오간 것의 기록이 나옵니다. 기록의 들어온 줄은 `waiting · not read`, `read 14:02`, `answered`로 상태를 알립니다.
+허브 화면에 **Terminal bridges** 탭이 있고(명령 팔레트로도 엽니다), 지금 보고 있는 허브의 브리지를 보여 줍니다. 휴대폰에서는 전처럼 `Terminals › Bridges`에 있습니다. 왼쪽에 브리지마다 한 줄(폴더, 에이전트, 어느 터미널인지, 상태 here · away · left, 읽지 않은 수)인 표가, 오른쪽에 고른 브리지로 오간 것의 기록이 나옵니다. 기록의 들어온 줄은 `waiting · not read`, `read 14:02`, `answered`로 상태를 알립니다.
 
 - **Send a message**로 그 브리지에 메시지를 보냅니다.
 - **Go to terminal**은 Quilt가 연 터미널이면 그 터미널로 갑니다.
@@ -122,7 +122,7 @@ hubctl mcp remove           # 되돌리기
 
 ### 메일 알리기
 
-브리지의 메일함에 아직 알리지 않은 메일이 있고 터미널이 쉬고 있으면(20초 동안 출력과 키 입력이 없음), 허브가 그 터미널에 한 줄을 입력하고 Enter를 누릅니다: `[Quilt] N new messages wait in your hub mailbox — read it with hub_inbox and handle it (answer each with hub_reply).` 바로 깨우기로 띄운 Claude Code처럼 메일이 오면 스스로 턴을 여는 에이전트에게는 입력하지 않습니다. 같은 메일로 두 번 알리지 않고, 내가 그 터미널에 입력하고 있으면 건너뜁니다. `설정 › 대화 이어가기 › 터미널 대화 이어가기`의 `New hub mail`로 끕니다.
+브리지의 메일함에 아직 알리지 않은 메일이 있고 터미널이 쉬고 있으면(20초 동안 출력과 키 입력이 없음), 허브가 그 터미널에 한 줄을 입력하고 Enter를 누릅니다: `[Quilt] New mail waits in your hub mailbox. Read it with hub_inbox and handle it (answer each with hub_reply).` 바로 깨우기로 띄운 Claude Code처럼 메일이 오면 스스로 턴을 여는 에이전트에게는 입력하지 않습니다. 같은 메일로 두 번 알리지 않고, 내가 그 터미널에 입력하고 있으면 건너뜁니다. 터미널이 권한이나 질문의 답을 기다리는 동안에는 아무것도 입력하지 않습니다. 이때는 터미널 위에 메일을 알리지 못했다고 보이고, 내가 답한 뒤 터미널이 쉬면 알립니다. 화면을 읽을 수 없거나 쉬고 있는 입력 칸이 보이지 않을 때도 입력하지 않습니다. 지금은 Claude Code · Codex · Antigravity의 입력 칸만 알아보므로, 다른 에이전트에는 메일을 알리는 줄을 입력하지 않습니다. `설정 › 대화 이어가기 › 터미널 대화 이어가기`의 `New hub mail`로 끕니다.
 
 ## 계정 바꾸기
 

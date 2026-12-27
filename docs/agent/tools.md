@@ -342,14 +342,16 @@ Read a HighFive board of this hub or of a connected hub that lets this one read 
 
 ### hub_board_note
 
-Add evidence (the default) or a comment to a card of a HighFive board: what you found, measured or tried, with its source. Any agent may; it needs no approval and is never refused for a change since you read the card. Your line is signed by your session, or as HighFive when you lead the board. Returns the card and the commit.
+Add evidence (the default) or a comment to a card of a HighFive board: what you found, measured or tried. Give evidence a summary, the one line the person reads first (what came out of it, in plain words), and its source; keep the whole of it in text. Any agent may; it needs no approval and is never refused for a change since you read the card. Your line is signed by your session, or as HighFive when you lead the board. Returns the card and the commit.
 
 | Argument | Type | Required | What it is |
 |---|---|---|---|
 | `card` | string | yes | the card: its id, or the end of one (task-03) |
-| `text` | string | yes | the line to add; more lines are kept under it |
+| `text` | string | yes | the evidence or comment in full; more lines are kept under it |
 | `board` | string |  | the board's key (<project>/<board>) or name; leave it out when the hub has one board |
 | `part` | one of evidence \| comments |  | evidence (the default) or comments |
+| `source` | string |  | evidence: where it is from, in one line: a PR, a decision or a document (PR #12, DEC-2026-12-23-05, a document's path) |
+| `summary` | string |  | evidence: what it says in one plain sentence for the person, 140 characters at most (longer is refused); without it the first sentence of text is shown |
 
 ### hub_board_propose
 
@@ -374,7 +376,9 @@ Change a HighFive board (Drive). action: card_new (kind research, fact, decision
 | `project` | string |  | board_new: the project |
 | `recommend` | string |  | decision: the option you recommend |
 | `scope` | string |  | board_new: what is in and out |
+| `source` | string |  | card_new: where the first evidence is from: a PR, a decision or a document |
 | `state` | string |  | card_new: its column (research when empty) |
+| `summary` | string |  | card_new: the first evidence in one plain sentence, 140 characters at most |
 | `target` | string |  | what an act names besides a card (an order, a plan, a PR) |
 | `text` | string |  | the first evidence, or what else you say |
 | `title` | string |  | card_new and edit: the title; decision: the question; board_new: the goal |
@@ -389,6 +393,16 @@ Tell the hub that a draft order is ready and that you, the terminal the person p
 |---|---|---|---|
 | `order` | string | yes | the draft order's id, such as 2026.12.22-06 |
 | `base` | string |  | the order file's hash (or its first eight characters or more) as you read it |
+| `board` | string |  | the board's key (<project>/<board>) or name; leave it out when the hub has one board |
+
+### hub_board_task_report
+
+Report the tasks you hold of a published order: each one done (with its PR or commit) or left (with what remains). Call it when your session ends or the work you were given is finished. Report only your own session's tasks (the tasks of a work split sent to you; the terminal that leads the board holds the rest): the hub refuses a task another session holds. The hub counts an order Cover published done only when every task is reported done and the order file says done; a task reported left keeps it open. Returns one line: the tasks kept, and 'done' or what the hub still waits for; a refusal comes as 'refused: …'.
+
+| Argument | Type | Required | What it is |
+|---|---|---|---|
+| `order` | string | yes | the published order's id, such as 2026.12.22-06 |
+| `tasks` | array of object | yes | one entry per task you report |
 | `board` | string |  | the board's key (<project>/<board>) or name; leave it out when the hub has one board |
 
 ## With an artifact host node

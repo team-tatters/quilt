@@ -5,7 +5,7 @@ description: Documents, où vous et les sessions partagez les documents d'un hub
 
 # Documents et recherche dans la KB
 
-**Documents** est l'endroit où vous et les sessions partagez les documents d'un hub. Un dossier Markdown que vous désignez ou des fichiers que vous téléversez (PDF, fichiers Office, tableaux, e-mails, etc.) deviennent des documents. Ce que vous trouvez et ce que trouvent les sessions avec `kb_search` sont les mêmes résultats ; les sessions ne peuvent pas modifier un document directement et laissent une proposition. Le panneau Documents de la barre d’icônes l'ouvre (`All documents`) ; ses lignes de collection l'ouvrent avec cette collection choisie. Il y a quatre onglets : Ask, Search, Manage et Proposals.
+**Documents** est l'endroit où vous et les sessions partagez les documents d'un hub. Un dossier Markdown que vous désignez ou des fichiers que vous téléversez (PDF, fichiers Office, tableaux, e-mails, etc.) deviennent des documents. Ce que vous trouvez et ce que trouvent les sessions avec `kb_search` sont les mêmes résultats ; les sessions ne peuvent pas modifier un document directement et laissent une proposition. Le panneau Documents de la barre d’icônes l'ouvre (`All documents`) ; ses lignes de collection l'ouvrent avec cette collection choisie. Il y a quatre onglets : Search, Ask, Manage et Proposals.
 
 ![Documents › Search : les lignes correspondantes sous les titres de leurs sections, et le document ouvert à côté.](/captures/guide/documents.webp)
 
@@ -16,11 +16,13 @@ Les documents sont rangés dans des collections. Il en existe deux types.
 - **Point at a folder** — désigne un dossier Markdown que vous possédez. Les fichiers restent là où ils sont.
 - **Upload here** — le hub conserve les fichiers que vous téléversez.
 
-`+ new collection`, dans l'onglet Manage, demande un nom (lettres minuscules non accentuées, chiffres, tirets) et un type. Choisir un dossier avec Knowledge base dans Add a node crée aussi la même collection. La ligne d'une collection indique le nombre de documents, le type et la méthode de recherche. Quilt n'a pas d'indexeur à part. Par défaut, c'est plain scan, qui parcourt les documents à chaque recherche sans index ; si vous indiquez un moteur de recherche (la commande d'un serveur MCP qui trouve les documents) dans les réglages de la collection, c'est ce moteur qui cherche.
+Sur un ordinateur, quatre étapes créent une collection : choisir le dossier et un nom (lettres minuscules non accentuées, chiffres, tirets), choisir qui la lit, créer l'index, puis l'essayer, ce qui se termine par un document ouvert. Un hub sans documents affiche ces étapes tout de suite ; sinon, appuyez sur « Ajouter une collection ». « Modifier », au-dessus des documents de la collection choisie, reprend les mêmes étapes pour changer de dossier ou de lecteurs. Les documents de l'ancien dossier disparaissent des recherches, et les autres hubs ne lisent le nouveau que si vous les choisissez à nouveau. Sur un téléphone, `+ new collection`, dans l'onglet Manage, demande le nom et le type.
+
+Les lignes du panneau de gauche indiquent le nombre de documents de chaque collection. Au-dessus des documents de la collection choisie, une ligne indique leur nombre, qui la lit, le type et la méthode de recherche. Quilt n'a pas d'indexeur à part. Par défaut, c'est plain scan, qui parcourt les documents à chaque recherche sans index ; si vous indiquez un moteur de recherche (la commande d'un serveur MCP qui trouve les documents) dans les réglages de la collection, c'est ce moteur qui cherche.
 
 ## Search : chercher
 
-Ouvert sans mot-clé, il affiche d'abord les documents modifiés récemment ; saisissez des mots pour chercher. Les résultats montrent les lignes correspondantes et la section (diapositive, chapitre, titre) sous laquelle elles se trouvent. Appuyez sur un résultat pour ouvrir le document à droite ; s'il a au moins trois sections, une table des matières apparaît. `ask about this`, en tête du document, ouvre Ask pour interroger ce seul document.
+Ouvert sans mot-clé, il affiche d'abord les documents modifiés récemment ; saisissez des mots pour chercher. Les résultats montrent les lignes correspondantes et la section (diapositive, chapitre, titre) sous laquelle elles se trouvent. Appuyez sur un résultat pour ouvrir le document dans un tiroir à droite ; s'il a au moins trois sections, une table des matières apparaît. `Ouvrir en grand` lui donne tout l'écran, et un lien vers un autre document l'ouvre à la suite, avec un retour au précédent. `Poser une question à ce sujet`, sous le document, ouvre Ask pour interroger ce seul document.
 
 ## Ask : interroger les documents
 
@@ -52,7 +54,7 @@ Les textes en CP949 (EUC-KR) et en UTF-16 sont convertis à l'import. Les adress
 
 Vous pouvez laisser un autre hub du même Mac chercher et lire l'une de vos collections. Par exemple, les documents de méthode gardés dans votre hub personnel peuvent aussi être lus depuis celui du travail. Le partage se met en place uniquement depuis le hub qui détient les documents (le propriétaire). Le côté qui reçoit ne peut pas tirer à lui la collection d'un autre.
 
-- **Où le mettre en place.** Dans Manage du hub propriétaire, choisissez une collection : la carte Sharing s'y trouve. Choisissez un autre hub de ce Mac et appuyez sur `share`. La carte affiche sur une ligne chaque hub qui la lit, et `stop sharing` sur une ligne retire le partage. La ligne de la collection dans la liste porte aussi `shared with <hub>`.
+- **Où le mettre en place.** Dans Manage du hub propriétaire, choisissez une collection : la carte Sharing s'y trouve. Choisissez un autre hub de ce Mac et appuyez sur `share`. La carte affiche sur une ligne chaque hub qui la lit, et `stop sharing` sur une ligne retire le partage. La ligne au-dessus des documents de la collection dit aussi quels hubs la lisent.
 - **Le côté qui reçoit.** Dans Documents du hub qui reçoit, elle apparaît sous le nom `<collection>@<propriétaire>` avec `shared by <propriétaire>`. La personne et les sessions de ce hub (l'agent par défaut, les sessions des nœuds, la session réservée aux documents) la cherchent et la lisent.
 - **Lecture seule.** Côté réception, les propositions, les téléversements et les changements de réglages sont tous bloqués. Les modifications se font dans le hub propriétaire. L'original est unique et c'est le propriétaire qui l'a.
 - **Ce qui reste masqué.** Les documents que le propriétaire garde chez lui avec les chemins à masquer de la collection et avec never dans `_meta/share.yaml` n'apparaissent pas côté réception, car ce qui y est lu part vers le modèle avec le compte du hub qui reçoit.

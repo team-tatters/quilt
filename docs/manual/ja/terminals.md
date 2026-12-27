@@ -79,10 +79,10 @@ needs you と new output になったタブは強調色に変わり、そのタ�
 
 ## ターミナルのエージェントをハブにつなぐ
 
-ターミナルでふだんどおりに起動した Claude Code と Codex を、ハブにつなげます。設定は一度だけで済みます。`Connect agents` ウィザード（[はじめに](getting-started.md)）か、ターミナルのコマンドで行います。
+ターミナルでふだんどおりに起動した Claude Code、Codex、Antigravity（`agy`）を、ハブにつなげます。設定は一度だけで済みます。`Connect agents` ウィザード（[はじめに](getting-started.md)）か、ターミナルのコマンドで行います。
 
 ```bash
-hubctl mcp install          # このマシンの Claude Code と Codex の両方（claude または codex でひとつだけ）
+hubctl mcp install          # このマシンにある Claude Code・Codex・Antigravity のすべて（claude、codex、antigravity でひとつだけ）
 hubctl mcp remove           # 元に戻す
 ```
 
@@ -95,7 +95,7 @@ hubctl mcp remove           # 元に戻す
 
 ### Terminal bridges 画面
 
-ブリッジがひとつでもあると、Terminals パネルに **Terminal bridges** の行が表示されます。押すと、左にブリッジごとに 1 行（フォルダ、エージェント、どのターミナルか、状態 here・away・left、未読数）の表が、右に選んだブリッジでやりとりされたものの記録が表示されます。記録の受信した行は、`waiting · not read`、`read 14:02`、`answered` で状態を示します。
+ハブ画面に **Terminal bridges** タブがあり（コマンドパレットからも開けます）、いま見ているハブのブリッジを表示します。スマートフォンではこれまでどおり `Terminals › Bridges` にあります。左にブリッジごとに 1 行（フォルダ、エージェント、どのターミナルか、状態 here・away・left、未読数）の表が、右に選んだブリッジでやりとりされたものの記録が表示されます。記録の受信した行は、`waiting · not read`、`read 14:02`、`answered` で状態を示します。
 
 - **Send a message** で、そのブリッジにメッセージを送ります。
 - **Go to terminal** は、Quilt が開いたターミナルであれば、そのターミナルに移動します。
@@ -122,7 +122,7 @@ hubctl mcp remove           # 元に戻す
 
 ### メール通知
 
-ブリッジのメールボックスにまだ知らせていないメールがあり、ターミナルが休んでいる（20 秒間出力とキー入力がない）と、ハブがそのターミナルに 1 行入力して Enter を押します：`[Quilt] N new messages wait in your hub mailbox — read it with hub_inbox and handle it (answer each with hub_reply).` すぐに起こすモードで起動した Claude Code のように、メールが届くと自分でターンを始めるエージェントには入力しません。同じメールで二度知らせることはなく、あなたがそのターミナルに入力しているときは飛ばします。`<appliqué> settings › Terminal continuity` の `New hub mail` でオフにします。
+ブリッジのメールボックスにまだ知らせていないメールがあり、ターミナルが休んでいる（20 秒間出力とキー入力がない）と、ハブがそのターミナルに 1 行入力して Enter を押します：`[Quilt] New mail waits in your hub mailbox. Read it with hub_inbox and handle it (answer each with hub_reply).` すぐに起こすモードで起動した Claude Code のように、メールが届くと自分でターンを始めるエージェントには入力しません。同じメールで二度知らせることはなく、あなたがそのターミナルに入力しているときは飛ばします。ターミナルが許可や質問への回答を待っている間は何も入力しません。その間はターミナルの上にメールを知らせていないと表示され、回答してターミナルが休むと知らせます。画面を読めないときや、休んでいる入力欄が見えないときも入力しません。今は Claude Code・Codex・Antigravity の入力欄だけを見分けるので、ほかのエージェントにはこの行を入力しません。`<appliqué> settings › Terminal continuity` の `New hub mail` でオフにします。
 
 ## アカウントの切り替え
 

@@ -11,7 +11,7 @@ The work window has three parts from the left: the **rail**, a narrow column of 
 
 ## The rail and the panel
 
-The rail holds one button per area. From the top they are Inbox, Terminals, Boards, Agents, Nodes, Flows, Artifacts, Documents, Security and Hubs; Settings and the question mark (**Guide**) sit at its foot. The area names are in English in every language; hold the pointer on a button to see its name. Pressing an area opens its list in the panel, and pressing the same button again folds the panel away so the screen gets wider. The console remembers the area you chose and whether the panel was folded.
+The rail holds one button per area. From the top they are Inbox, Terminals, Boards, Nodes, Flows, Artifacts, Documents, Security and Hubs; Settings and the question mark (**Guide**) sit at its foot. The names are shown in the console's language, and this page writes them in English; hold the pointer on a button to see its name. Pressing an area opens its list in the panel together with the screen of that area you looked at last, and pressing the same button again folds the panel away so the screen gets wider. The `‹` in the panel's corner, the handle at the window's edge and `⌘B` (`Ctrl+B` on Windows and Linux; in a terminal that key goes to the terminal) also fold it and bring it back. Choosing another tab brings the list of its area. The console remembers the area you chose and whether the panel was folded.
 
 The Quilt mark at the very top of the rail opens the first screen (below). The tabs you had open stay where they are.
 
@@ -20,13 +20,12 @@ The rail shows a number only for what waits for a person: on Inbox, the things w
 **What each area's panel lists.** When the console knows more than one hub, the panel groups its list by hub, under a head with the hub's name and where it runs (`this machine` or `on another machine`). With one hub there is no head.
 
 - **Inbox.** What waits for you on each hub, five rows at most with the rest under `{n} more in the Inbox`; what you have read and what passed between agents are folded under `Read` and `Between agents`.
-- **Terminals.** The terminals on this machine, with `+` for a new terminal and the Terminals row that opens all of them. Agents, terminals and apps are grouped when there is more than one kind. A terminal whose program ended and that has been quiet for more than seven days folds under `Past`. When an agent started in a terminal is attached to the hub, a **Terminal bridges** row appears here ([Terminals](terminals.md)). Terminals of other machines and those `Shared with you` follow.
+- **Terminals.** The terminals on this machine, with `+` for a new terminal and the Terminals row that opens all of them. Agents, terminals and apps are grouped when there is more than one kind. A terminal whose program ended and that has been quiet for more than seven days folds under `Past`. Agents started in a terminal are on the hub's screen, in the **Terminal bridges** tab ([Terminals](terminals.md)). Terminals of other machines and those `Shared with you` follow.
 - **App rows.** In the apps group of Terminals, pressing a row such as Claude, Codex or LM Studio opens a small menu. In the desktop app, `Open <app>` brings that app to the front when it is on this machine. For LM Studio, `Models and Helper Model…` goes to `Settings › Agents and models › Helper model`; for an agent's app, `Connect Agents…` goes to Connect agents with that agent chosen. Quilt cannot see the conversations inside the app.
 - **Boards.** Each hub's boards, with `Start a new goal` and the Cover row; closed boards are folded ([HighFive and Jobs](highfive.md)).
-- **Agents.** Each hub's default agents and the nodes' sessions.
 - **Nodes.** Each hub's computers: this computer on top, the folders, containers and virtual machines inside it under it, then the other computers with `connected` or `not connected`, and `Add a node`. Documents, artifacts and model servers are not here ([Nodes](pieces.md)). Ones that are off fold into one line.
 - **Flows, Artifacts, Documents, Security.** Each hub's row for that screen; Documents also lists the document collections ([Documents](documents.md)).
-- **Hubs.** The hubs this console knows, each with its state. Pressing one switches to that hub, and Activity sits under the hub in front. The `+` (`Connect a hub`) opens the fourth station of `Settings › Setup`, `Other devices & hubs`, at that branch. Bringing in another device or a hub on another machine starts there, or at the two buttons at the head of `Settings › Devices and other hubs` ([The phone and devices](phone.md), [Handing off work and connecting hubs](handoffs.md)). `New hub here`, which puts one more hub on this machine, is in `Settings › Devices and other hubs › Hubs this app opens`, the command palette, and a line inside that station.
+- **Hubs.** The hubs this console knows, each with its state. Pressing one switches to that hub. Pressing someone else's hub opens its Connection and Send work; one of those that only takes work, or does not answer, opens them without switching. The `+` (`Connect a hub`) opens the fourth station of `Settings › Setup`, `Other devices & hubs`, at that branch. Bringing in another device or a hub on another machine starts there, or at the two buttons at the head of `Settings › Devices and other hubs` ([The phone and devices](phone.md), [Handing off work and connecting hubs](handoffs.md)). `New hub here`, which puts one more hub on this machine, is in `Settings › Devices and other hubs › Hubs this app opens`, the command palette, and a line inside that station.
 
 At the foot of the panel are the language and the usage number (for example `5h 59%`), the limit of the agent account in use now; pressing it opens `Settings › Agents and models › Account limits`. Settings at the foot of the rail opens the Setup page while any of Setup's four stations is left, and once all are done, the page you last looked at. Guide shows what works and what is missing on the hub you are looking at.
 
@@ -49,13 +48,16 @@ A pin or recent row whose hub is gone, not connected or not answering stays with
 
 ## The hub screen
 
-Press a hub in the Hubs panel (or ⌘0 for this machine's hub) to open it. Its tabs are **Summary**, **Activity**, and one tab for each default agent with its name, state and unread turns.
+Press a hub in the Hubs panel (or ⌘0 for this machine's hub) to open it. Its tabs are **Summary**, **Agents**, **Terminal bridges**, **Activity** and **Connection**; the head stays over all of them. Someone else's hub has two tabs, **Connection** and **Send work**.
 
-- **Summary.** The head has the hub's name, where it runs, one line on how many sessions are working and nodes awake, and `New terminal`, `Send file…` (when there is a connected hub, [Sending files](files.md)) and `Hand off work`. Below it come, in order: **Needs you**, what waits for you with `Open Inbox`, and the notice lines (for example, this machine has no hub yet, a newer hub is available — `update the hub` —, an instructions file was found); **Try these first**, until all three are done ([Getting started](getting-started.md)); a card when the default agent could not start; **Recent work** with the open handoffs; the **Nodes** card; and the jobs. The Summary has no card for the agents: each default agent has its own tab.
+- **Summary.** The head has the hub's name, where it runs, one line on how many sessions are working and nodes awake, and `New terminal`, `Send file…` (when there is a connected hub, [Sending files](files.md)) and `Hand off work`. Below it come, in order: **Needs you**, what waits for you with `Open Inbox`, and the notice lines (for example, this machine has no hub yet, a newer hub is available — `update the hub` —, an instructions file was found); **Try these first**, until all three are done ([Getting started](getting-started.md)); a card when the default agent could not start; **Recent work** with the open handoffs; the **Nodes** card; and the jobs. The Summary has no card for the agents: they are on the Agents tab.
+- **Agents.** The hub's default agents and its nodes' sessions, each with its state. Press one to open it there; `‹ Agents` goes back to the list (a node's agent opens its node).
+- **Terminal bridges.** The agents started in a terminal and attached to this hub ([Terminals](terminals.md)). The number on the tab is how many are here now, and unread messages are counted beside it.
 - **Activity.** The record of what happened in this hub. You can follow who handed what to whom all the way through.
-- **A default agent's tab.** The same screen as described in The default agent below.
+- **Connection.** How the hub is reached (network, address, last seen), what each of the two hubs may do on the other, what to try when it is not reached (with `Check the connection again`), and the ways to connect a hub or add a device. When someone else's hub lets this console look inside, its agents and activity are listed here.
+- **Send work** (someone else's hub). The sessions there that take work, each opening the Inbox's `Send…` at it, and `Send file…` where the connection allows it.
 
-On a desktop-width screen there is no Settings tab on the hub screen; Settings is at the foot of the rail.
+On a desktop-width screen there is no Settings tab on the hub screen; Settings is at the foot of the rail. On a phone the tabs are Summary, Activity, one per default agent, and Settings.
 
 ![A hub's Summary: what is waiting for you, the nodes and their states, recent work shown with open work, and jobs.](/captures/guide/applique.webp)
 
@@ -125,7 +127,7 @@ The desktop app stays in the Mac's menu bar (the notification area tray on Windo
 
 The default agent is one of `claude.main`, `codex.main` and `antigravity.main`. It does not start when the hub starts; the first message to that session starts it. Messages from the console, `hubctl send`, relays from other sessions, jobs and HighFive all start it, so there is no need to press start. A session that has not started shows as an empty ring, with "not started yet — the first message starts it" above the input. This is the normal state and nothing needs fixing.
 
-Press the default agent's tab on the hub screen, or its row in the Agents panel, to open its screen. The tabs are Conversation (the conversation), Terminal (the hub's shell and taking over the conversation), Handed out (work this session handed off) and What it is told (the instructions this session reads).
+Press the default agent's row on the hub screen's Agents tab to open its screen (on a phone, its tab or its row in Agents). The tabs are Conversation (the conversation), Terminal (the hub's shell and taking over the conversation), Handed out (work this session handed off) and What it is told (the instructions this session reads).
 
 What it is told is a read-only preview. It shows what each layer reads, but nothing is edited there: the link on the `Edited in one place, with Changes and Undo:` line under its head (`<appliqué> settings › Roles and instructions`) goes to the one place instructions are edited, which shows what would change first and takes it back with Undo.
 
@@ -158,7 +160,9 @@ If the default agent's program is not on that machine or could not start, a card
 
 ### When Codex or Antigravity is the default agent
 
-A hub with Codex as its default agent still does handing off, asking, nodes, jobs, the Inbox and HighFive. What only Claude has is Ask in Documents, reading PDFs page by page, the Terminal tab on the default agent's screen, and reading the account's usage. Antigravity reads MCP servers only from `agy`'s own settings, so to give it the hub's tools, add the quilt server to `agy`'s settings.
+A hub with Codex as its default agent still does handing off, asking, nodes, jobs, the Inbox and HighFive. What only Claude has is Ask in Documents, reading PDFs page by page, the Terminal tab on the default agent's screen, and reading the account's usage.
+
+**A hub with Antigravity alone.** What works: attaching `agy` started in a terminal to the hub and sending and receiving messages there, the hub's tools in it, and asking and answering other agents ([Terminals](terminals.md)). What does not work in this version: the default agent the hub starts (`antigravity.main`) does not get the hub's tools, instructions and approval rules by itself (`hubctl mcp install antigravity` is for `agy` in a terminal, which attaches as a terminal session of its own); a node cannot run Antigravity on a subscription account, as a node's Antigravity is Gemini CLI, which needs a model provider's address; and there is no model for judging (HighFive's medium): judging needs Claude Code or Codex. Drafts can also use a local model.
 
 ## Adding and removing hubs
 

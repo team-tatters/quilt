@@ -79,10 +79,10 @@ Los demás dispositivos (el móvil, la consola de otro PC) necesitan permiso par
 
 ## Conectar al hub los agentes de una terminal
 
-Puedes conectar al hub el Claude Code y el Codex que inicias en una terminal como siempre. Basta con configurarlo una vez, con el asistente `Connect agents` ([Primeros pasos](getting-started.md)) o con un comando en la terminal.
+Puedes conectar al hub el Claude Code, el Codex y el Antigravity (`agy`) que inicias en una terminal como siempre. Basta con configurarlo una vez, con el asistente `Connect agents` ([Primeros pasos](getting-started.md)) o con un comando en la terminal.
 
 ```bash
-hubctl mcp install          # Claude Code y Codex de esta máquina, los dos (con claude o codex, solo uno)
+hubctl mcp install          # todos los de esta máquina: Claude Code, Codex y Antigravity (con claude, codex o antigravity, solo uno)
 hubctl mcp remove           # deshacerlo
 ```
 
@@ -95,7 +95,7 @@ A partir de ahí, cuando inicias un agente en una terminal, esa terminal se cone
 
 ### La pantalla Terminal bridges
 
-Si hay al menos un puente, aparece una fila **Terminal bridges** en el panel Terminals. Al pulsarla, a la izquierda aparece una tabla con una fila por puente (carpeta, agente, qué terminal es, estado here · away · left y número de no leídos), y a la derecha, el registro de lo que pasó por el puente elegido. Las filas entrantes del registro indican su estado con `waiting · not read`, `read 14:02` o `answered`.
+La pantalla del hub tiene una pestaña **Terminal bridges** (también se abre desde la paleta de comandos); muestra los puentes del hub que estás mirando. En un teléfono sigue en `Terminals › Bridges`. A la izquierda aparece una tabla con una fila por puente (carpeta, agente, qué terminal es, estado here · away · left y número de no leídos), y a la derecha, el registro de lo que pasó por el puente elegido. Las filas entrantes del registro indican su estado con `waiting · not read`, `read 14:02` o `answered`.
 
 - **Send a message** envía un mensaje a ese puente.
 - **Go to terminal** te lleva a esa terminal, si es una terminal que abrió Quilt.
@@ -122,7 +122,7 @@ Cuando Claude Code en un terminal pide un permiso o te hace una pregunta, y est�
 
 ### Aviso de correo
 
-Si en el buzón del puente hay correo del que todavía no se ha avisado y la terminal está en reposo (20 segundos sin salida ni pulsaciones), el hub escribe una línea en esa terminal y pulsa Enter: `[Quilt] N new messages wait in your hub mailbox — read it with hub_inbox and handle it (answer each with hub_reply).` No lo escribe a los agentes que abren un turno por su cuenta cuando llega correo, como un Claude Code iniciado con despertar al instante. No avisa dos veces del mismo correo, y se lo salta si estás escribiendo en esa terminal. Se desactiva con `New hub mail`, en `<hub> settings › Terminal continuity`.
+Si en el buzón del puente hay correo del que todavía no se ha avisado y la terminal está en reposo (20 segundos sin salida ni pulsaciones), el hub escribe una línea en esa terminal y pulsa Enter: `[Quilt] New mail waits in your hub mailbox. Read it with hub_inbox and handle it (answer each with hub_reply).` No lo escribe a los agentes que abren un turno por su cuenta cuando llega correo, como un Claude Code iniciado con despertar al instante. No avisa dos veces del mismo correo, y se lo salta si estás escribiendo en esa terminal. Mientras la terminal espera tu respuesta a un permiso o a una pregunta, no escribe nada: una línea sobre la terminal dice que no se ha avisado del correo, y el hub avisa cuando hayas respondido y la terminal esté en reposo. Tampoco escribe si no puede leer la pantalla o si no se ve una línea de entrada en reposo. Por ahora solo reconoce las de Claude Code, Codex y Antigravity, así que a otros agentes no les escribe esa línea. Se desactiva con `New hub mail`, en `<hub> settings › Terminal continuity`.
 
 ## Cambiar de cuenta
 

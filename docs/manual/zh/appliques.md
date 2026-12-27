@@ -11,7 +11,7 @@ description: 控制台的图标栏、面板、首屏和中枢画面、按你要�
 
 ## 图标栏和面板
 
-图标栏中每个区域有一个按钮。自上而下是 Inbox、Terminals、Boards、Agents、Nodes、Flows、Artifacts、Documents、Security 和 Hubs；设置和问号（**Guide**）在最下方。区域名称在所有语言中都是英文，把指针停在按钮上可以看到名称。点击一个区域，面板中会打开它的列表；再次点击同一个按钮，面板就会收起，画面随之变宽。控制台会记住你选的区域以及面板是否收起。
+图标栏中每个区域有一个按钮。自上而下是 Inbox、Terminals、Boards、Nodes、Flows、Artifacts、Documents、Security 和 Hubs；设置和问号（**Guide**）在最下方。区域名称以控制台的语言显示，本页用英文书写；把指针停在按钮上可以看到名称。点击一个区域，面板中会打开它的列表，同时打开你在该区域最后查看的画面；再次点击同一个按钮，面板就会收起，画面随之变宽。面板角上的 `‹`、收起后留在窗口边缘的把手，以及 `⌘B`（Windows 和 Linux 上是 `Ctrl+B`，在终端中该按键交给终端）也能收起和展开面板。选择另一个标签页时，面板会显示它所属区域的列表。控制台会记住你选的区域以及面板是否收起。
 
 图标栏最上方的 Quilt 标志会打开首屏（见下）。已打开的标签页保持原样。
 
@@ -20,13 +20,12 @@ description: 控制台的图标栏、面板、首屏和中枢画面、按你要�
 **各区域的面板中有什么。** 当控制台知道不止一个中枢时，面板中的列表按中枢分组，标题处是中枢的名称和它运行的位置（`this machine` 或 `on another machine`）。只有一个中枢时没有标题。
 
 - **Inbox。** 各中枢上等待你的事项，最多五行，其余收在 `收件箱中还有 {n} 项` 中；已读的和代理之间往来的分别收在 `Read` 和 `Between agents` 下。
-- **Terminals。** 这台机器上的终端，`+` 用来新建终端，Terminals 一行会打开全部终端。有不止一种时，按代理、终端、应用分组。程序已结束且安静超过七天的终端收在 `Past` 下。在终端中启动的代理接入中枢后，这里会出现一行 **Terminal bridges**（[终端](terminals.md)）。其后是其他机器的终端和 `Shared with you`。
+- **Terminals。** 这台机器上的终端，`+` 用来新建终端，Terminals 一行会打开全部终端。有不止一种时，按代理、终端、应用分组。程序已结束且安静超过七天的终端收在 `Past` 下。在终端中启动的代理在中枢画面的 **Terminal bridges** 标签页（[终端](terminals.md)）。其后是其他机器的终端和 `Shared with you`。
 - **应用行。** 在 Terminals 的应用组中，点击 Claude、Codex、LM Studio 这类行会弹出一个小菜单。在桌面应用中，当该应用在这台机器上时，`Open <应用>` 会把它调到前台。LM Studio 的 `Models and Helper Model…` 前往 `设置 › 代理与模型 › 草稿助手`，代理的应用的 `Connect Agents…` 前往已选中该代理的“连接代理”。应用内的对话 Quilt 看不到。
 - **Boards。** 各中枢的看板，有 `Start a new goal` 和 Cover 一行；已关闭的看板收起（[HighFive 与 Jobs](highfive.md)）。
-- **Agents。** 各中枢的默认代理和节点的会话。
 - **Nodes。** 各中枢的电脑：这台电脑在最上面，其中的文件夹、容器、虚拟机在它下面，然后是带有 `已连接` · `未连接` 的其他电脑，并有 `Add a node`。文档、产物、模型服务器不在这里（[节点](pieces.md)）。关闭的合并为一行。
 - **Flows、Artifacts、Documents、Security。** 各中枢通往该画面的一行；Documents 中还列出文档集（[Documents](documents.md)）。
-- **Hubs。** 这个控制台知道的中枢，各带状态。点击一个即切换到该中枢，Activity 位于最前面的中枢之下。`+`（`Connect a hub`）会把 `设置 › 开始` 的第四个环节 `其他设备和中枢` 打开到该分支。接入其他设备或其他机器上的中枢，从这里开始，或者从 `设置 › 设备与其他中枢` 顶部的两个按钮开始（[手机与设备](phone.md)、[传递工作与连接中枢](handoffs.md)）。在这台机器上再放一个中枢的 `New hub here` 位于 `设置 › 设备与其他中枢 › 此应用打开的中枢`、命令面板以及这个环节中的一行里。
+- **Hubs。** 这个控制台知道的中枢，各带状态。点击一个即切换到该中枢。点击别人的中枢会打开它的 Connection 和 Send work；其中只接收工作或没有响应的中枢，会在不切换的情况下打开它们。`+`（`Connect a hub`）会把 `设置 › 开始` 的第四个环节 `其他设备和中枢` 打开到该分支。接入其他设备或其他机器上的中枢，从这里开始，或者从 `设置 › 设备与其他中枢` 顶部的两个按钮开始（[手机与设备](phone.md)、[传递工作与连接中枢](handoffs.md)）。在这台机器上再放一个中枢的 `New hub here` 位于 `设置 › 设备与其他中枢 › 此应用打开的中枢`、命令面板以及这个环节中的一行里。
 
 面板最下方是语言和用量数字（例如 `5h 59%`），它是当前所用代理账号的限额，点击会打开 `设置 › 代理与模型 › 账户限额`。图标栏最下方的设置在“开始”的四个环节中还有任何一个未完成时打开“开始”页面，全部完成后则打开你最后查看的页面。Guide 显示当前查看的中枢中哪些可用、缺少什么。
 
@@ -49,13 +48,16 @@ description: 控制台的图标栏、面板、首屏和中枢画面、按你要�
 
 ## 中枢画面
 
-在 Hubs 面板中点击一个中枢（本机的中枢可按 ⌘0）即可打开。标签页有 **Summary**、**Activity**，以及每个默认代理一个标签页，上面显示它的名称、状态和未读的轮次。
+在 Hubs 面板中点击一个中枢（本机的中枢可按 ⌘0）即可打开。标签页有 **Summary**、**Agents**、**Terminal bridges**、**Activity** 和 **Connection**，页头在所有标签页上保持显示。别人的中枢有两个标签页：**Connection** 和 **Send work**。
 
-- **Summary。** 顶部有中枢的名称、它运行的位置、一行说明有多少会话在工作和多少节点醒着，以及 `New terminal`、`Send file…`（有已连接的中枢时，[发送文件](files.md)）和 `Hand off work`。其下依次是：**Needs you**（等待你处理的事项和 `Open Inbox`，以及通知行，例如这台机器上还没有中枢、有更新的中枢——`update the hub`——、发现了指令文件）；在三件事都完成之前显示的 **Try these first**（[入门](getting-started.md)）；默认代理未能启动时的一张卡片；带有未结交接的 **Recent work**；**Nodes** 卡片；以及任务。Summary 中没有代理的卡片：每个默认代理都有自己的标签页。
+- **Summary。** 顶部有中枢的名称、它运行的位置、一行说明有多少会话在工作和多少节点醒着，以及 `New terminal`、`Send file…`（有已连接的中枢时，[发送文件](files.md)）和 `Hand off work`。其下依次是：**Needs you**（等待你处理的事项和 `Open Inbox`，以及通知行，例如这台机器上还没有中枢、有更新的中枢——`update the hub`——、发现了指令文件）；在三件事都完成之前显示的 **Try these first**（[入门](getting-started.md)）；默认代理未能启动时的一张卡片；带有未结交接的 **Recent work**；**Nodes** 卡片；以及任务。Summary 中没有代理的卡片：代理在 Agents 标签页。
+- **Agents。** 中枢的默认代理和节点的会话，各带状态。点击一个即在原处打开，`‹ Agents` 返回列表（节点的代理会打开其节点）。
+- **Terminal bridges。** 在终端中启动并接入此中枢的代理（[终端](terminals.md)）。标签页上的数字是当前在线的数量，未读消息在旁边另计。
 - **Activity。** 这个中枢中发生过的事的记录。可以一直追踪到底：谁把什么交给了谁。
-- **默认代理的标签页。** 与下面“默认代理”中所述的画面相同。
+- **Connection。** 中枢如何连到（网络、地址、最后一次看到的时间）、两个中枢在对方那里可以做什么、连不上时可以尝试什么（`再次检查连接`），以及连接中枢或添加设备的方法。如果别人的中枢允许此控制台查看内部，它的代理和活动会列在这里。
+- **Send work**（别人的中枢）。那里接收工作的会话，每个都会打开面向它的 Inbox `Send…`；连接允许时还有 `Send file…`。
 
-在桌面宽度的画面上，中枢画面没有设置标签页；设置在图标栏最下方。
+在桌面宽度的画面上，中枢画面没有设置标签页；设置在图标栏最下方。在手机上，标签页为 Summary、Activity、每个默认代理一个，以及 Settings。
 
 ![中枢的 Summary：等待你处理的事项、各节点及其状态、带有未结工作的近期工作，以及任务。](/captures/guide/applique.webp)
 
@@ -125,7 +127,7 @@ description: 控制台的图标栏、面板、首屏和中枢画面、按你要�
 
 默认代理是 `claude.main`、`codex.main`、`antigravity.main` 之一。它不会在中枢启动时一起启动，而是由发往该会话的第一条消息启动。从控制台发送的话、`hubctl send`、其他会话的转发、任务、HighFive 都会启动它，因此不需要另外点击启动。尚未启动的会话显示为空心圆环，输入框上方显示“not started yet — the first message starts it”。这是无需修复的正常状态。
 
-点击中枢画面中默认代理的标签页，或 Agents 面板中它的那一行，即可打开其画面。标签页有 Conversation（对话）、Terminal（中枢的 shell 以及接手对话）、Handed out（这个会话交出去的工作）、What it is told（这个会话读取的指令）。
+在中枢画面的 Agents 标签页中点击默认代理的那一行，即可打开其画面（在手机上，点它的标签页或 Agents 中它的那一行）。标签页有 Conversation（对话）、Terminal（中枢的 shell 以及接手对话）、Handed out（这个会话交出去的工作）、What it is told（这个会话读取的指令）。
 
 What it is told 是只读的预览。它显示每一层读取的内容，但在这里不编辑任何东西：标题下方 `Edited in one place, with Changes and Undo:` 那一行中的链接（`<中枢> settings › Roles and instructions`）通往编辑指令的唯一位置，那里会先显示将要改变什么，并可以用 Undo 撤回。
 
@@ -158,7 +160,9 @@ What it is told 是只读的预览。它显示每一层读取的内容，但在�
 
 ### Codex 或 Antigravity 担任默认代理时
 
-以 Codex 为默认代理的中枢，交接、提问、节点、任务、Inbox、HighFive 都照常可用。只有 Claude 才有的是 Documents 的 Ask、PDF 的按页读取、默认代理画面中的 Terminal 标签页，以及读取账号用量。Antigravity 只从 `agy` 自己的设置中读取 MCP 服务器，因此要给它中枢工具，需在 `agy` 的设置中添加 quilt 服务器。
+以 Codex 为默认代理的中枢，交接、提问、节点、任务、Inbox、HighFive 都照常可用。只有 Claude 才有的是 Documents 的 Ask、PDF 的按页读取、默认代理画面中的 Terminal 标签页，以及读取账号用量。
+
+**只有 Antigravity 的中枢。** 可以做到的：把在终端里启动的 `agy` 接到中枢上收发消息、在其中使用中枢工具，以及与其他代理互相提问和回答（[终端](terminals.md)）。这个版本做不到的：中枢启动的默认代理（`antigravity.main`）不会自动获得中枢工具、指示和审批规则（`hubctl mcp install antigravity` 用于终端里的 `agy`，它会作为单独的终端会话接入）；节点上不能用订阅账号运行 Antigravity，因为节点上的 Antigravity 是需要模型提供方地址的 Gemini CLI；也没有负责判定（HighFive 的 medium）的模型：判定需要 Claude Code 或 Codex。草稿也可以用本地模型。
 
 ## 添加和移除中枢
 

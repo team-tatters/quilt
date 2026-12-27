@@ -9,7 +9,7 @@ Quilt gathers the places where agents work (nodes) under one hub on each device,
 
 | Term | Meaning |
 |---|---|
-| hub | The background service on a device, together with its nodes and its default agent. It starts agent sessions, hands off work, keeps records, and connects to other hubs. On screen each hub is a row in the Hubs panel, and its nodes and default agent are grouped by hub in the Nodes and Agents panels. One runs on each device, and several on one machine also work |
+| hub | The background service on a device, together with its nodes and its default agent. It starts agent sessions, hands off work, keeps records, and connects to other hubs. On screen each hub is a row in the Hubs panel, its default agent is on the Agents tab of the hub screen, and its nodes are grouped by hub in the Nodes panel. One runs on each device, and several on one machine also work |
 | node | A computer the hub runs commands on or watches. It is described by place, connection and permission. On screen, the list of nodes is Nodes |
 | computer | A row of the node list. `This computer` is one per hub and cannot be deleted; another computer shows `connected` or `not connected` |
 | place · connection · permission | The three words for a computer: where it is, how the hub reaches it, and how far an agent may go there |
@@ -34,7 +34,7 @@ Quilt gathers the places where agents work (nodes) under one hub on each device,
 | collection | A collection of documents in Documents. Either a folder you point at or files you upload |
 | Helper model | The model that drafts flows, HighFive guidance and Explain. It decides nothing |
 | Model servers | The addresses of models. The LM Studio, Ollama and SGLang found on this computer and the OpenAI-compatible addresses you added are in one list in `Settings › Agents and models › Model servers`. They are not nodes ([Local models](local-models.md)) |
-| Basic features | Documents and artifacts. Where boards, mock-ups and search keep their files; they are not nodes. `Settings › Basic features` |
+| Basic features | Documents and artifacts. Where boards, mock-ups and search keep their files; they are not nodes. On the phone, `Settings › Basic features`; on other screens, the rail's Documents and Artifacts |
 | Skills and plugins | The plugins · marketplaces · skills agents have installed. Only a person applies changes; agents only propose |
 | connection code | A one-time code that connects a device or a hub. It can be used only once, within 10 minutes |
 | connection card | The card that shows a connected hub and the permissions in each direction. It is in `<appliqué> settings › Incoming: connected here` |

@@ -79,10 +79,10 @@ Other devices (a phone, the console on another PC) need permission to use this m
 
 ## Attaching a terminal's agent to the hub
 
-You can attach Claude Code and Codex that you start as usual in a terminal to the hub. You set it up only once, with the `Connect agents` wizard ([Getting started](getting-started.md)) or a command in the terminal.
+You can attach Claude Code, Codex and Antigravity (`agy`) that you start as usual in a terminal to the hub. You set it up only once, with the `Connect agents` wizard ([Getting started](getting-started.md)) or a command in the terminal.
 
 ```bash
-hubctl mcp install          # both Claude Code and Codex on this machine (claude or codex for just one)
+hubctl mcp install          # every one of Claude Code, Codex and Antigravity on this machine (claude, codex or antigravity for just one)
 hubctl mcp remove           # undo
 ```
 
@@ -95,7 +95,7 @@ After that, when you start an agent in a terminal, that terminal attaches to the
 
 ### The Terminal bridges screen
 
-When there is at least one bridge, a **Terminal bridges** row appears in the Terminals panel. Press it and you see, on the left, a table with one row per bridge (folder, agent, which terminal, state here · away · left, unread count), and on the right, the record of what passed through the chosen bridge. Incoming lines in the record give their state as `waiting · not read`, `read 14:02` or `answered`.
+The hub's screen has a **Terminal bridges** tab (the command palette opens it too); it shows the bridges of the hub you are looking at. On a phone it stays under `Terminals › Bridges`. On the left is a table with one row per bridge (folder, agent, which terminal, state here · away · left, unread count), and on the right, the record of what passed through the chosen bridge. Incoming lines in the record give their state as `waiting · not read`, `read 14:02` or `answered`.
 
 - **Send a message** sends a message to that bridge.
 - **Go to terminal** goes to that terminal if Quilt opened it.
@@ -122,7 +122,7 @@ When Claude Code in a terminal asks for a permission or asks you a question, and
 
 ### The mail nudge
 
-When a bridge's mailbox has mail not yet announced and the terminal is idle (no output and no key input for 20 seconds), the hub types one line into that terminal and presses Enter: `[Quilt] N new messages wait in your hub mailbox — read it with hub_inbox and handle it (answer each with hub_reply).` It does not type to an agent that opens a turn by itself when mail arrives, such as Claude Code started with waking at once. It does not announce the same mail twice, and it skips the terminal while you are typing in it. Turn it off with `New hub mail` in `<appliqué> settings › Terminal continuity`.
+When a bridge's mailbox has mail not yet announced and the terminal is idle (no output and no key input for 20 seconds), the hub types one line into that terminal and presses Enter: `[Quilt] New mail waits in your hub mailbox. Read it with hub_inbox and handle it (answer each with hub_reply).` It does not type to an agent that opens a turn by itself when mail arrives, such as Claude Code started with waking at once. It does not announce the same mail twice, and it skips the terminal while you are typing in it. While the terminal waits for your answer to a permission or a question, it types nothing: a line over the terminal says the mail was not announced, and the hub announces it once you have answered and the terminal is idle. It also types nothing when the screen cannot be read or shows no input line at rest. For now it knows those of Claude Code, Codex and Antigravity, so other agents get no such line. Turn it off with `New hub mail` in `<appliqué> settings › Terminal continuity`.
 
 ## Switching accounts
 

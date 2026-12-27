@@ -5,7 +5,7 @@ description: Documents, donde tú y las sesiones compartís los documentos de un
 
 # Documents y búsqueda en la KB
 
-**Documents** es donde tú y las sesiones compartís los documentos de un hub. Una carpeta de Markdown que indicas o los archivos que subes (PDF, documentos de Office, tablas, correo, etc.) se convierten en documentos. Lo que encuentras tú y lo que encuentra una sesión con `kb_search` es lo mismo, y las sesiones no pueden editar un documento directamente: dejan una propuesta. Se abre con el panel Documents de la barra de iconos (`All documents`), y sus filas de colección lo abren con esa colección ya elegida. Tiene cuatro pestañas: Ask, Search, Manage y Proposals.
+**Documents** es donde tú y las sesiones compartís los documentos de un hub. Una carpeta de Markdown que indicas o los archivos que subes (PDF, documentos de Office, tablas, correo, etc.) se convierten en documentos. Lo que encuentras tú y lo que encuentra una sesión con `kb_search` es lo mismo, y las sesiones no pueden editar un documento directamente: dejan una propuesta. Se abre con el panel Documents de la barra de iconos (`All documents`), y sus filas de colección lo abren con esa colección ya elegida. Tiene cuatro pestañas: Search, Ask, Manage y Proposals.
 
 ![Documents › Search: las líneas que coinciden bajo los títulos de sus secciones, y el documento abierto al lado.](/captures/guide/documents.webp)
 
@@ -16,11 +16,13 @@ Los documentos van en colecciones (collection). Hay dos tipos.
 - **Point at a folder**: indica una carpeta de Markdown que ya tienes. Los archivos se quedan donde están.
 - **Upload here**: el hub guarda los archivos que subes.
 
-`+ new collection`, en la pestaña Manage, pide un nombre (minúsculas inglesas, números y guiones) y el tipo. Si eliges una carpeta con Knowledge base en Add a node, se crea la misma colección. La fila de una colección muestra el número de documentos, el tipo y el método de búsqueda. Quilt no tiene un indexador propio. Por defecto se usa plain scan, que recorre los documentos en cada búsqueda sin índice, y si en los ajustes de la colección escribes un motor de búsqueda (el comando de un servidor MCP que busca documentos), busca ese motor.
+En un equipo, una colección se crea en cuatro pasos: elegir la carpeta y un nombre (minúsculas inglesas, números y guiones), elegir quién la lee, crear el índice y probarla, lo que termina con un documento abierto. Un hub sin documentos muestra estos pasos enseguida; si ya los hay, pulsa «Añadir una colección». «Editar», sobre los documentos de la colección elegida, usa los mismos pasos para cambiar la carpeta o quién la lee. Los documentos de la carpeta anterior desaparecen de las búsquedas, y otros hubs leen la nueva solo si los eliges de nuevo. En un teléfono, `+ new collection`, en la pestaña Manage, pide el nombre y el tipo.
+
+Las filas del panel izquierdo muestran el número de documentos de cada colección. Sobre los documentos de la colección elegida, una línea muestra cuántos hay, quién la lee, el tipo y el método de búsqueda. Quilt no tiene un indexador propio. Por defecto se usa plain scan, que recorre los documentos en cada búsqueda sin índice, y si en los ajustes de la colección escribes un motor de búsqueda (el comando de un servidor MCP que busca documentos), busca ese motor.
 
 ## Search: buscar
 
-Si lo abres sin ninguna palabra, aparecen primero los documentos cambiados recientemente; si escribes palabras, busca. Los resultados muestran las líneas que coinciden y bajo qué sección (diapositiva, capítulo, título) está cada línea. Al pulsar un resultado, el documento se abre a la derecha, y si tiene tres secciones o más, aparece un índice. `ask about this`, en la cabecera del documento, abre Ask para preguntar solo sobre ese documento.
+Si lo abres sin ninguna palabra, aparecen primero los documentos cambiados recientemente; si escribes palabras, busca. Los resultados muestran las líneas que coinciden y bajo qué sección (diapositiva, capítulo, título) está cada línea. Al pulsar un resultado, el documento se abre en un cajón a la derecha, y si tiene tres secciones o más, aparece un índice. `Abrir en grande` le da toda la pantalla, y un enlace a otro documento lo abre a continuación, con la vuelta al anterior. `Preguntar sobre esto`, bajo el documento, abre Ask para preguntar solo sobre ese documento.
 
 ## Ask: preguntar a los documentos
 
@@ -52,7 +54,7 @@ El texto en CP949 (EUC-KR) y UTF-16 se convierte al recibirlo. Las direcciones w
 
 Puedes dejar que otro hub del mismo Mac busque y lea una de tus colecciones. Por ejemplo, los documentos de metodología que guardas en tu hub personal también se pueden leer en el del trabajo. El uso compartido solo se activa desde el hub que tiene los documentos (el propietario). El lado que recibe no puede traerse la colección de otro.
 
-- **Dónde se activa.** En Manage del hub propietario, elige una colección y verás la tarjeta Sharing. Elige otro hub de este Mac y pulsa `share`. La tarjeta muestra en una línea cada hub que la lee ahora, y `stop sharing` en esa línea la retira. La fila de la colección en la lista también lleva `shared with <hub>`.
+- **Dónde se activa.** En Manage del hub propietario, elige una colección y verás la tarjeta Sharing. Elige otro hub de este Mac y pulsa `share`. La tarjeta muestra en una línea cada hub que la lee ahora, y `stop sharing` en esa línea la retira. La línea sobre los documentos de la colección también dice qué hubs la leen.
 - **El lado que recibe.** En Documents del hub que recibe aparece como `<colección>@<propietario>` con `shared by <propietario>`. La persona y las sesiones de ese hub (el agente predeterminado, las sesiones de los nodos y la sesión solo de documentos) la buscan y la leen.
 - **Solo lectura.** En el lado que recibe se bloquean las propuestas, las subidas y los cambios de ajustes. Los cambios se hacen en el hub propietario. El original es uno solo y lo tiene el propietario.
 - **Lo que queda oculto.** Los documentos que el propietario guarda para sí con las rutas ocultas de la colección y con never en `_meta/share.yaml` no aparecen en el lado que recibe, porque lo que se lee allí va al modelo con la cuenta del hub que recibe.

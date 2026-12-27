@@ -9,7 +9,7 @@ Quilt réunit sur un hub par appareil les lieux où travaillent les agents (les 
 
 | Terme | À l'écran | Signification |
 |---|---|---|
-| Hub | hub | Un service d'arrière-plan qui tourne à raison d'un par appareil. Il lance les sessions d'agent, transmet le travail, garde l'historique et se relie aux autres hubs. À l'écran chaque hub est une ligne du panneau Hubs, et ses nœuds et son agent par défaut sont groupés par hub dans les panneaux Nodes et Agents |
+| Hub | hub | Un service d'arrière-plan qui tourne à raison d'un par appareil. Il lance les sessions d'agent, transmet le travail, garde l'historique et se relie aux autres hubs. À l'écran chaque hub est une ligne du panneau Hubs, son agent par défaut est dans l'onglet Agents de l'écran du hub, et ses nœuds sont groupés par hub dans le panneau Nodes |
 | Nœud | node | Un ordinateur sur lequel le hub exécute des commandes ou qu'il surveille. Il se décrit par emplacement, connexion et autorisation. À l'écran, la liste des nœuds s'appelle Nodes |
 | Ordinateur | This computer · Other computer | Une ligne de la liste des nœuds. `Cet ordinateur` est unique pour chaque hub et ne peut pas être supprimé ; un autre ordinateur affiche `connecté` ou `non connecté` |
 | Emplacement · connexion · autorisation | Place · Connection · Permission | Les trois mots d'un ordinateur : où il est, comment le hub l'atteint et jusqu'où un agent peut aller |
@@ -34,7 +34,7 @@ Quilt réunit sur un hub par appareil les lieux où travaillent les agents (les 
 | Collection de documents | collection | Un ensemble de documents dans Documents. Un dossier désigné, ou des fichiers téléversés |
 | Modèle d'assistance | Helper model | Le modèle qui rédige les brouillons des flux, des instructions de HighFive et d'Explain. Il ne décide de rien |
 | Serveurs de modèles | Model servers | Les adresses de modèles. Les LM Studio, Ollama et SGLang trouvés sur cet ordinateur et les adresses compatibles OpenAI que vous avez ajoutées sont dans une seule liste dans `Réglages › Agents et modèles › Serveurs de modèles`. Ce ne sont pas des nœuds ([Modèles locaux](local-models.md)) |
-| Fonctions de base | Basic features | Les documents et les artefacts. Là où tableaux, maquettes et recherche gardent leurs fichiers ; ce ne sont pas des nœuds. `Réglages › Fonctions de base` |
+| Fonctions de base | Basic features | Les documents et les artefacts. Là où tableaux, maquettes et recherche gardent leurs fichiers ; ce ne sont pas des nœuds. Sur le téléphone, `Réglages › Fonctions de base` ; sur les autres écrans, Documents et Artifacts de la barre d'icônes |
 | Skills et plugins | Skills and plugins | Les plugins · marketplaces · skills installés par les agents. Seule une personne hub les changements ; les agents ne font que proposer |
 | Code de connexion | connection code | Un code à usage unique qui relie un appareil ou un hub. Il ne sert qu'une fois, dans les 10 minutes |
 | Carte de connexion | connection card | La carte qui montre un hub relié et les autorisations dans chaque sens. Elle se trouve dans `<hub> settings › Incoming: connected here` |

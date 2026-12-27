@@ -79,10 +79,10 @@ Les autres appareils (téléphone, console d'un autre PC) doivent recevoir une a
 
 ## Rattacher au hub l'agent d'un terminal
 
-Les Claude Code et Codex que vous lancez comme d'habitude dans un terminal peuvent être rattachés au hub. Il suffit de le configurer une fois, avec l'assistant `Connect agents` ([Premiers pas](getting-started.md)) ou avec une commande dans le terminal.
+Les Claude Code, Codex et Antigravity (`agy`) que vous lancez comme d'habitude dans un terminal peuvent être rattachés au hub. Il suffit de le configurer une fois, avec l'assistant `Connect agents` ([Premiers pas](getting-started.md)) ou avec une commande dans le terminal.
 
 ```bash
-hubctl mcp install          # Claude Code et Codex de cette machine (claude ou codex pour un seul)
+hubctl mcp install          # Claude Code, Codex et Antigravity de cette machine, tous ceux présents (claude, codex ou antigravity pour un seul)
 hubctl mcp remove           # annuler
 ```
 
@@ -95,7 +95,7 @@ Ensuite, quand vous lancez un agent dans un terminal, ce terminal se rattache au
 
 ### L'écran Terminal bridges
 
-Dès qu'il existe au moins un pont, une ligne **Terminal bridges** apparaît dans le panneau Terminals. Appuyez dessus : à gauche, un tableau avec une ligne par pont (dossier, agent, terminal concerné, état here · away · left, nombre de non-lus) ; à droite, l'historique de ce qui est passé par le pont choisi. Les lignes entrantes de l'historique indiquent leur état avec `waiting · not read`, `read 14:02` ou `answered`.
+L'écran du hub a un onglet **Terminal bridges** (la palette de commandes l'ouvre aussi) ; il montre les ponts du hub que vous regardez. Sur un téléphone, il reste sous `Terminals › Bridges`. À gauche, un tableau avec une ligne par pont (dossier, agent, terminal concerné, état here · away · left, nombre de non-lus) ; à droite, l'historique de ce qui est passé par le pont choisi. Les lignes entrantes de l'historique indiquent leur état avec `waiting · not read`, `read 14:02` ou `answered`.
 
 - **Send a message** envoie un message à ce pont.
 - **Go to terminal** vous amène au terminal, si c'est Quilt qui l'a ouvert.
@@ -122,7 +122,7 @@ Quand Claude Code dans un terminal demande une autorisation ou vous pose une que
 
 ### Rappel de courrier
 
-Quand la boîte aux lettres du pont contient du courrier pas encore signalé et que le terminal est au repos (ni sortie ni frappe pendant 20 secondes), le hub tape une ligne dans ce terminal et appuie sur Entrée : `[Quilt] N new messages wait in your hub mailbox — read it with hub_inbox and handle it (answer each with hub_reply).` Il ne tape rien pour un agent qui ouvre lui-même un tour à l'arrivée du courrier, comme un Claude Code lancé avec le réveil immédiat. Il ne prévient jamais deux fois pour le même courrier, et passe son tour si vous êtes en train de taper dans ce terminal. Désactivez-le avec `New hub mail` dans `<hub> settings › Terminal continuity`.
+Quand la boîte aux lettres du pont contient du courrier pas encore signalé et que le terminal est au repos (ni sortie ni frappe pendant 20 secondes), le hub tape une ligne dans ce terminal et appuie sur Entrée : `[Quilt] New mail waits in your hub mailbox. Read it with hub_inbox and handle it (answer each with hub_reply).` Il ne tape rien pour un agent qui ouvre lui-même un tour à l'arrivée du courrier, comme un Claude Code lancé avec le réveil immédiat. Il ne prévient jamais deux fois pour le même courrier, et passe son tour si vous êtes en train de taper dans ce terminal. Tant que le terminal attend votre réponse à une autorisation ou à une question, il ne tape rien : une ligne au-dessus du terminal dit que le courrier n’a pas été signalé, et le hub le signale une fois que vous avez répondu et que le terminal est au repos. Il ne tape rien non plus si l’écran ne peut pas être lu ou ne montre pas de ligne de saisie au repos. Pour l’instant, il ne reconnaît que celles de Claude Code, Codex et Antigravity : les autres agents ne reçoivent pas cette ligne. Désactivez-le avec `New hub mail` dans `<hub> settings › Terminal continuity`.
 
 ## Changer de compte
 

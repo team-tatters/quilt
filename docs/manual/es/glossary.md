@@ -9,7 +9,7 @@ Quilt reúne en un hub por dispositivo los lugares donde trabajan los agentes (l
 
 | Término | En pantalla | Significado |
 |---|---|---|
-| Hub | hub | Un servicio en segundo plano que se ejecuta uno por dispositivo. Inicia las sesiones de los agentes, pasa trabajo, guarda un registro y se conecta con otros hubs. En pantalla cada hub es una fila del panel Hubs, y sus nodos y su agente por defecto se agrupan por hub en los paneles Nodes y Agents |
+| Hub | hub | Un servicio en segundo plano que se ejecuta uno por dispositivo. Inicia las sesiones de los agentes, pasa trabajo, guarda un registro y se conecta con otros hubs. En pantalla cada hub es una fila del panel Hubs, su agente por defecto está en la pestaña Agents de la pantalla del hub, y sus nodos se agrupan por hub en el panel Nodes |
 | Nodo | node | Un equipo en el que el hub ejecuta comandos o que vigila. Se describe con lugar, conexión y permiso. En pantalla, la lista de nodos es Nodes |
 | Equipo | This computer · Other computer | Una fila de la lista de nodos. `Este equipo` es uno por hub y no se puede borrar; otro equipo muestra `conectado` o `no conectado` |
 | Lugar · conexión · permiso | Place · Connection · Permission | Las tres palabras de un equipo: dónde está, cómo llega a él el hub y hasta dónde puede llegar un agente allí |
@@ -34,7 +34,7 @@ Quilt reúne en un hub por dispositivo los lugares donde trabajan los agentes (l
 | Colección | collection | Un conjunto de documentos dentro de Documents. Es una carpeta indicada o archivos subidos |
 | Modelo auxiliar | Helper model | El modelo que escribe borradores de flujos, instrucciones de HighFive y Explain. No decide nada |
 | Servidores de modelos | Model servers | Las direcciones de modelos. El LM Studio, Ollama y SGLang encontrados en este equipo y las direcciones compatibles con OpenAI que añadiste están en una sola lista en `Ajustes › Agentes y modelos › Servidores de modelos`. No son nodos ([Modelos locales](local-models.md)) |
-| Funciones básicas | Basic features | Documentos y artefactos. Donde tableros, maquetas y búsqueda guardan sus archivos; no son nodos. `Ajustes › Funciones básicas` |
+| Funciones básicas | Basic features | Documentos y artefactos. Donde tableros, maquetas y búsqueda guardan sus archivos; no son nodos. En el teléfono, `Ajustes › Funciones básicas`; en las demás pantallas, Documents y Artifacts de la barra de iconos |
 | Skills y plugins | Skills and plugins | Los plugins, marketplaces y skills que han instalado los agentes. Solo una persona los aplica; los agentes solo proponen |
 | Código de conexión | connection code | Un código de un solo uso para conectar un dispositivo o un hub. Funciona una vez, en un plazo de 10 minutos |
 | Tarjeta de conexión | connection card | La tarjeta que muestra un hub conectado y los permisos en cada dirección. Está en `<hub> settings › Incoming: connected here` |

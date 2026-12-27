@@ -2,6 +2,46 @@
 
 What is new, what changed and what was fixed in each release of Quilt, newest first.
 
+## 1.0.0-beta.30
+
+### What is new
+
+- Board: five tabs with Your turn, a Flow with a card drawer, Mocks and History tabs, one picker with search, a board summary beside the terminal, and reconnecting a lead terminal that dropped. The goal and its end conditions can be edited, and evidence shows a one-line summary with its source.
+- Nodes: one table compares the computers of every hub, each node screen has five tabs, and adding a node takes five steps. A node can be tried before it is saved, an install says at which step it stopped, and connection and permissions are edited in place.
+- Security: a four-step first setup, a daily check on a schedule and a check on demand, a list of what to do first, views by computer and repository with search and filters, raising a finding as an order or accepting the risk, and a way back after opening a node.
+- Hubs: linking hubs takes four steps (find, check who it is, permissions, test). The hub screen has five tabs, your own hubs carry a two-letter badge, and another person's hub shows whether it is reachable and when it was last seen.
+- Documents: setup takes a hub with no documents to the first open one in four steps, the folder can be changed, and documents open in a drawer.
+- Artifacts: the chosen one shows live in place or says why it cannot, sharing sits above the preview, and there is a tab for the ways to open it. From your own linked hub you can change which of your devices reach an artifact.
+- A board card that waits for you says what it asks in one sentence and has the button that does it.
+- Cover does not publish an order that runs on a node where a person always waits, and learns that work is finished from the report of the session that did it.
+
+### What changed
+
+- The console has one shared frame of drawers, tabs, step lines and ways back. Picking an area on the rail opens its list and its screen together, and the light theme has stronger backgrounds and lines.
+- The Inbox panel holds approvals only, and says who asks for what, where and why.
+- Settings show only what can be changed for the chosen hub. The hub is chosen from a menu button, and Nodes, Artifacts, Documents and Security are lines that open their screens.
+- A node with SSH that only agents may not command is now called view-only for agents, and your own shell on it stays.
+- The same message is taken only once.
+
+### What was fixed
+
+- The hub no longer types into a terminal whose agent waits for a permission or an answer: mail notices, carried-over work and received file paths wait until the agent rests at an empty input box, and nothing is added to text you have not sent. The terminal says why mail is waiting.
+- Keeping what you wrote: the console now asks before leaving an unsaved flow, a node's edited files or a half-filled add-node window, and keeps text in Settings when the hub's connection details change. Edited files and node settings stay when you switch hubs or the connection drops, and the console asks before a node with edits is closed or put to sleep. Settings that did not save are saved, and a newer flow draft is no longer overwritten without notice.
+- The desktop app passed nine confirmations without asking; they are now asked inside the window.
+- Telling the truth about what was read: node, Inbox, artifact and document lists, on the desktop and the phone, no longer say there is nothing when they could not be read. Documents no longer show as ready when the index is unknown, and saved artifacts or flows are no longer reported as failed.
+- Security: the daily check no longer counts a locked, failed or unanswered run as done, and the first setup can be left when the result of the first check is unknown.
+- Hubs and flows: linking a hub by another address or with a slow answer no longer misleads, and the screen no longer jumps or keeps another hub's flows.
+- Board and terminal: the choice and the evidence mark you made stay when you switch terminals, and a disconnected board says when it was read.
+- Phone: the update notice no longer returns at every start, and the waiting band and the usage button have the right height.
+- Without Claude Code: setting up a hub, adding a node, a new account and HighFive no longer point a person who has only Codex or Antigravity to Claude, and the guide says what works with each.
+- A held relay that was allowed at once is no longer lost, the indexing mark stays while indexing runs, and the status line no longer takes a git lock.
+
+### After updating
+
+- If you turned off 'Tell terminal agents about new mail' because of permission prompts, you can turn it on again in Settings, Notifications. Grok Build, Muse Code, OpenCode, GitHub Copilot CLI and pi do not get the notice for now; their mail stays in the mailbox. (optional)
+- Before turning on the daily security check, update strata-kit on the computer that runs the hub. (optional)
+- Update your other hubs too; an older hub cannot say why waking a node failed, and some of the new screens read less from it. (optional)
+
 ## 1.0.0-beta.29
 
 ### What is new
