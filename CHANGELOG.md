@@ -2,7 +2,9 @@
 
 What is new, what changed and what was fixed in each release of Quilt, newest first.
 
-## 1.0.0-beta.31
+The day beside a version is the day that release was published, in Korea time. The entries before 1.0.0-beta.18 were written on 2026-12-28, from the changes merged for each release; they say what each release held when it went out.
+
+## 1.0.0-beta.31 — 2026-12-28
 
 ### What is new
 
@@ -34,7 +36,7 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 - A Windows node needs Git Bash for a flow's command steps; without it the step is refused and says why. (optional)
 - Update your other hubs too, so every hub checks commands against the approval rules the same way. (optional)
 
-## 1.0.0-beta.30
+## 1.0.0-beta.30 — 2026-12-27
 
 ### What is new
 
@@ -74,7 +76,7 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 - Before turning on the daily security check, update strata-kit on the computer that runs the hub. (optional)
 - Update your other hubs too; an older hub cannot say why waking a node failed, and some of the new screens read less from it. (optional)
 
-## 1.0.0-beta.29
+## 1.0.0-beta.29 — 2026-12-23
 
 ### What is new
 
@@ -115,7 +117,7 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 - Terminal handoff now follows 65% of the whole conversation window (1M); a value you put in hub.json yourself is kept as it is. (optional)
 - Before going back to an older version: a model address that has a key, or a setting that turns resource reading off, cannot be read by the older hub (hub rollback keeps it aside). (optional)
 
-## 1.0.0-beta.28
+## 1.0.0-beta.28 — 2026-12-22
 
 ### What is new
 
@@ -137,7 +139,7 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 - A node could not wake when one of its agents' model server was off, even for another agent.
 - The menu bar's Korean quit line was not in the app's formal style.
 
-## 1.0.0-beta.27
+## 1.0.0-beta.27 — 2026-12-22
 
 ### What is new
 
@@ -164,7 +166,7 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 
 - Open Settings › Harness and add Quilt's guidance and session hooks for your agents, so they use the hub and the board on every Mac. (optional)
 
-## 1.0.0-beta.26
+## 1.0.0-beta.26 — 2026-12-22
 
 ### What is new
 
@@ -196,7 +198,7 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 - Keychain dialogs no longer pop up when Quilt runs with a home folder that has no keychain.
 - The Security screen on a phone: filter chips and links in a line have their proper shape and height.
 
-## 1.0.0-beta.25
+## 1.0.0-beta.25 — 2026-12-21
 
 ### What is new
 
@@ -218,7 +220,7 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 - The model list on codex-cli 0.178 and later: the hub's request was refused ("missing field params"), so the hub fell back to its own list.
 - Install and update no longer keeps saying the hub could not be updated after it came up on the new version a moment later: the app waits up to 90 seconds for the hub, and Try again clears a failure that no longer holds.
 
-## 1.0.0-beta.24
+## 1.0.0-beta.24 — 2026-12-21
 
 ### What is new
 
@@ -242,7 +244,7 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 - Publish in a list no longer does nothing when the board cannot read that order: it says why.
 - A card's drawer no longer draws over the terminal under the board.
 
-## 1.0.0-beta.23
+## 1.0.0-beta.23 — 2026-12-20
 
 ### What is new
 
@@ -263,7 +265,7 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 - On a phone, a board's cards no longer overlap or lose their titles in a short column.
 - On a phone, a terminal left through the drawer and opened again no longer jumps.
 
-## 1.0.0-beta.22
+## 1.0.0-beta.22 — 2026-12-20
 
 ### What is new
 
@@ -288,7 +290,7 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 - A flow line without text is reported instead of showing as an empty entry.
 - The help's table of contents has space between its rows.
 
-## 1.0.0-beta.21
+## 1.0.0-beta.21 — 2026-12-19
 
 ### What is new
 
@@ -322,7 +324,7 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 - Sign in again to each Claude or Codex account that says sign in in its folder: accounts now live in the agent's own settings folder, and Quilt keeps no token of them.
 - If a container, VM or remote node ran Claude with a token file, put its subscription token in on the node's card once: the token file is no longer read. (optional)
 
-## 1.0.0-beta.20
+## 1.0.0-beta.20 — 2026-12-17
 
 ### What is new
 
@@ -339,7 +341,7 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 
 - A flow step that had already failed no longer asks its question twice when a late result comes back.
 
-## 1.0.0-beta.19
+## 1.0.0-beta.19 — 2026-12-16
 
 ### What is new
 
@@ -370,7 +372,7 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 - To have the Inbox take the permission and question prompts of Claude Code in your terminals while you are away, look at the hooks and install them. (optional)
 - If an artifact host shares outside the tailnet, its keys moved into the credential store: forget the old plain files when its share wizard asks. (optional)
 
-## 1.0.0-beta.18
+## 1.0.0-beta.18 — 2026-12-15
 
 ### What is new
 
@@ -386,3 +388,297 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 ### What was fixed
 
 - The guide's list of hub-mcp tools now includes hub_docs.
+
+## 1.0.0-beta.17 — 2026-12-15
+
+### What is new
+
+- After pairing a phone or device or linking an appliqué, set what it may do in the same window.
+
+## 1.0.0-beta.16 — 2026-12-15
+
+### What was fixed
+
+- The Connect agents wizard can now be finished with Done when your agents are already connected, instead of getting stuck.
+
+## 1.0.0-beta.15 — 2026-12-15
+
+### What is new
+
+- Command or Ctrl with a number switches tabs, and with 0 goes to this machine's home.
+- Each session row in the sidebar has a ring showing how full its conversation context is.
+- Settings can find the agent accounts signed in on this Mac and add them.
+
+### What changed
+
+- Sessions in a local piece use an account from the pool, and at a limit or expiry the next one is proposed and the same conversation continues.
+- The amount in Korean won per dollar was removed from General settings.
+
+### What was fixed
+
+- Fixed settings fields stacking on top of each other and the second account being cut off at the bottom of the sidebar.
+
+## 1.0.0-beta.14 — 2026-12-15
+
+### What is new
+
+- A key bar on the phone for a piece's Terminal tab.
+- The hub keeps its records in a built-in database, with search through hub history and a Storage setting to clear caches.
+- Guidance for agents on using the artifact piece.
+- The website and manual add the beta test notice, the Mac download, account continuity and strata-kit.
+
+### What changed
+
+- Send offers fewer, clearer targets.
+- Settings are organized by task into ten pages.
+- The console is clearer about which machine you are looking at, with one name and one waiting count, and approvals show why, where and who asked.
+
+### What was fixed
+
+- A mail notice is now typed only for the agent attached to that terminal.
+- Window buttons on the Mac no longer cover a setup station in the settings window.
+- Fixed many overflow, height and touch target problems, and decision buttons are turned off while the hub is not answering.
+- The website now answers at /sitemap.xml.
+
+## 1.0.0-beta.12 — 2026-12-14
+
+### What is new
+
+- Sub-flows: a flow step can run another flow, with its own screens, Inbox grouping and hubctl support.
+- Flows can run steps in temporary copies of a piece, which are cleaned up afterwards, with limits and waiting.
+- The Flows screen has an introduction with an example flow to start from.
+- A status line for agents in terminals (HUD) with three modes, set in Settings and also shown at the head of the terminal.
+- Artifact host pieces: publish pages, Markdown, images and PDFs that agents make, view them in the app, archive and restore them, and export them to S3, MinIO, Cloudflare R2 or GitHub Pages.
+- Several accounts for each agent: account pools and priority, and pausing per account.
+- Accounts for agents inside pieces, one path for each agent.
+- Reply to, or hand to a terminal, a message for a person that you saw through another hub.
+
+### What changed
+
+- Flows screens have clearer colors, lists, toolbar and inspector, a canvas that shows its logic, a line editor, undo and keyboard shortcuts.
+- Claude subscription sessions no longer pick up paid API keys from your environment.
+
+### What was fixed
+
+- Fixed Korean typing on the iPhone splitting into separate letters in the word after Backspace.
+- The hint for selecting terminal text on the phone now says correctly what can be selected on full-screen programs.
+- Virtual machine and microVM clocks are set to this Mac's time when they wake, so certificates are no longer refused.
+- The hub checks that a microVM piece can reach its model server before a session starts.
+
+## 1.0.0-beta.11 — 2026-12-11
+
+### What is new
+
+- Add a job to an existing piece or take it away, and make a job from the skills on this Mac.
+
+### What was fixed
+
+- Fixed the settings screen overflowing.
+
+## 1.0.0-beta.10 — 2026-12-11
+
+### What is new
+
+- Device and piece tokens now have a lifetime: they are replaced after 30 days and expire after 90 days unused, and screens say why something was cut off.
+- The hub can change its key without dropping connections, and the hub can check a signature on piece programs (signing itself is not on yet in this release).
+- Model server pieces have their own screen, with Load, Unload and Start server behind your approval, and lead sessions can use them as a provider.
+- Job templates: add a job to a new local piece from a list, including 22 Claude job templates whose packs are downloaded when you pick them.
+- A manual chapter on local models in six languages.
+
+### What changed
+
+- The console keeps its token in the system's secret store.
+
+## 1.0.0-beta.9 — 2026-12-10
+
+### What is new
+
+- Local models: add a model server as a piece, link it to pieces and flows, and use an ask step in a flow.
+- An Ask the model tab, and an app menu to set up and call that app.
+- A developer mode that records key input, to diagnose Korean typing on the iPhone.
+
+### What was fixed
+
+- Fixed Korean text shifting on the iPhone when you delete and type again.
+- On the phone, fixed the hidden Edit instructions field, the repeated documents rows in the drawer, adding a knowledge piece without a confirmation or with a clashing name, the piece count in Setup and the place of Later.
+
+## 1.0.0-beta.8 — 2026-12-09
+
+### What is new
+
+- Share a document collection, read only, with another appliqué on the same Mac.
+- The desktop app has its own settings window, which follows the theme you chose, with text size for the screen and for this device's terminals.
+- The Quilt website, guide and manual in six languages, prepared and not yet open to the public.
+
+### What changed
+
+- Adding devices and appliqués now happens in one place, the fourth station of Setup.
+- Usage is now a page of Settings, the bottom numbers are exact, and the app row in the sidebar is a small menu.
+- The tab strip scrolls with the mouse wheel without a scroll bar and fades where tabs are hidden.
+
+### What was fixed
+
+- The last Korean letter no longer returns to the empty input box after you send on the phone.
+
+## 1.0.0-beta.7 — 2026-12-08
+
+### What is new
+
+- Send files between your appliqués: Send file, receive them in the Inbox, drop them on a terminal or attach them to a message.
+- Agents you started in a terminal can be carried on: when the conversation is nearly full, the Inbox proposes a handoff and the work continues in a new conversation.
+- Split a piece of work among terminals and hubs: the hub proposes a split, you decide in a dialog on the desktop or phone, and results from other hubs come back.
+- Send a flow you approved to a linked hub; the receiver reviews it in the Inbox and takes it only as a draft, by handing it to a terminal or filling it in.
+- Manage skills and plugins on each machine: see the list, plan changes, apply them and undo them, and refresh marketplaces.
+- Answer a HighFive question in your own words.
+- Send a message to the person at another hub, not only to a session.
+- Idle terminals are told in one line when new hub mail arrives.
+- SGLang can be a source for the helper model.
+
+### What changed
+
+- Typing into a lead agent's conversation is locked by default, with a Type to lead switch.
+- A file attached to a message for someone else's session needs one confirmation from the receiving side.
+- Messages for a closed terminal go to that person's Inbox, the sender is told at once, and the Inbox shows how far a message got.
+- Closed terminals of another person's hub are listed by name and marked closed; on your own devices with full trust, work goes straight into them.
+
+### What was fixed
+
+- When another hub refuses or cannot be reached, the sender now sees it.
+- HighFive in the phone's top bar is now a round mark, so it no longer overlaps the tabs.
+
+## 1.0.0-beta.6 — 2026-12-07
+
+### What changed
+
+- The Mac app now runs the hub that is inside Quilt.app and registers it with macOS, so login items and permission windows show Quilt.
+- Install and update shows the state of the Mac permissions and opens the matching System Settings page.
+
+### What was fixed
+
+- A Mac notification no longer opens Script Editor.
+- Copying from Claude Code's screen now reaches the clipboard, and only right after you have touched the terminal.
+
+## 1.0.0-beta.5 — 2026-12-07
+
+### What is new
+
+- An Android phone app with push notifications, installed from an APK; this release's public files do not include it.
+- Drag to arrange panes, tabs and the sidebar; the order is kept by the hub and the layout comes back.
+- Lend one terminal for a time you set and take it back whenever you like.
+- Settings › Helper model picks a model for small helper tasks: an account, LM Studio or Ollama.
+- Explain buttons say what something does, why, what it touches, how to undo it and what is not known.
+- New flow and Set up HighFive wizards make a draft from your own words; HighFive can also draft from your past records.
+- Task scopes limit what HighFive answers for, for a set number of hours.
+- Setup is one flow of four stations on This device, including connecting Claude Desktop.
+- The console's connection now uses a hybrid key exchange prepared for quantum computers, and device lists show it.
+- A first draft of the Quilt website in six languages, prepared and not yet open to the public.
+
+### What changed
+
+- First-time setup looks at your sign-in to pick the lead agent and asks before it sets anything up.
+- On a new hub, the Claude and Codex lead agents also go through the gate.
+- The phone's top bar is one tab button with a sheet of open tabs, and keeps a place for the open terminal.
+- Copy in the terminal joins lines that were wrapped, while Copy as shown keeps them as they are.
+- The phone remembers a hub by its name, and a typed address may start with tcp:.
+
+### What was fixed
+
+- Fixed the phone's Activity screen showing the list and the open item on top of each other.
+- Fixed the phone app not reading whether notifications are allowed, and the place where phone messages pop up.
+- hubctl has connect log, no longer treats --help as an argument, and a refusal because receiving is off now says where to turn it on.
+- The session list of a connected hub now follows changes.
+- Fixed the new terminal panel being cut off on Android, and a long press to delete on the iPhone.
+- Also polished: the first screen of an unpaired phone, hub names on phone push messages, the Safety name, the order of Terminals, the close button on phone tabs and the header of a narrow terminal.
+
+## 1.0.0-beta.4 — 2026-12-03
+
+### What is new
+
+- The app recognizes an agent running inside a terminal, shows its logo and offers to connect it.
+- Permissions for connected hubs are now separate read and write items, listed on the connection card and in approval requests.
+- Held requests from other hubs can be given to a session you choose, edited before you accept them, reviewed by a local agent first, or refused with a reason.
+- Terminals can have a topic and a project, and you choose whether they appear in the Inbox.
+- Choose the model and reasoning level of lead agents in Settings.
+- A Connect agents wizard finds your agents, shows the changes before writing them, then checks them and can undo them.
+- Split a terminal tab into up to four panes, with clipboard shortcuts and a right-click menu.
+
+### What changed
+
+- Allow for this session is available on approvals, and answers show their gist and results such as tests, files and links.
+
+### What was fixed
+
+- Work sent from another hub to a terminal is no longer refused.
+- Security: a connected hub that was only allowed to see could act as the operator of yours. It no longer can.
+
+## 1.0.0-beta.3 — 2026-12-03
+
+### What is new
+
+- The hub now remembers what you have read in the Inbox, so the Mac app and the phone agree.
+- Remove one, selected or all read Inbox items, and bring removed ones back.
+- Delete an appliqué from the app.
+- The app finds a hub again after its address changes.
+
+### What changed
+
+- The console has a new look: a tidy workbench on the desktop, and one thing at a time for notifications and on the phone.
+- The Inbox is split into what needs you and what to read, with keyboard shortcuts and the result shown on the row after you decide.
+- The home screen lets you decide waiting items directly and shows what agents are doing now and recent work.
+- Handed-out work shows as one timeline each on the Activity screen.
+
+### What was fixed
+
+- The first press on an approval opened from a notification now takes effect.
+
+## 1.0.0-beta.2 — 2026-12-03
+
+### What is new
+
+- Mac keys in the terminal: Ctrl+C with the Korean keyboard, Command with period, Delete and the left arrow, and Option with the left arrow and Delete.
+
+### What changed
+
+- The hub is now updated together with the app: when the app reopens it updates the hub by itself, and if that fails it rolls back and says why.
+
+## 1.0.0-beta.1 — 2026-12-02
+
+### What is new
+
+- Groundwork for Quilt on Linux: the code and build for the same app as on the Mac (AppImage and .deb, with hub management). This release has no Linux files; its files are the Mac app.
+
+### What changed
+
+- Releases are now numbered like 1.0.0-beta.1.
+
+### What was fixed
+
+- A second hub starting up no longer removes the socket of a hub that is already running.
+- A hub installed from the app now uses your login shell's PATH, so agents find tools installed with managers such as asdf or nvm.
+- The Lead agents box on Overview shows lead agents only.
+- Removing a piece no longer leaves it behind on the hub.
+- Typing Korean on the iPhone no longer repeats the previous word, shifts text on an agent's screen or makes final consonants flicker.
+- A terminal row in the sidebar shows its icon on other screens only while it is open.
+- An update no longer overwrites the saved copy of the settings version.
+
+## 0.261129.1239 — 2026-11-29
+
+### What is new
+
+- The first public release of Quilt, a tool that runs several AI agent sessions from one hub on each device and lets devices work with each other.
+- A Mac app and console with one-button hub setup; Windows and Linux machines can run a hub too. This release's public files are the Mac app.
+- The app can check for a newer release, then download it and restart when you press the button.
+- Lead agents: Claude, Codex and Antigravity sessions started by the hub on their first message, which hand work to each other through the hub.
+- Pieces, the places where agents work apart from each other: a local folder, a container, a virtual machine or microVM, another machine, or a folder of documents.
+- Read-only pieces for servers that only send their state, with patches needed, snapshots and audit; adding SSH opens a shell and commands there.
+- An Inbox where everything that needs a person arrives: approvals, questions, knowledge proposals, work sent by other hubs and notices.
+- A gate policy that blocks or asks you about what an agent is about to do.
+- HighFive, which you can turn on while you are away to answer approvals and questions within the scope and time you set.
+- Flows (Beta): draw a graph of agents, people, code and requests, run it, start it from a job or export it.
+- Documents: upload files or point at a folder, then search, read, ask questions and review what sessions propose to change.
+- Terminals inside the app that keep running when it is closed, with split panes, themes, saved lines and clickable paths and links.
+- Agents you start in your own terminal can attach to the hub, and hubctl does the same work from the command line.
+- An iPhone app, given out through TestFlight, that pairs by QR code, shows push notifications and works with the terminals of the paired machine.
+- Connect your devices with a code, or find another hub on the network and link the two once its owner allows it.
+- A Usage screen with subscription limits and token counts by session and by day.
+- An optional way to send a repository's software bill of materials.
