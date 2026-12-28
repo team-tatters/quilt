@@ -31,7 +31,7 @@ Open `<appliqué> settings › Node approval rules`. From the top, it has the fo
 - **default** — the decision when no rule matches.
 - **The rule table** — each row is one rule. From the left: what (the tool: `run commands (Bash)`, `change files (Edit, Write)`, `read files (Read)`, `WebFetch`, `hub and extension tools (MCP)` and so on), the text to match (a regular expression; empty means all of that tool), the decision (allow · ask · deny), ↑ ↓ to change the order, and `remove`.
 
-For example, if you set `^git (status|diff|log)` on `run commands (Bash)` to allow, those commands run without asking, and if you put `run commands (Bash)` below it, left empty, set to ask, the other commands wait for a person. Order matters. If you put a broad rule on top, the narrow rules below it are never reached.
+For example, if you set `^git (status|diff|log)( |$)` on `run commands (Bash)` to allow, those commands run without asking, and if you put `run commands (Bash)` below it, left empty, set to ask, the other commands wait for a person. Order matters. If you put a broad rule on top, the narrow rules below it are never reached.
 
 ## Trying it before you save
 
@@ -39,7 +39,7 @@ Write a tool and a call (for example Bash, `git status`) in **try a call** below
 
 ## The default agent goes through the approval rules too
 
-New hubs check not only nodes but also the default agent's (`claude.main`, `codex.main`) own tool calls against the approval rules. This is the **gate the host session** switch in `<appliqué> settings › Sends and approval rules`. Turn it off and the default agent works without the approval rules; nodes always go through them. A change takes effect after the hub restarts. The rules file field in the same section shows where the file the default agent reads is. Antigravity is outside this switch and works by `agy`'s own settings.
+New hubs check not only nodes but also the default agent's (`claude.main`, `codex.main`) own tool calls against the approval rules. This is the **gate the host session** switch in `<appliqué> settings › Sends and approval rules`. Turn it off and the default agent works without the approval rules; nodes always go through them. A change takes effect after the hub restarts. The rules file field in the same section shows where the file the default agent reads is. Antigravity (`antigravity.main`) asks before it runs a command, changes a file or uses a tool: with the switch on the approval rules answer, with it off you do. It also asks before it types into a command that is already running, such as a `bash` or `python3` you allowed. With an `agy` older than 1.6.4 it cannot type there at all. It does not ask before a web search.
 
 What the default agent does without asking depends on the agent chosen. Claude Code works without asking at each step (`bypassPermissions`), and the approval rules judge on top of that. Codex writes inside its own workspace and asks if it needs more.
 

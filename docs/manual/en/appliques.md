@@ -142,7 +142,7 @@ The default agent relays messages between this hub's sessions and other hubs, so
 
 ### Choosing and restarting the default agent
 
-Choose one of Claude Code, Codex and Antigravity in `<appliqué> settings › Default agent`. Each row shows whether it was found on that machine (if not, it is disabled with `not found on <machine>`), its login state, and what is running now (`current`, `running now as <session>`). Only the chosen agent's fields appear below: for Claude Code, model and effort, working folder, permission mode and launch arguments; for Codex, model and effort and MCP tool approval; for Antigravity, model and hub tools.
+Choose one of Claude Code, Codex and Antigravity in `<appliqué> settings › Default agent`. Each row shows whether it was found on that machine (if not, it is disabled with `not found on <machine>`), its login state, and what is running now (`current`, `running now as <session>`). Only the chosen agent's fields appear below: for Claude Code, model and effort, working folder, permission mode and launch arguments; for Codex, model and effort and MCP tool approval; for Antigravity, model and effort.
 
 The hub reads which default agent to run only when it starts. So when you choose a different one, an `Applies after restart.` strip appears and the button is `save and restart the hub`. Until then, the current default agent keeps working. `undo` goes back to the one in use now. A hub on another machine is restarted on that machine.
 
@@ -160,9 +160,9 @@ If the default agent's program is not on that machine or could not start, a card
 
 ### When Codex or Antigravity is the default agent
 
-A hub with Codex as its default agent still does handing off, asking, nodes, jobs, the Inbox and HighFive. What only Claude has is Ask in Documents, reading PDFs page by page, the Terminal tab on the default agent's screen, and reading the account's usage.
+A hub with Codex as its default agent still does handing off, asking, nodes, jobs, the Inbox and HighFive. What only Claude has is Ask in Documents, reading PDFs page by page, the Terminal tab on the default agent's screen, and reading the account's usage. Antigravity also gets the hub's tools and instructions from the hub, with nothing to add to `agy`'s settings. Other MCP servers and skills you keep in `~/.gemini`, and its `GEMINI.md`, are not in this session.
 
-**A hub with Antigravity alone.** What works: attaching `agy` started in a terminal to the hub and sending and receiving messages there, the hub's tools in it, and asking and answering other agents ([Terminals](terminals.md)). What does not work in this version: the default agent the hub starts (`antigravity.main`) does not get the hub's tools, instructions and approval rules by itself (`hubctl mcp install antigravity` is for `agy` in a terminal, which attaches as a terminal session of its own); a node cannot run Antigravity on a subscription account, as a node's Antigravity is Gemini CLI, which needs a model provider's address; and there is no model for judging (HighFive's medium): judging needs Claude Code or Codex. Drafts can also use a local model.
+**A hub with Antigravity alone.** What works: the default agent the hub starts (`antigravity.main`) with the hub's tools, instructions and approval rules, attaching `agy` started in a terminal to the hub and sending and receiving messages there, the hub's tools in it, and asking and answering other agents ([Terminals](terminals.md)). What does not work in this version: a node cannot run Antigravity on a subscription account, as a node's Antigravity is Gemini CLI, which needs a model provider's address; and there is no model for judging (HighFive's medium): judging needs Claude Code or Codex. Drafts can also use a local model.
 
 ## Adding and removing hubs
 

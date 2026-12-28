@@ -142,7 +142,7 @@ What it is told 是只读的预览。它显示每一层读取的内容，但在�
 
 ### 选择默认代理与重启
 
-在 `<中枢> settings › Default agent` 中从 Claude Code、Codex、Antigravity 中选择一个。每一行显示是否在那台机器上找到（找不到时显示 `not found on <机器>` 并被停用）、登录状态，以及当前正在运行的是哪个（`current`、`running now as <会话>`）。下方只显示所选代理的栏位：Claude Code 是模型和 effort、working folder、permission mode、launch arguments；Codex 是模型和 effort、MCP tool approval；Antigravity 是模型和 hub tools。
+在 `<中枢> settings › Default agent` 中从 Claude Code、Codex、Antigravity 中选择一个。每一行显示是否在那台机器上找到（找不到时显示 `not found on <机器>` 并被停用）、登录状态，以及当前正在运行的是哪个（`current`、`running now as <会话>`）。下方只显示所选代理的栏位：Claude Code 是模型和 effort、working folder、permission mode、launch arguments；Codex 是模型和 effort、MCP tool approval；Antigravity 是模型和 effort。
 
 中枢只在启动时读取要启用哪个默认代理。因此选了别的代理后，会出现 `Applies after restart.` 横条，按钮变为 `save and restart the hub`。在此之前，当前的默认代理会继续工作。`undo` 恢复为当前使用的那个。其他机器上的中枢要在那台机器上重启。
 
@@ -160,9 +160,9 @@ What it is told 是只读的预览。它显示每一层读取的内容，但在�
 
 ### Codex 或 Antigravity 担任默认代理时
 
-以 Codex 为默认代理的中枢，交接、提问、节点、任务、Inbox、HighFive 都照常可用。只有 Claude 才有的是 Documents 的 Ask、PDF 的按页读取、默认代理画面中的 Terminal 标签页，以及读取账号用量。
+以 Codex 为默认代理的中枢，交接、提问、节点、任务、Inbox、HighFive 都照常可用。只有 Claude 才有的是 Documents 的 Ask、PDF 的按页读取、默认代理画面中的 Terminal 标签页，以及读取账号用量。Antigravity 也从中枢获得中枢工具和指令，无需在 `agy` 的设置中添加任何内容。您放在 `~/.gemini` 中的其他 MCP 服务器、技能和 `GEMINI.md` 不在此会话中。
 
-**只有 Antigravity 的中枢。** 可以做到的：把在终端里启动的 `agy` 接到中枢上收发消息、在其中使用中枢工具，以及与其他代理互相提问和回答（[终端](terminals.md)）。这个版本做不到的：中枢启动的默认代理（`antigravity.main`）不会自动获得中枢工具、指示和审批规则（`hubctl mcp install antigravity` 用于终端里的 `agy`，它会作为单独的终端会话接入）；节点上不能用订阅账号运行 Antigravity，因为节点上的 Antigravity 是需要模型提供方地址的 Gemini CLI；也没有负责判定（HighFive 的 medium）的模型：判定需要 Claude Code 或 Codex。草稿也可以用本地模型。
+**只有 Antigravity 的中枢。** 可以做到的：中枢启动的默认代理（`antigravity.main`）带着中枢工具、指示和审批规则工作，把在终端里启动的 `agy` 接到中枢上收发消息、在其中使用中枢工具，以及与其他代理互相提问和回答（[终端](terminals.md)）。这个版本做不到的：节点上不能用订阅账号运行 Antigravity，因为节点上的 Antigravity 是需要模型提供方地址的 Gemini CLI；也没有负责判定（HighFive 的 medium）的模型：判定需要 Claude Code 或 Codex。草稿也可以用本地模型。
 
 ## 添加和移除中枢
 

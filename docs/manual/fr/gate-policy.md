@@ -31,7 +31,7 @@ Ouvrez `<hub> settings › Node approval rules`. De haut en bas, on trouve :
 - **default** — la décision quand aucune règle ne correspond.
 - **Le tableau des règles** — une ligne par règle. De gauche à droite : quoi (l'outil : `run commands (Bash)`, `change files (Edit, Write)`, `read files (Read)`, `WebFetch`, `hub and extension tools (MCP)`, etc.), le texte à faire correspondre (une expression régulière ; vide, il couvre tout l'outil), la décision (allow · ask · deny), ↑ ↓ pour changer l'ordre, et `remove`.
 
-Par exemple, si vous mettez `^git (status|diff|log)` sur `run commands (Bash)` en allow, ces commandes s'exécutent sans demander ; si vous ajoutez en dessous `run commands (Bash)` vide en ask, les autres commandes attendent une personne. L'ordre compte. Une règle large placée en haut empêche d'atteindre les règles plus étroites du dessous.
+Par exemple, si vous mettez `^git (status|diff|log)( |$)` sur `run commands (Bash)` en allow, ces commandes s'exécutent sans demander ; si vous ajoutez en dessous `run commands (Bash)` vide en ask, les autres commandes attendent une personne. L'ordre compte. Une règle large placée en haut empêche d'atteindre les règles plus étroites du dessous.
 
 ## Essayer avant d'enregistrer
 
@@ -39,7 +39,7 @@ Saisissez un outil et un appel (par exemple Bash, `git status`) dans **try a cal
 
 ## L'agent par défaut passe aussi par les règles d’approbation
 
-Les nouveaux hubs soumettent aux règles d’approbation non seulement les nœuds, mais aussi les appels d'outils de l'agent par défaut lui-même (`claude.main`, `codex.main`). C'est l'interrupteur **approval rules for the host session** de `<hub> settings › Sends and approval rules`. Désactivé, l'agent par défaut travaille sans règles d’approbation, tandis que les nœuds y passent toujours. Après un changement, il faut relancer le hub pour qu'il s'hub. **approval rules file**, dans la même section, est l'emplacement du fichier de règles que lit l'agent par défaut. Antigravity est hors de portée de cet interrupteur et travaille selon la configuration propre à `agy`.
+Les nouveaux hubs soumettent aux règles d’approbation non seulement les nœuds, mais aussi les appels d'outils de l'agent par défaut lui-même (`claude.main`, `codex.main`). C'est l'interrupteur **approval rules for the host session** de `<hub> settings › Sends and approval rules`. Désactivé, l'agent par défaut travaille sans règles d’approbation, tandis que les nœuds y passent toujours. Après un changement, il faut relancer le hub pour qu'il s'hub. **approval rules file**, dans la même section, est l'emplacement du fichier de règles que lit l'agent par défaut. Antigravity (`antigravity.main`) demande avant d'exécuter une commande, de modifier un fichier ou d'utiliser un outil : interrupteur activé, les règles d'approbation répondent ; désactivé, c'est vous. Il demande aussi avant d'écrire dans une commande déjà en cours, comme un `bash` ou un `python3` que vous avez autorisé. Avec un `agy` antérieur à 1.6.4, il ne peut pas y écrire. Il ne demande pas avant une recherche sur le web.
 
 Ce que l'agent par défaut fait sans demander dépend de l'agent choisi. Claude Code travaille sans demander à chaque étape (`bypassPermissions`), et les règles d’approbation tranchent par-dessus. Codex écrit dans son propre espace de travail et demande quand il lui faut davantage.
 

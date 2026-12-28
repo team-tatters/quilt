@@ -81,6 +81,8 @@ hub init --listen none   # ほかのデバイスを受け入れません
 
 対応していない機能は、使おうとすると「このプラットフォームではまだ使えない」というエラーになります。
 
+Windows のノードでフローのコマンドステップを実行するには Git Bash が必要です。Git Bash がないか `QUILT_WINDOWS_SHELL=powershell` を設定している場合、そのステップは理由を示して止まります。
+
 ## 更新
 
 同じインストールをもう一度行うと更新になります。Mac のコンソールは、ハブがアプリの持っているものより古ければ、Summary に `update the hub` の 1 行を表示します。押すと、`This device › Install and update` の一番上にある Update the hub のボックスが、押す前に次を示します：

@@ -2,6 +2,38 @@
 
 What is new, what changed and what was fixed in each release of Quilt, newest first.
 
+## 1.0.0-beta.31
+
+### What is new
+
+- Antigravity as a default agent: a hub can start Antigravity where it starts Claude or Codex. It gets the hub's tools and guidance, its commands go through the node's approval rules, and it can be stopped from the console. Sending input to a command that is still running asks first (an Antigravity before 1.6.4 cannot do it at all), and a rule that blocks the web also blocks a request with no address.
+- Board and terminal: the terminal under the board starts as one folded line, and the terminal and the drawer move only when you press them. Changing the lead terminal is in the board's menu.
+- Mocks and artifact previews can be zoomed in and out, from 10% to 400%, and a pin stays where you pressed at any zoom.
+
+### What changed
+
+- An agent that raises a decision on a board gives the problem it solves and, for each answer, what it brings and what it costs. The hub orders what waits for you by goal with the urgent first; the screen that shows it comes in a later release.
+- A command of several lines is checked against the approval rules as a whole.
+- A lead terminal's changes to a block that waits for a person, or to a decision that waits for an answer, now go through the person's approval.
+- A flow's command step on a node takes the earlier step's value on standard input, and the value is no longer placed inside the command text.
+- A flow cannot be made with a name that exists already, also when only the capitals differ, and an unsaved flow has Discard in place of Delete.
+
+### What was fixed
+
+- Approval rules: a command hidden after multi-byte characters inside quotes, after a backslash or in flags written together was allowed without asking; it now waits for you. Wrapped commands and a pager given after the command are asked about too.
+- Flows: making an empty flow with an existing name and pressing Delete draft removed the existing flow; a large value was lost without notice; a flow or pipe whose name differed only in capitals was overwritten.
+- Nodes: a shell session did not start on a node with no bash where sh is dash. A Windows node without Git Bash now refuses a command step and says why, and a command line sent to Git Bash is always quoted.
+- Board: the Flow tab and the board list now give the same count of work in progress.
+- Handoff text with a Korean path written in decomposed letters is sent to the end.
+- Console: an approval in the Inbox shows the icon of the agent that asked, a saved flow is visible on a phone, Accept is off for a mock that cannot be shown here, and a pin lands where you pressed on a scrolled picture mock.
+- The hub finds a permission question by reading the terminal's text as it is.
+
+### After updating
+
+- Antigravity started by the hub keeps its settings in the hub's folder: other MCP servers, skills and GEMINI.md from your own Antigravity settings are not in those sessions, and more of its commands wait in the Inbox than before. (optional)
+- A Windows node needs Git Bash for a flow's command steps; without it the step is refused and says why. (optional)
+- Update your other hubs too, so every hub checks commands against the approval rules the same way. (optional)
+
 ## 1.0.0-beta.30
 
 ### What is new

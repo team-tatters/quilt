@@ -81,6 +81,8 @@ hub init --listen none   # 다른 기기를 받지 않습니다
 
 없는 기능은 쓰려 할 때 "이 플랫폼에서는 아직 없다"는 오류를 냅니다.
 
+Windows 노드에서 플로우의 명령 스텝을 실행하려면 Git Bash가 필요합니다. Git Bash가 없거나 `QUILT_WINDOWS_SHELL=powershell`로 두면 그 스텝은 까닭을 알려 주고 멈춥니다.
+
 ## 업데이트
 
 같은 설치를 다시 하면 업데이트입니다. Mac 콘솔은 허브가 앱이 가진 것보다 오래됐으면 Summary에 `update the hub` 한 줄을 띄웁니다. 누르면 `설정 › 설치와 업데이트` 맨 위의 Update the hub 상자가 누르기 전에 다음을 보여 줍니다.

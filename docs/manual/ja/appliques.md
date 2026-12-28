@@ -142,7 +142,7 @@ What it is told は読み取り専用のプレビューです。各層が何を�
 
 ### デフォルトエージェントの選択と再起動
 
-`<appliqué> settings › Default agent` で Claude Code、Codex、Antigravity から選びます。各行には、そのマシンで見つかったかどうか（見つからなければ `not found on <マシン>` として無効）、ログイン状態、現在動いているもの（`current`、`running now as <セッション>`）が表示されます。選んだエージェントの欄だけが下に表示されます。Claude Code はモデルと effort、working folder、permission mode、launch arguments、Codex はモデルと effort、MCP tool approval、Antigravity はモデルと hub tools です。
+`<appliqué> settings › Default agent` で Claude Code、Codex、Antigravity から選びます。各行には、そのマシンで見つかったかどうか（見つからなければ `not found on <マシン>` として無効）、ログイン状態、現在動いているもの（`current`、`running now as <セッション>`）が表示されます。選んだエージェントの欄だけが下に表示されます。Claude Code はモデルと effort、working folder、permission mode、launch arguments、Codex はモデルと effort、MCP tool approval、Antigravity はモデルと effort です。
 
 ハブはどのデフォルトエージェントを動かすかを起動時にだけ読み込みます。そのため別のものを選ぶと `Applies after restart.` の帯が表示され、ボタンは `save and restart the hub` になります。それまでは現在のデフォルトエージェントが働き続けます。`undo` で現在使っているものに戻ります。別のマシンのハブは、そのマシンで再起動します。
 
@@ -160,9 +160,9 @@ What it is told は読み取り専用のプレビューです。各層が何を�
 
 ### Codex や Antigravity がデフォルトエージェントのとき
 
-Codex がデフォルトエージェントのハブでも、ハンドオフ、質問、ノード、ジョブ、Inbox、HighFive はそのまま使えます。Claude だけにあるものは、Documents の Ask、PDF のページ読み取り、デフォルトエージェントの画面の Terminal タブ、アカウントの使用量の読み取りです。
+Codex がデフォルトエージェントのハブでも、ハンドオフ、質問、ノード、ジョブ、Inbox、HighFive はそのまま使えます。Claude だけにあるものは、Documents の Ask、PDF のページ読み取り、デフォルトエージェントの画面の Terminal タブ、アカウントの使用量の読み取りです。Antigravity もハブのツールと指示をハブから受け取り、`agy` の設定に追加するものはありません。`~/.gemini` に置いた他の MCP サーバーとスキル、`GEMINI.md` は、このセッションにはありません。
 
-**Antigravity だけのハブ。** できること：ターミナルで起動した `agy` をハブにつないでメッセージをやり取りすること、その中で使うハブのツール、ほかのエージェントとの質問と回答です（[ターミナル](terminals.md)）。この版でできないこと：ハブが起動するデフォルトエージェント（`antigravity.main`）は、ハブのツール・指示・承認ルールを自動では受け取りません（`hubctl mcp install antigravity` はターミナルの `agy` 用で、その `agy` は別のターミナルセッションとしてつながります）。ノードではサブスクリプションのアカウントで Antigravity を動かせません。ノードの Antigravity はモデル提供元のアドレスが必要な Gemini CLI だからです。判定（HighFive の medium）を担うモデルもありません。判定には Claude Code か Codex が必要です。下書きはローカルモデルでもできます。
+**Antigravity だけのハブ。** できること：ハブが起動するデフォルトエージェント（`antigravity.main`）がハブのツール・指示・承認ルールを受け取って働くこと、ターミナルで起動した `agy` をハブにつないでメッセージをやり取りすること、その中で使うハブのツール、ほかのエージェントとの質問と回答です（[ターミナル](terminals.md)）。この版でできないこと：ノードではサブスクリプションのアカウントで Antigravity を動かせません。ノードの Antigravity はモデル提供元のアドレスが必要な Gemini CLI だからです。判定（HighFive の medium）を担うモデルもありません。判定には Claude Code か Codex が必要です。下書きはローカルモデルでもできます。
 
 ## ハブの追加と削除
 

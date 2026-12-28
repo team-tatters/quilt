@@ -31,7 +31,7 @@ Abre `<hub> settings › Node approval rules`. De arriba abajo, hay esto.
 - **default**: la decisión cuando no coincide ninguna regla.
 - **La tabla de reglas**: cada fila es una regla. De izquierda a derecha: qué (la herramienta: `run commands (Bash)`, `change files (Edit, Write)`, `read files (Read)`, `WebFetch`, `hub and extension tools (MCP)`, etc.), el texto que debe coincidir (una expresión regular; si lo dejas vacío, toda esa herramienta), la decisión (allow · ask · deny), ↑ ↓ para cambiar el orden y `remove`.
 
-Por ejemplo, si pones `^git (status|diff|log)` en `run commands (Bash)` como allow, esos comandos se ejecutan sin preguntar, y si debajo pones `run commands (Bash)` vacío como ask, el resto de comandos espera a una persona. El orden importa. Si pones una regla amplia arriba, nunca se llega a las reglas más concretas de abajo.
+Por ejemplo, si pones `^git (status|diff|log)( |$)` en `run commands (Bash)` como allow, esos comandos se ejecutan sin preguntar, y si debajo pones `run commands (Bash)` vacío como ask, el resto de comandos espera a una persona. El orden importa. Si pones una regla amplia arriba, nunca se llega a las reglas más concretas de abajo.
 
 ## Probar antes de guardar
 
@@ -39,7 +39,7 @@ Si escribes una herramienta y una llamada (por ejemplo, Bash y `git status`) en 
 
 ## El agente predeterminado también pasa por las reglas de aprobación
 
-En los hubs nuevos, las reglas de aprobación deciden no solo sobre los nodos, sino también sobre las llamadas a herramientas del propio agente predeterminado (`claude.main`, `codex.main`). Es el interruptor **approval rules for the host session** de `<hub> settings › Sends and approval rules`. Si lo desactivas, el agente predeterminado trabaja sin reglas de aprobación; los nodos siempre pasan por ellas. Si lo cambias, hay que reiniciar el hub para que se aplique. **approval rules file**, en la misma sección, es la ubicación del archivo de política que lee el agente predeterminado. Antigravity queda fuera de este interruptor y trabaja según los ajustes propios de `agy`.
+En los hubs nuevos, las reglas de aprobación deciden no solo sobre los nodos, sino también sobre las llamadas a herramientas del propio agente predeterminado (`claude.main`, `codex.main`). Es el interruptor **approval rules for the host session** de `<hub> settings › Sends and approval rules`. Si lo desactivas, el agente predeterminado trabaja sin reglas de aprobación; los nodos siempre pasan por ellas. Si lo cambias, hay que reiniciar el hub para que se aplique. **approval rules file**, en la misma sección, es la ubicación del archivo de política que lee el agente predeterminado. Antigravity (`antigravity.main`) pregunta antes de ejecutar un comando, cambiar un archivo o usar una herramienta: con el interruptor activado responden las reglas de aprobación; desactivado, respondes tú. También pregunta antes de escribir en un comando que ya está en marcha, como un `bash` o un `python3` que hayas permitido. Con un `agy` anterior a 1.6.4 no puede escribir ahí. Antes de una búsqueda en la web no pregunta.
 
 Lo que el agente predeterminado hace sin preguntar depende del agente elegido. Claude Code trabaja sin preguntar en cada paso (`bypassPermissions`), y las reglas de aprobación deciden por encima. Codex escribe dentro de su propio espacio de trabajo y pregunta si necesita más.
 

@@ -81,6 +81,8 @@ hub init --listen none   # 不接受其他设备
 
 使用不支持的功能时，会报出“此平台尚不支持”的错误。
 
+在 Windows 节点上执行流程的命令步骤需要 Git Bash：没有 Git Bash，或设置了 `QUILT_WINDOWS_SHELL=powershell` 时，该步骤会停止并说明原因。
+
 ## 更新
 
 重新执行同样的安装即为更新。当中枢比应用自带的版本旧时，Mac 控制台会在 Summary 上显示一行 `update the hub`。点击后，`This device › Install and update` 最上方的 Update the hub 框会在你确认之前显示：

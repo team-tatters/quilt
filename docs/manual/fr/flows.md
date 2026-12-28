@@ -41,7 +41,7 @@ Quand il n’y a aucun flux, l’écran Flows montre un exemple. La personne ré
 ![L’écran Flows sans flux : sous l’explication, le flux d’exemple release-note-check avec les étiquettes de ses chemins et les chemins qui remontent sur le côté, et dessous Start from this, New flow… et Blank flow.](/captures/guide/flows-intro.webp)
 
 - **Start from this** — fait de l’exemple, tel quel, un brouillon sur ce hub et ouvre l’éditeur. Ses phrases arrivent dans la langue de l’écran.
-- **New flow…** · **Blank flow** — partez de vos propres mots ou d’un canevas vide, comme dans Dessiner ci-dessous.
+- **New flow…** · **Blank flow** — partez de vos propres mots ou d’un canevas vide, comme dans Dessiner ci-dessous. **Blank flow** demande d’abord un nom ; `Cancel` ou Échap le ferme. Tant que vous ne l’avez pas enregistré, un nouveau flux n’existe que sur cet écran, sauf les fichiers joints à une étape, qui vont aussitôt au hub : `Discard`, dans le menu ⋯, abandonne le flux, et ces fichiers restent.
 
 ## Dessiner
 

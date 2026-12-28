@@ -41,7 +41,7 @@ description: 用步骤把代理、人、代码、命令和请求连接起来的�
 ![没有流程的 Flows 画面：说明下方是示例流程 release-note-check，带有分支名称标签和沿旁边绕行的路，其下是 Start from this、New flow… 和 Blank flow。](/captures/guide/flows-intro.webp)
 
 - **Start from this** — 把示例原样建成此中枢上的草稿，并打开编辑画面。文字使用当前画面的语言。
-- **New flow…** · **Blank flow** — 像下面的“绘制”一样，从自己的描述或空白画布开始。
+- **New flow…** · **Blank flow** — 像下面的“绘制”一样，从自己的描述或空白画布开始。 **Blank flow** 会先问名称，按 `Cancel` 或 Esc 关闭。保存之前，新流程只在这个画面上，用 ⋯ 菜单里的 `Discard` 丢弃。但附加到步骤的文件会立即发到 hub，丢弃后仍然保留。
 
 ## 绘制
 

@@ -41,7 +41,7 @@ description: エージェント・人・コード・コマンド・リクエス�
 ![フローのない Flows 画面：説明の下に、分岐の名札と横を回る道の付いた例のフロー release-note-check があり、その下に Start from this、New flow…、Blank flow があります。](/captures/guide/flows-intro.webp)
 
 - **Start from this** — 例をそのままこのハブの下書きにし、編集画面に移ります。文は今の画面の言語で入ります。
-- **New flow…** · **Blank flow** — 下の「描く」のように、自分の言葉か空のキャンバスから始めます。
+- **New flow…** · **Blank flow** — 下の「描く」のように、自分の言葉か空のキャンバスから始めます。 **Blank flow** は先に名前を聞きます。`Cancel` か Esc で閉じます。保存するまで新しいフローはこの画面にだけあり、⋯ メニューの `Discard` で破棄できます。ただしステップに添付したファイルはすぐハブに送られ、破棄しても残ります。
 
 ## 描く
 

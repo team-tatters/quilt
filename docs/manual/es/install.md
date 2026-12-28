@@ -81,6 +81,8 @@ En un servidor Linux que solo debe enviar su entorno, sin poner en marcha un hub
 
 Si intentas usar una función que no está disponible, aparece un error que dice que todavía no existe en esta plataforma.
 
+Un paso de comando de un flujo en un nodo Windows necesita Git Bash: sin él, o con `QUILT_WINDOWS_SHELL=powershell`, el paso se detiene y dice por qué.
+
 ## Actualizar
 
 Repetir la misma instalación es una actualización. Si el hub es más antiguo que el que trae la app, la consola del Mac muestra una línea `update the hub` en el Summary. Al pulsarla, el recuadro Update the hub, arriba de `This device › Install and update`, te enseña antes de pulsar nada:

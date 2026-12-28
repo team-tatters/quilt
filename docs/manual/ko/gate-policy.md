@@ -31,7 +31,7 @@ description: 에이전트가 묻지 않고 할 수 있는 일과 사람을 기�
 - **default** — 어떤 규칙에도 맞지 않을 때의 결정.
 - **규칙 표** — 한 줄이 규칙 하나입니다. 왼쪽부터 무엇(도구: `run commands (Bash)`, `change files (Edit, Write)`, `read files (Read)`, `WebFetch`, `hub and extension tools (MCP)` 등), 맞출 글(정규식, 비우면 그 도구 전부), 결정(allow · ask · deny), 순서를 바꾸는 ↑ ↓, `remove`입니다.
 
-예를 들어 `run commands (Bash)`에 `^git (status|diff|log)`를 allow로 두면 그런 명령은 묻지 않고 실행되고, 그 아래에 `run commands (Bash)`를 비운 채 ask로 두면 나머지 명령은 사람을 기다립니다. 순서가 중요합니다. 넓은 규칙을 위에 두면 아래의 좁은 규칙까지 가지 않습니다.
+예를 들어 `run commands (Bash)`에 `^git (status|diff|log)( |$)`를 allow로 두면 그런 명령은 묻지 않고 실행되고, 그 아래에 `run commands (Bash)`를 비운 채 ask로 두면 나머지 명령은 사람을 기다립니다. 순서가 중요합니다. 넓은 규칙을 위에 두면 아래의 좁은 규칙까지 가지 않습니다.
 
 ## 저장하기 전에 시험하기
 
@@ -39,7 +39,7 @@ description: 에이전트가 묻지 않고 할 수 있는 일과 사람을 기�
 
 ## 기본 에이전트도 승인 규칙을 거칩니다
 
-새 허브는 노드뿐 아니라 기본 에이전트(`claude.main`, `codex.main`) 자신의 도구 호출도 승인 규칙으로 판정합니다. 이 동작은 `설정 › 승인과 안전 › 보내기와 승인 규칙`의 `approval rules for the host session` 스위치로 켜고 끕니다. 끄면 기본 에이전트는 승인 규칙 없이 일하고, 노드는 늘 승인 규칙을 거칩니다. 바꾸면 허브를 다시 띄워야 적용됩니다. 같은 섹션의 `gate policy file`은 기본 에이전트가 읽는 규칙 파일의 위치입니다. Antigravity는 이 스위치가 적용되지 않아 `agy` 자신의 설정대로 일합니다.
+새 허브는 노드뿐 아니라 기본 에이전트(`claude.main`, `codex.main`) 자신의 도구 호출도 승인 규칙으로 판정합니다. 이 동작은 `설정 › 승인과 안전 › 보내기와 승인 규칙`의 `approval rules for the host session` 스위치로 켜고 끕니다. 끄면 기본 에이전트는 승인 규칙 없이 일하고, 노드는 늘 승인 규칙을 거칩니다. 바꾸면 허브를 다시 띄워야 적용됩니다. 같은 섹션의 `gate policy file`은 기본 에이전트가 읽는 규칙 파일의 위치입니다. Antigravity(`antigravity.main`)는 명령을 실행하거나 파일을 고치거나 도구를 쓰기 전에 묻습니다. 켜면 승인 규칙이 답하고, 끄면 사람이 답합니다. 허락한 `bash`나 `python3`처럼 이미 도는 명령에 글을 넣기 전에도 묻습니다. 1.6.4보다 전의 `agy`에서는 넣지 못합니다. 웹 검색은 묻지 않고 합니다.
 
 기본 에이전트가 무엇을 묻지 않고 하는지는 고른 에이전트에 따라 다릅니다. Claude Code는 단계마다 묻지 않고(`bypassPermissions`) 일하고, 승인 규칙이 그 위에서 판정합니다. Codex는 자기 작업 공간 안에서 쓰고 더 필요하면 묻습니다.
 

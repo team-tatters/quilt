@@ -142,7 +142,7 @@ What it is told는 읽기 전용 미리보기입니다. 단계마다 무엇을 �
 
 ### 기본 에이전트 고르기와 다시 띄우기
 
-`설정 › 에이전트와 모델 › 기본 에이전트`에서 Claude Code, Codex, Antigravity 가운데 하나를 고릅니다. 줄마다 그 컴퓨터에서 찾았는지(못 찾았으면 `not found on <컴퓨터>`로 꺼져 있음), 로그인 상태, 지금 도는 것(`current`, `running now as <세션>`)이 보입니다. 고른 에이전트의 칸만 아래에 나옵니다. Claude Code는 model과 effort, 작업 폴더, permission mode, 실행 인자, Codex는 model과 effort, MCP tool approval, Antigravity는 model과 hub tools입니다.
+`설정 › 에이전트와 모델 › 기본 에이전트`에서 Claude Code, Codex, Antigravity 가운데 하나를 고릅니다. 줄마다 그 컴퓨터에서 찾았는지(못 찾았으면 `not found on <컴퓨터>`로 꺼져 있음), 로그인 상태, 지금 도는 것(`current`, `running now as <세션>`)이 보입니다. 고른 에이전트의 칸만 아래에 나옵니다. Claude Code는 model과 effort, 작업 폴더, permission mode, 실행 인자, Codex는 model과 effort, MCP tool approval, Antigravity는 model과 effort입니다.
 
 허브는 어느 기본 에이전트를 켤지 뜰 때만 읽습니다. 그래서 다른 것을 고르면 `Applies after restart.` 띠가 생기고, 단추는 `save and restart the hub`입니다. 그때까지는 지금 기본 에이전트가 계속 일합니다. `undo`가 지금 쓰는 것으로 되돌립니다. 다른 컴퓨터의 허브는 그 컴퓨터에서 다시 띄웁니다.
 
@@ -160,9 +160,9 @@ What it is told는 읽기 전용 미리보기입니다. 단계마다 무엇을 �
 
 ### Codex나 Antigravity가 기본 에이전트일 때
 
-Codex가 기본 에이전트인 허브도 넘기기, 묻기, 노드, 잡, 인박스, HighFive가 그대로 됩니다. Claude에만 있는 것은 Documents의 Ask, PDF 페이지 읽기, 기본 에이전트 화면의 Terminal 탭, 계정의 사용량 읽기입니다.
+Codex가 기본 에이전트인 허브도 넘기기, 묻기, 노드, 잡, 인박스, HighFive가 그대로 됩니다. Claude에만 있는 것은 Documents의 Ask, PDF 페이지 읽기, 기본 에이전트 화면의 Terminal 탭, 계정의 사용량 읽기입니다. Antigravity도 허브 도구와 지침을 허브에서 받으며, `agy` 설정에 넣을 것이 없습니다. `~/.gemini`에 넣어 둔 다른 MCP 서버와 스킬, `GEMINI.md`는 이 세션에 없습니다.
 
-**Antigravity만 있는 허브.** 되는 것: 터미널에서 띄운 `agy`를 허브에 붙여 편지를 주고받는 것, 그 안에서 쓰는 허브 도구, 다른 에이전트와 묻고 답하기입니다([터미널](terminals.md)). 이번 판에서 안 되는 것: 허브가 띄우는 기본 에이전트(`antigravity.main`)는 허브 도구 · 지침 · 승인 규칙을 저절로 받지 못합니다(`hubctl mcp install antigravity`는 터미널의 `agy`용이고, 그 `agy`는 따로 터미널 세션으로 붙습니다). 노드에서는 구독 계정으로 Antigravity를 돌리지 못합니다. 노드의 Antigravity는 모델 제공자 주소가 있어야 하는 Gemini CLI이기 때문입니다. 판정(HighFive의 medium)을 맡을 모델도 없습니다. 판정에는 Claude Code나 Codex가 있어야 합니다. 초안은 로컬 모델로도 됩니다.
+**Antigravity만 있는 허브.** 되는 것: 허브가 띄우는 기본 에이전트(`antigravity.main`)가 허브 도구 · 지침 · 승인 규칙을 받아 일하는 것, 터미널에서 띄운 `agy`를 허브에 붙여 편지를 주고받는 것, 그 안에서 쓰는 허브 도구, 다른 에이전트와 묻고 답하기입니다([터미널](terminals.md)). 이번 판에서 안 되는 것: 노드에서는 구독 계정으로 Antigravity를 돌리지 못합니다. 노드의 Antigravity는 모델 제공자 주소가 있어야 하는 Gemini CLI이기 때문입니다. 판정(HighFive의 medium)을 맡을 모델도 없습니다. 판정에는 Claude Code나 Codex가 있어야 합니다. 초안은 로컬 모델로도 됩니다.
 
 ## 허브 더하기와 빼기
 

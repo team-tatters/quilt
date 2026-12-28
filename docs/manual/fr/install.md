@@ -81,6 +81,8 @@ Sur un serveur Linux qui doit seulement envoyer son environnement, sans y mettre
 
 Une fonction absente renvoie, quand vous essayez de l'utiliser, une erreur indiquant qu'elle n'existe pas encore sur cette plateforme.
 
+Une étape de commande d'un flux sur un nœud Windows demande Git Bash : sans lui, ou avec `QUILT_WINDOWS_SHELL=powershell`, l'étape s'arrête et dit pourquoi.
+
 ## Mettre à jour
 
 Refaire la même installation, c'est mettre à jour. Si le hub est plus ancien que celui que contient l'app, la console Mac affiche une ligne `update the hub` dans le Summary. Quand vous appuyez dessus, le bloc Update the hub en haut de `This device › Install and update` vous montre, avant que vous ne confirmiez :

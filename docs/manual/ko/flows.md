@@ -41,7 +41,7 @@ description: 에이전트 · 사람 · 코드 · 명령 · 요청을 스텝으�
 ![플로우가 없는 Flows 화면: 설명 아래에 예시 플로우 release-note-check가 분기 이름표와 옆으로 도는 연결선과 함께 보이고, 그 아래에 Start from this, New flow…, Blank flow가 있습니다.](/captures/guide/flows-intro.webp)
 
 - **Start from this** — 예시를 그대로 이 허브의 초안으로 만들고 편집 화면으로 갑니다. 문장은 지금 화면의 언어로 들어갑니다.
-- **New flow…** · **Blank flow** — 아래 '그리기'처럼 내 말이나 빈 캔버스에서 시작합니다.
+- **New flow…** · **Blank flow** — 아래 '그리기'처럼 내 말이나 빈 캔버스에서 시작합니다. **Blank flow**는 먼저 이름을 묻고, `취소`나 Esc로 닫습니다. 저장하기 전의 새 플로우는 이 화면에만 있으며, ⋯ 메뉴의 `버리기`로 버립니다. 다만 스텝에 붙인 파일은 곧바로 허브로 가며, 버린 뒤에도 남습니다.
 
 ## 그리기
 

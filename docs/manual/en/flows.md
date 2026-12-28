@@ -41,7 +41,7 @@ When there are no flows, the Flows screen shows an example. The person writes a 
 ![The Flows screen with no flows: under the explanation, the example flow release-note-check with its ways' labels and the ways running up the side, and below it Start from this, New flow… and Blank flow.](/captures/guide/flows-intro.webp)
 
 - **Start from this** — makes the example a draft on this hub as it is and opens the editor on it. Its sentences come in the language the screen is in.
-- **New flow…** · **Blank flow** — start from your own words or an empty canvas, as in Drawing below.
+- **New flow…** · **Blank flow** — start from your own words or an empty canvas, as in Drawing below. **Blank flow** asks for a name first; `Cancel` or Esc closes it. Until you save it, a new flow is only on this screen, except the files you attach to a step, which go to the hub at once: `Discard` in the ⋯ menu leaves the flow, and those files stay.
 
 ## Drawing
 

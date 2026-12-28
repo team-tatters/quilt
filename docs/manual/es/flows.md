@@ -41,7 +41,7 @@ Si no hay ningún flujo, la pantalla Flows muestra un ejemplo. La persona escrib
 ![La pantalla Flows sin flujos: bajo la explicación, el flujo de ejemplo release-note-check con las etiquetas de sus caminos y los caminos que suben por el lado, y debajo Start from this, New flow… y Blank flow.](/captures/guide/flows-intro.webp)
 
 - **Start from this** — convierte el ejemplo, tal cual, en un borrador de este hub y abre el editor. Sus frases llegan en el idioma de la pantalla.
-- **New flow…** · **Blank flow** — empieza por tus propias palabras o por un lienzo vacío, como en Dibujar, más abajo.
+- **New flow…** · **Blank flow** — empieza por tus propias palabras o por un lienzo vacío, como en Dibujar, más abajo. **Blank flow** pide primero un nombre; `Cancel` o Esc lo cierra. Hasta que lo guardas, un flujo nuevo está solo en esta pantalla, salvo los archivos que adjuntas a un paso, que van enseguida al hub: `Discard`, en el menú ⋯, descarta el flujo y esos archivos se quedan.
 
 ## Dibujar
 

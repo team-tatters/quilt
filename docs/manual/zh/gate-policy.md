@@ -31,7 +31,7 @@ description: 决定代理可以不经询问做哪些事、哪些事要等人的�
 - **default**：不匹配任何规则时的决定。
 - **规则表**：一行即一条规则。从左到右依次是对象（工具：`run commands (Bash)`、`change files (Edit, Write)`、`read files (Read)`、`WebFetch`、`hub and extension tools (MCP)` 等）、要匹配的文本（正则表达式，留空则为该工具的全部调用）、决定（allow · ask · deny）、调整顺序的 ↑ ↓，以及 `remove`。
 
-例如，把 `run commands (Bash)` 配上 `^git (status|diff|log)` 设为 allow，这类命令就会不经询问直接执行；在其下方把 `run commands (Bash)` 留空并设为 ask，其余命令就会等待人。顺序很重要。把宽泛的规则放在上面，下面较窄的规则就永远轮不到。
+例如，把 `run commands (Bash)` 配上 `^git (status|diff|log)( |$)` 设为 allow，这类命令就会不经询问直接执行；在其下方把 `run commands (Bash)` 留空并设为 ask，其余命令就会等待人。顺序很重要。把宽泛的规则放在上面，下面较窄的规则就永远轮不到。
 
 ## 保存前先试用
 
@@ -39,7 +39,7 @@ description: 决定代理可以不经询问做哪些事、哪些事要等人的�
 
 ## 默认代理也受审批规则约束
 
-新中枢不仅对节点，也会用审批规则判定默认代理（`claude.main`、`codex.main`）自己的工具调用。这就是 `<中枢> settings › Sends and approval rules` 中的 **approval rules for the host session** 开关。关闭后默认代理不受审批规则约束，而节点始终受审批规则约束。更改后需要重启中枢才会生效。同一节中的 **approval rules file** 是默认代理读取的策略文件的位置。Antigravity 不受这个开关管控，按照 `agy` 自己的设置工作。
+新中枢不仅对节点，也会用审批规则判定默认代理（`claude.main`、`codex.main`）自己的工具调用。这就是 `<中枢> settings › Sends and approval rules` 中的 **approval rules for the host session** 开关。关闭后默认代理不受审批规则约束，而节点始终受审批规则约束。更改后需要重启中枢才会生效。同一节中的 **approval rules file** 是默认代理读取的策略文件的位置。Antigravity（`antigravity.main`）在运行命令、修改文件或使用工具之前会先询问：开关打开时由批准规则回答，关闭时由你回答。向已在运行的命令（例如你允许的 `bash` 或 `python3`）输入内容之前，也会询问。早于 1.6.4 的 `agy` 无法在那里输入。网页搜索之前不会询问。
 
 默认代理可以不经询问做什么，取决于所选的代理。Claude Code 每一步都不询问（`bypassPermissions`）地工作，由审批规则在其之上判定。Codex 在自己的工作区内写入，需要更多权限时会询问。
 

@@ -81,6 +81,8 @@ On a Linux server that should only send its environment, without setting up a hu
 
 A feature that is not there gives an error saying it is not available on this platform yet when you try to use it.
 
+A flow's command step on a Windows node needs Git Bash: without it, or with `QUILT_WINDOWS_SHELL=powershell` set, the step stops and says why.
+
 ## Updating
 
 Running the same install again is an update. When the hub is older than what the app carries, the Mac console shows an `update the hub` line on the Summary. Press it, and the Update the hub box at the top of `This device › Install and update` shows, before you press anything:
