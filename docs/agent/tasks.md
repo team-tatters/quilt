@@ -41,7 +41,7 @@ Quilt's own documents are in the hub, of its version: this guide, the tool refer
 ## Hand work to another session
 
 1. `hub_here` to find the target's name: `<piece>.claude`, `<piece>.codex`, `term.<folder>`, or `<hub>/<session>` on a connected hub.
-2. `hub_send` with target, message and kind handoff (the default). The target closes it when done, and you get its answer as a turn (a hub session) or in your mailbox (an attached terminal).
+2. `hub_send` with target, message and kind handoff (the default). The target closes it when done, and you get its answer as a turn (a hub session) or in your mailbox (an attached terminal). If you lead a HighFive board, give the card the work belongs to (card); when several boards you lead have that card, say which with board (`<project>/<board>`), or the hub refuses it and names them.
 
 Send only what is meant to be handed on; do not relay every reply. While you are handling a relayed message, `hub_send` is refused by the hop limit: answer through `hub_close` (a hub session) or `hub_reply` (an attached terminal). A connected hub that does not trust this one holds your work in its Inbox until its person lets it in; the answer still comes back.
 

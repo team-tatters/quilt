@@ -21,6 +21,7 @@ Relay a message from this agent session to a target Hub session (a node's agent,
 |---|---|---|---|
 | `message` | string | yes |  |
 | `target` | string | yes |  |
+| `board` | string |  | the board the card is on: its key (<project>/<board>) or name. Needed when several boards this terminal leads have that card; the hub refuses it then and names them |
 | `card` | string |  | for a handoff from the terminal that leads a HighFive board: the board's card the work belongs to (the hub asks for one; it goes with the work) |
 | `files` | array of string |  | Up to 10 text files from your working folder to go with the message, as paths relative to it (each at most 256 KB, 512 KB together). Hidden files and folders, symbolic links and anything outside the folder are refused. The target finds them in its inbox folder; the message names the paths. |
 | `kind` | string |  | handoff (default): a task the target closes with hub_close. ask: a question; the target's last message comes back to you as a reply turn automatically. |
@@ -34,6 +35,7 @@ Relay one message from this agent session to multiple Hub sessions.
 |---|---|---|---|
 | `message` | string | yes |  |
 | `targets` | array of string | yes |  |
+| `board` | string |  | the board the card is on: its key (<project>/<board>) or name. Needed when several boards this terminal leads have that card; the hub refuses it then and names them |
 | `card` | string |  | for a handoff from the terminal that leads a HighFive board: the board's card the work belongs to |
 | `kind` | string |  |  |
 
@@ -135,6 +137,7 @@ Relay a message from this terminal to a hub session: a node's agent (<node>.clau
 |---|---|---|---|
 | `message` | string | yes |  |
 | `target` | string | yes |  |
+| `board` | string |  | the board the card is on: its key (<project>/<board>) or name. Needed when several boards this terminal leads have that card; the hub refuses it then and names them |
 | `card` | string |  | for a handoff from the terminal that leads a HighFive board: the board's card the work belongs to (the hub asks for one; it goes with the work) |
 | `files` | array of string |  | Up to 10 text files from your working folder to go with the message, as paths relative to it (each at most 256 KB, 512 KB together). Hidden files and folders, symbolic links and anything outside the folder are refused. The target finds them in its inbox folder; the message names the paths. |
 | `kind` | string |  | ask: a question the target answers (pair it with wait). handoff (default): a task the target closes when done. |
@@ -179,6 +182,7 @@ Propose a work split to the person, as its builder: this terminal. First write t
 |---|---|---|---|
 | `order_path` | string | yes | the order's _order.yaml, absolute or from the vault |
 | `tasks` | array of object | yes |  |
+| `board` | string |  | the board the card is on: its key (<project>/<board>) or name. Needed when several boards this terminal leads have that card; the hub refuses it then and names them |
 | `card` | string |  | when this terminal leads a HighFive board: the board's card the split belongs to (an order on the board is its own card; the hub asks for one and puts each task's card in its text) |
 | `checkouts` | array of object |  |  |
 | `decisions` | array of object |  |  |

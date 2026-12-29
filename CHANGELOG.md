@@ -4,6 +4,38 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 
 The day beside a version is the day that release was published, in Korea time. The entries before 1.0.0-beta.18 were written on 2026-12-28, from the changes merged for each release; they say what each release held when it went out.
 
+## 1.0.0-beta.32 — 2026-12-29
+
+### What is new
+
+- Board, Your turn: what waits for you stands one line each under its goal — the goal, what to answer with the recommended answer, and the work that waits for your answer. Each goal shows its first three lines and folds the rest; requests without a card, work in progress and the board's goal are folded lines below.
+- Board, answering in place: pressing a line opens it where it is, one at a time. It shows the problem the decision solves, the answers with what each brings and costs, why one is recommended and what each answer starts; you answer with a choice or in your own words. An order that waits to start offers Start now and Hand to Cover, and your own task has an I have done it button.
+- Inbox: a notice when a terminal's agent does not read its hub mail — the agent has been gone from the terminal for more than 3 minutes, it was reminded three times and 20 more minutes passed, or the reminder could not be typed for 20 minutes. The notice closes when the mail is read.
+- Change records: every release since the first one now has a record with the day it went out.
+
+### What changed
+
+- Unread terminal mail is announced until it is read, up to three times for a mail: at first, 5 minutes later, and 20 minutes after that. A Claude Code that opens a turn by itself when mail arrives gets the same typed line when it has not read the mail within 2 minutes.
+- While you are typing in that terminal, the reminder waits until you have typed nothing for 60 seconds and the terminal rests.
+- A handoff, a message to several terminals or a work split can say which board its card is on. When several boards the terminal leads have the same card and none is named, it is refused with the names of those boards.
+- A terminal on another computer that only has the same name as a board's lead is no longer asked for cards.
+- Handing work to a terminal on another hub with a card of this hub's board: the line that goes with it asks to put what is done in the answer, because only the board's own hub can write it.
+- Settings: fields that hold several lines (an agent's guidance, launch arguments, hub guidance, the criteria for Cover, terminal theme text) sit under their name at full width, and effort is a row of choice buttons like the other choices.
+- Settings: the lines that open another screen (nodes, artifacts, documents, security) are one line each under the hub's name with an open icon; the description is in the tooltip and shows on keyboard focus.
+- Settings: the text is shorter. The conditions Cover keeps, the text the judging model receives and the signals for continuing a conversation fold their detail away, and names that stayed in English on a screen in another language are now in that language (model, effort and permission mode stay in English).
+- Board: the rows of numbers and the progress bar at the top of the first screen are gone; the tab's number counts what waits for you.
+
+### What was fixed
+
+- Handing work over with a card: for a terminal that leads several boards, the card was looked for on the first board only, so a card of another board was reported as not on the board, or a card of the first board with the same number was taken. It is now looked for on every open board the terminal leads.
+- Settings: in a short window the first line of the left list was squeezed and its text ran out of its background; the list now keeps its lines and scrolls.
+- Settings: a section opened from another screen stayed out of view when the hub answered late; the screen now follows the section until it is in view, and stops when you scroll or type.
+- Settings: after leaving through one of the lines to another screen with the mouse or a finger, coming back no longer leaves the focus ring on that line.
+
+### After updating
+
+- Update your other hubs too: a hub on an earlier release announces a terminal's unread mail only once and looks for a card on one board only. (optional)
+
 ## 1.0.0-beta.31 — 2026-12-28
 
 ### What is new
