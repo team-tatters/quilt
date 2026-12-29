@@ -9,7 +9,7 @@ An agent session the hub runs (claude.main, a node's agents) and an agent starte
 
 ### hub_here
 
-What this Quilt hub has and how to reach each, read only: who you are here, the nodes (name, kind, sessions, whether it has a shell, read-only, state), the default agent sessions and terminals, the KB nodes and the connected hubs with their sessions. Call it first when the person mentions the Quilt app, a hub, a node (named loosely or in another language, as '데브' for dev) or the KB, and whenever a name is unclear; files under ~/.quilt are not the way to find these.
+What this Quilt hub has and how to reach each, read only: who you are here, the nodes (name, kind, sessions, whether it has a shell, read-only, state), the default agent sessions and terminals, the KB nodes and the connected hubs with their sessions. For each terminal of a connected hub that lets this one read its sessions, it says here, away or left, how much mail waits unread and when its agent last used a hub tool, and how busy that hub's computer is, all as of learned_at (asked every minute); state_known false means that hub did not answer when last asked (failed_at) or was last heard over 3 minutes ago: its state is not known now and is left out. After you hand work to a terminal there, call it again a minute or two later: mail back to 0 means it was read. Mail still unread or an old tool time does not mean idle: the agent may be in a long turn and reads its mail when the turn ends. Work you handed over cannot be taken back, so do not hand the same work elsewhere on your own: wait, or ask the person. Call it first when the person mentions the Quilt app, a hub, a node (named loosely or in another language, as '데브' for dev) or the KB, and whenever a name is unclear; files under ~/.quilt are not the way to find these.
 
 No arguments.
 
@@ -119,11 +119,11 @@ Find and read Quilt's own documents, carried in this hub and always of its versi
 
 ### hub_inbox_summary
 
-Read a summary of the person's Quilt Inbox on this hub, read only: how many items wait for the person right now, the oldest waiting items up to limit (each with its approval_id, why it waits, title, where it came from, and whether it is an ordinary tool approval), and how many notices (and unread or must-do update notices) are in the Inbox.
+Read a summary of the person's Quilt Inbox on this hub, read only: how many items wait for the person right now, the oldest waiting items up to limit (each with its approval_id, why it waits, title, where it came from, and whether it is an ordinary tool approval), how many notices (and unread or must-do update notices) are in the Inbox, and in attention, up to limit, what needs someone now: accounts past their usage limit, sessions whose context is nearly full, must-do updates and work from other hubs not answered yet (attention_more: how many more there are). Answers and notices that came back from other hubs take no answer and are only counted (forwarded_settled).
 
 | Argument | Type | Required | What it is |
 |---|---|---|---|
-| `limit` | integer |  | maximum number of oldest waiting items to include (default 5, at most 50) |
+| `limit` | integer |  | maximum number of oldest waiting items, and of attention rows, to include (default 5, at most 50) |
 
 ## Attached terminals
 
@@ -146,7 +146,7 @@ Relay a message from this terminal to a hub session: a node's agent (<node>.clau
 
 ### hub_inbox
 
-Read what waits in this terminal's hub mailbox: the person's words sent from the Quilt app, other sessions' questions (ask), tasks (handoff), questions a person typed on another session's screen, and answers to your own asks. Reading marks them read. Answer each with hub_reply and the id it shows. With wait, the call waits that many seconds for mail when there is none.
+Read what waits in this terminal's hub mailbox: the person's words sent from the Quilt app, other sessions' questions (ask), tasks (handoff), questions a person typed on another session's screen, answers to your own asks, and notices that work you sent is not read yet, has no agent there, or is read now. Reading marks them read. Answer each with hub_reply and the id it shows, but task mail (kind task: a task given to you, or news of one you gave) is acted on with hub_task. With wait, the call waits that many seconds for mail when there is none.
 
 | Argument | Type | Required | What it is |
 |---|---|---|---|
@@ -165,6 +165,24 @@ Answer something from your mailbox. An ask goes back to the session that asked; 
 | `reason` | one of completed \| blocked \| denied \| canceled \| escalated |  | for a task only: completed (default), or why it did not get done |
 | `summary` | string |  | optional: one line saying what came of the work (at most 300 bytes) |
 | `tests` | string |  | optional: one line with the tests' outcome, like "41 passed" or "2 failed of 41" |
+
+### hub_task
+
+Give another terminal, on this hub or a connected one, a task with a record, follow it and end it; action says what you do. When you give it you are its main session: give (to, goal, done_when; title, look, request) hands it out. You pick the terminal, the hub never does: without to, the answer lists the terminals there are. While it runs, add (id, text) sends more words and stop (id, text: why) ends the work. add is not taken once the task is refused or over, nor for a task the person there is asked about: stop it and give it again with the words; when stop is refused too (a connected hub that does not trust yours fully), wait for its report and send_back with the words. What a connected hub did not take (words, a result) is mailed to who said it, and read shows it as not_taken. A stopped, refused or failed task stays open until you close it or give it again. stopped with a code is not a clean stop: a quiet command of the task may still be at work (left_running: processes it started run; left_unknown: whether any does is not known), so have somebody look at that terminal before you give the work again. stop_heard with a code is a stop the hub gave up (person_there, turn_unknown or still_working: the hub alone writes it, it is nothing for you to say): the agent was mailed to end the task itself, so wait for its report or have somebody look there. A reported task is not closed: check it against done_when, then close (id, text) or send_back (id, text: what is missing; the same terminal tries again). give with id hands a task that was reported, refused or stopped to another terminal (text: why). When a task comes to your mailbox you are its worker: start (id) before you begin, progress (id, text: one line of at most 4 KiB, 200 a task) as you go, then done (id, text: the result; evidence) or fail (id, text: why); ask its main session with hub_send kind ask. One task at a time. A task approves nothing: what needs the person's yes still does. Either side: read (id: the task with its history), list (open, request). A report, a refusal, a stop or a failure to wake the agent comes to the main session's mailbox (hub_inbox); progress does not, read it. For a message that needs no record, use hub_send.
+
+| Argument | Type | Required | What it is |
+|---|---|---|---|
+| `action` | one of give \| add \| stop \| send_back \| close \| start \| progress \| done \| fail \| read \| list | yes |  |
+| `done_when` | string |  | give: how both sides tell that it is done |
+| `evidence` | string |  | done: what shows the result, like a command and its output |
+| `goal` | string |  | give: what is to be done |
+| `id` | string |  | the task's id (every action but list; with give only to hand an existing task to another terminal) |
+| `look` | string |  | give: what to read first |
+| `open` | boolean |  | list: only the tasks not closed |
+| `request` | string |  | give: the request this task belongs to, to group several (the request of an earlier task of yours, or your own word: letters, digits, - and _, at most 128, so no dots); list: only that request's tasks |
+| `text` | string |  | the words of the action: what to add, why, the progress line, the result |
+| `title` | string |  | give: a short name for it |
+| `to` | string |  | give: <terminal> on this hub (term.api), or <hub>/<terminal> on a connected one (office/term.api). A bare name is always this hub's; names are taken whole |
 
 ### hub_topic
 

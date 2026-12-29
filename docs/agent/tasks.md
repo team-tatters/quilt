@@ -32,7 +32,7 @@ Each section is one task: the tools in the order you call them, then what to wat
 
 ## Find out what this hub has
 
-Call `hub_here`. It answers who you are here, the nodes (name, kind, sessions, whether each has a shell, read-only, state), the default agents' sessions and terminals, the knowledge bases and the connected hubs with their sessions. Names are loose: "dev" finds dev-server, and a name in another language finds the node the person means. When a name is unclear, call it again rather than guess.
+Call `hub_here`. It answers who you are here, the nodes (name, kind, sessions, whether each has a shell, read-only, state), the default agents' sessions and terminals, the knowledge bases and the connected hubs with their sessions, how their open terminals stand and how busy their computers are. Names are loose: "dev" finds dev-server, and a name in another language finds the node the person means. When a name is unclear, call it again rather than guess.
 
 ## Find how Quilt does something
 
@@ -43,11 +43,21 @@ Quilt's own documents are in the hub, of its version: this guide, the tool refer
 1. `hub_here` to find the target's name: `<piece>.claude`, `<piece>.codex`, `term.<folder>`, or `<hub>/<session>` on a connected hub.
 2. `hub_send` with target, message and kind handoff (the default). The target closes it when done, and you get its answer as a turn (a hub session) or in your mailbox (an attached terminal). If you lead a HighFive board, give the card the work belongs to (card); when several boards you lead have that card, say which with board (`<project>/<board>`), or the hub refuses it and names them.
 
+After you hand work to a terminal of a connected hub, check with `hub_here` that it was read: that terminal's unread count goes back to 0 and its last hub tool time moves on. Read is not started, and 0 counts only when the state was heard after you sent and the work does not wait in that hub's Inbox. The values are as old as the line says (each hub is asked once a minute), so look again a minute or two later. Mail still unread at a terminal that is here may mean a long turn: the agent reads it when the turn ends. Wait longer or ask the person. You cannot take a handoff back, so do not hand the same work elsewhere on your own, or two agents may do it. If the person moves the work, first send the first terminal a message not to do it: it reads both together, unless it has already begun. A terminal that is away or left has no agent to read it now: tell the person. An old tool time alone does not mean idle: only Quilt's own tools move it. When a hub did not answer the last time it was asked, or was last heard more than 3 minutes ago, the line says its state is not known now: do not count its terminals as free. A hub that is older, or whose connection does not let this one read its sessions, tells none of this.
+
 Send only what is meant to be handed on; do not relay every reply. While you are handling a relayed message, `hub_send` is refused by the hop limit: answer through `hub_close` (a hub session) or `hub_reply` (an attached terminal). A connected hub that does not trust this one holds your work in its Inbox until its person lets it in; the answer still comes back.
+
+A terminal's mailbox can hold your work while nobody reads it. The hub that has it then sends a notice to your mailbox (an attached terminal's), at most three for one handoff, `read now` always the last:
+
+- `not read yet`: the agent there was told several times and has not read it, or the hub could not tell it for 20 minutes (a long turn, or a prompt that waits for a person).
+- `no agent there`: no agent is in that terminal. It waits until one is started.
+- `read now`: it was read after such a notice.
+
+A notice is not the answer: the handoff stays open and nothing needs a reply. If the work cannot wait, send it to another session and tell the first one, or it may be done twice. No notice does not mean it was read: a hub on an older version sends none.
 
 ## Ask another session and wait for the answer
 
-`hub_send` with kind ask. From an attached terminal, add wait (seconds, at most 1800): the call returns the answer when it comes. When it does not come in time, the answer goes to your mailbox; read it later with `hub_inbox`. If the other side waits for a person (a consent, a held relay), the call says so.
+`hub_send` with kind ask. From an attached terminal, add wait (seconds, at most 1800): the call returns the answer when it comes. When it does not come in time, the answer goes to your mailbox; read it later with `hub_inbox`. If the other side waits for a person (a consent, a held relay), the call says so. If a notice says that nobody there reads the question, the call stops waiting and returns it as not answered.
 
 ## Ask the person
 

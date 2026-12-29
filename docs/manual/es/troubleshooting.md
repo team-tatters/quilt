@@ -54,7 +54,7 @@ Un código funciona una vez, en un plazo de 10 minutos. Si ha caducado o ya se u
 ## La terminal no se abre
 
 - Si Terminals dice que no se puede usar, el hub no tiene proceso guardián (`quilt-term`). Actualiza el hub.
-- Si, después de actualizar la app, dice que la versión nueva no es compatible con el proceso guardián antiguo, termina todas las terminales abiertas y ábrelas al cabo de una hora. El proceso guardián termina solo cuando pasa una hora sin terminales.
+- Si, después de actualizar la app, dice que la versión nueva no es compatible con el proceso guardián antiguo, acaba el trabajo de las terminales abiertas y reinicia el ordenador. Al reiniciar terminan las terminales abiertas y el proceso guardián antiguo, y las que abras después quedan a cargo del nuevo.
 - En otros dispositivos, solo se abren si en la máquina del hub activas machine terminals para ese dispositivo.
 - Si reinicias la máquina, las terminales desaparecen.
 

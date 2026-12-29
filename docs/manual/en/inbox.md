@@ -83,7 +83,7 @@ Select a row and the right side shows everything, and `show output` opens the en
 
 ## Removing and bringing back: Removed
 
-You can remove rows you have read from the Inbox. `Remove` on the right of a row (key E), or `remove read (n)` at the top, which removes all read rows at once. You can also choose several rows with `Select` and remove them. Removed rows stay in **Removed**; choose them there and bring them back with `bring back`. An approval still waiting for your decision cannot be removed. Decide it first.
+You can remove rows you have read from the Inbox. `Remove` on the right of a row (key E), or `remove all past (n)` at the top, which removes at once the rows you have read and every notice (it asks first when there are notices you have not seen). You can also choose several rows with `Select` and remove them. Removed rows stay in **Removed**; choose them there and bring them back with `bring back`. An approval still waiting for your decision cannot be removed. Decide it first. The exception is a request the hub cannot answer (one answered only in the provider's own app): you can remove that one without deciding it.
 
 ## When you have several hubs
 

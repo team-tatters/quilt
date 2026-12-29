@@ -54,7 +54,7 @@ Un code ne sert qu'une fois, dans les 10 minutes. S'il a expiré ou a déjà ét
 ## Un terminal ne s'ouvre pas
 
 - Si Terminals indique qu'il n'est pas utilisable, le hub n'a pas de processus gardien (`quilt-term`). Mettez le hub à jour.
-- Si, après une mise à jour de l'app, la nouvelle version indique qu'elle ne correspond pas à l'ancien processus gardien, fermez tous les terminaux ouverts et rouvrez-en un une heure plus tard. Le processus gardien s'arrête de lui-même après une heure sans terminal.
+- Si, après une mise à jour de l'app, la nouvelle version indique qu'elle ne correspond pas à l'ancien processus gardien, terminez le travail en cours dans les terminaux ouverts, puis redémarrez l'ordinateur. Le redémarrage met fin aux terminaux ouverts et à l'ancien processus gardien, et le nouveau prend en charge les terminaux ouverts ensuite.
 - Depuis un autre appareil, le terminal ne s'ouvre que si machine terminals a été activé pour cet appareil sur la machine du hub.
 - Si la machine redémarre, les terminaux disparaissent.
 

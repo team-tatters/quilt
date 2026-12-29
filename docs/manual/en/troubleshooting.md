@@ -54,7 +54,7 @@ A code can be used only once, within 10 minutes. If time has run out or it has b
 ## A terminal does not open
 
 - If Terminals says it cannot be used, the hub has no keeper process (`quilt-term`). Update the hub.
-- If, after updating the app, the new version says it does not match the old keeper process, end all open terminals and open one an hour later. The keeper process ends by itself after an hour with no terminals.
+- If, after updating the app, the new version says it does not match the old keeper process, finish the work in your open terminals and restart the computer. Restarting ends the open terminals and the old keeper process, and the terminals you open after that run on the new one.
 - On another device, it opens only after machine terminals is turned on for that device on the hub's machine.
 - When you reboot the machine, terminals are gone.
 

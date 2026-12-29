@@ -83,7 +83,7 @@ Choisissez une ligne : tout s'affiche à droite, et `show output` déplie la fin
 
 ## Retirer et rétablir : Removed
 
-Les lignes lues peuvent être retirées de l'Inbox. `Remove` à droite d'une ligne (touche E), ou `remove read (n)` en haut, qui retire d'un coup toutes les lignes lues. Vous pouvez aussi choisir plusieurs lignes avec `Select` et les retirer. Les lignes retirées restent dans **Removed**, où vous les choisissez pour les rétablir avec `bring back`. Une approbation qui attend encore votre décision ne peut pas être retirée : il faut d'abord décider.
+Les lignes lues peuvent être retirées de l'Inbox. `Remove` à droite d'une ligne (touche E), ou `remove all past (n)` en haut, qui retire d'un coup les lignes lues et toutes les notifications (il demande d'abord s'il y en a de non vues). Vous pouvez aussi choisir plusieurs lignes avec `Select` et les retirer. Les lignes retirées restent dans **Removed**, où vous les choisissez pour les rétablir avec `bring back`. Une approbation qui attend encore votre décision ne peut pas être retirée : il faut d'abord décider. Une demande à laquelle le hub ne peut pas répondre (on n'y répond que dans l'application du fournisseur) peut être retirée sans être décidée.
 
 ## Quand il y a plusieurs hubs
 

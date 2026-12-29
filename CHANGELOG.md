@@ -4,6 +4,46 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 
 The day beside a version is the day that release was published, in Korea time. The entries before 1.0.0-beta.18 were written on 2026-12-28, from the changes merged for each release; they say what each release held when it went out.
 
+## 1.0.0-beta.33 — 2026-12-29
+
+### What is new
+
+- Hub link (experimental, off by default): a terminal can hand a task to a terminal on another of your computers. The one that gave it sees when it is received, started and done, and can add to it, stop it, send it back or close it. Agents do this with a new task tool, and a hub with the link on has a Tasks tab that lists the open tasks. While it is off, terminals cannot hand each other tasks, on one computer or between two. It is still being tried out: how it behaves with real agents on two computers has not been measured yet, so how to turn it on is left for a later release.
+- Sent mail: when a handoff or a question you sent is not being read, or the receiving terminal has no agent in it, the sending terminal's agent is told, and told again once it is read. On another hub this needs both hubs on this release.
+- Connected hubs: an agent looking up the terminals of another hub now also sees whether each is there, how much mail it has not read, when it last used a hub tool, and how busy that computer is. This is shared only with hubs you allow to read sessions.
+- Terminals open since before 3 December 2026: when mail cannot reach such a terminal, the Inbox now says why and what to do.
+
+### What changed
+
+- Removing a node now cuts that computer off at once. For a computer that connects from its side, its link, open terminals, agent sessions and tokens end, unused connection codes are cancelled, and adding it again needs a new connection code. For a computer the hub reaches over SSH, its agents' tokens end and the agent screens you opened there close; another terminal you opened there may stay open. On a Windows hub, an agent screen opened over SSH stays until you close it, but its token is refused.
+- Renaming a node also ends its connection under the old name at once. A computer that connects from its side then needs a new install line run there; one reached over SSH does not.
+- Inbox: "remove all past" takes out what you have read and every notice, including ones you have not seen, after showing how many; what waits for your answer stays, and removed items can be brought back.
+- The Codex of a terminal no longer asks before using the task tool, once its Quilt connection is installed again.
+- Tablet app: in a split tab there is one key bar under all the panes, for the pane in front, so panes no longer change size when you switch. Korean in the terminal is drawn larger with the D2Coding font.
+- Cover: a terminal command that plainly deletes by force, force-pushes or otherwise cannot be undone is no longer approved for you, whatever you handed over. Cover leaves it waiting for you, and its record says why. A command whose shape hides what it runs, such as one handed to another shell as a string, is still approved as before; that is being worked on.
+- Waiting approvals: an agent could use its own token to read a message from another hub that was still waiting for your approval, including one attached to a file; that text is now hidden from it. When you ask one agent to review such a message, only that agent and you can read the question and the answer, and if you edit the message before letting it in, agents do not see the original. Your screens are unchanged. Records of reviews you asked for before updating to this release can still be read by other agents.
+
+### What was fixed
+
+- On an Android phone, Korean typed straight into a terminal now appears as you type it, so a mark, a space, Enter or a key of the key bar no longer gets ahead of the last syllable.
+- Inbox: unseen notices can be cleared, clearing more than 500 items at once works, items you removed no longer come back once you have removed more than 2000, and a request the hub can no longer answer can be removed.
+- Inbox in Korean: Removed, remove and bring back are now translated.
+- The Inbox summary an agent reads no longer fills with handoffs that are already finished, and the number of rows it asks for is kept. An agent whose question was refused, could not be delivered or was closed without an answer is now told so instead of waiting.
+- Short English words on a screen, such as “in” at the head of an Inbox item, no longer show a translation written for another screen.
+- Deleting a Korean, Vietnamese or other multi-byte letter no longer leaves a broken character in programs that do not edit their own input line, such as `cat`, `dash` or a script's `read`. This applies to terminals opened after you update.
+- Board, Your turn: a line whose answer was refused stays in view, and the focus stays on the line you just answered.
+- Board, Your turn: the confirmation for handing work to Cover scrolls into view and takes the focus.
+- Board in Korean: the particle after an answer that ends in a bracket or a backtick is now right.
+- Tablet app: the language choice under the left panel is no longer drawn as an oversized box.
+- When a new version of Quilt does not match the terminal process that is still running, the guidance now says to restart the computer. It used to say to close the terminals and wait an hour, which did not help while the hub was running.
+
+### After updating
+
+- If you try the hub link, update Quilt on both computers first: it works only between hubs on this release. (optional)
+- If you use Codex in a terminal, connect it again: Connect agents under Settings > Roles and instructions, or hubctl mcp install codex on the hub's machine. Until then Quilt may show its connection as another hub's or older, and Codex asks before it starts a task it was handed. (optional)
+- If terminals have stayed open since before 3 December 2026, close all of them and open them again, or mail reminders and tasks do not reach them; closing a terminal ends its session. (optional)
+- Update your other hubs too: you only hear that your mail is unread, and see how a terminal on another hub is doing, when both hubs are on this release. (optional)
+
 ## 1.0.0-beta.32 — 2026-12-29
 
 ### What is new

@@ -83,7 +83,7 @@ Al seleccionar una fila, a la derecha aparece todo, y `show output` despliega el
 
 ## Quitar y recuperar: Removed
 
-Las filas leídas se pueden quitar del Inbox. Usa `Remove` a la derecha de la fila (tecla E), o `remove read (n)`, arriba, para quitar de una vez todas las filas leídas. También puedes elegir varias filas con `Select` y quitarlas. Las filas quitadas quedan en **Removed**, y desde ahí las eliges y las recuperas con `bring back`. Una aprobación que todavía espera tu decisión no se puede quitar: primero hay que decidirla.
+Las filas leídas se pueden quitar del Inbox. Usa `Remove` a la derecha de la fila (tecla E), o `remove all past (n)`, arriba, para quitar de una vez las filas leídas y todos los avisos (pregunta antes si hay avisos sin ver). También puedes elegir varias filas con `Select` y quitarlas. Las filas quitadas quedan en **Removed**, y desde ahí las eliges y las recuperas con `bring back`. Una aprobación que todavía espera tu decisión no se puede quitar: primero hay que decidirla. Una solicitud que el hub no puede responder (solo se responde en la app del proveedor) sí se puede quitar sin decidirla.
 
 ## Cuando hay varios hubs
 
