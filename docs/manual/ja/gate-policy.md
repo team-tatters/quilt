@@ -53,4 +53,4 @@ ask に設定した呼び出しは、Inbox の Needs you に並びます。行�
 
 - 承認ルールはハブごとに別々です。別のハブの承認ルールは、そのハブの Settings で編集します。
 - Windows のハブのシェルセッションが PowerShell で動くときも、承認ルールは Bash のルールで照合します。bash の文法で書かれたルールに一致しないコマンドには default が適用されます。
-- ターミナルでは、`hubctl approvals` で待っているものを確認し、`hubctl approve <id>`、`hubctl deny <id>` で決めます。
+- ターミナルでは、`hubctl approvals` で待っているものを確認します。Quilt の外のターミナルでは、`hubctl approve <id>`、`hubctl deny <id>` で決めます。Quilt のターミナルの中では macOS と Linux のハブがこの二つのコマンドを拒否するので、Inbox かスマートフォンで決めます。

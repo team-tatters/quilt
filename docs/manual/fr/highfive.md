@@ -18,7 +18,7 @@ Pour l'activer, vous réglez trois choses.
 | Champ | Signification |
 |---|---|
 | `scope` | Des noms de sessions ou de nœuds, séparés par des virgules. Un nom de nœud couvre toutes les sessions de ce nœud. Vide, il couvre toutes les sessions |
-| `freedom` | `low` : n'approuve rien (les demandes vous attendent). `medium` : pour chaque demande, le juge (un petit modèle) décide d'après la guidance que vous avez écrite, et refuse ce que la guidance ne couvre pas. Pour une question à laquelle vous pourriez répondre avec vos propres mots, quand aucun choix proposé ne convient, le juge peut aussi répondre avec ses propres mots ; cette réponse part comme si elle venait de vous, et ses mots restent dans l'historique. `high` : approuve toutes les demandes dans la portée |
+| `freedom` | `low` : n'approuve rien (les demandes vous attendent). `medium` : pour chaque demande, le juge (un petit modèle) décide d'après la guidance que vous avez écrite, et ce que la guidance ne couvre pas n'est pas refusé : cela vous est laissé, que la demande vienne d'un terminal, d'une session lancée par le hub ou d'un nœud. Ce que la guidance interdit clairement est refusé sur-le-champ, avec la raison, y compris ce que Cover n'approuve jamais, comme une suppression ou un déploiement. Pour une question à laquelle vous pourriez répondre avec vos propres mots, quand aucun choix proposé ne convient, le juge peut aussi répondre avec ses propres mots ; cette réponse part comme si elle venait de vous, et ses mots restent dans l'historique. `high` : approuve toutes les demandes dans la portée |
 | `until` | Une durée comme `8h` ou une heure comme `07:00`. Vide, jusqu'à ce que vous le désactiviez |
 
 medium ne s'active que si vous avez écrit une guidance, et ne s'active pas si le hub n'a pas de juge. `turn on` et `turn off` enregistrent immédiatement.
@@ -39,7 +39,7 @@ Un appel que les règles d’approbation ont réglé sur deny est refusé direct
 
 ## Quand il répond aux questions d'un flux et publie des commandes
 
-Cover répond à une question d'un flux ou publie une commande en brouillon du tableau HighFive seulement quand Cover est activé, que vous n'êtes pas devant la console, que la freedom n'est pas `low`, et que le modèle de jugement et vos consignes sont là. La limite a trois couches. Ce qui est sans risque, il le fait seul ; ce qu'on ne peut pas vérifier, il ne le fait que si vous l'avez confié une fois ; ce qui ne peut pas être annulé, il ne le fait pas, même confié. `<hub> settings › HighFive` en donne la liste sous `decided for you`.
+Cover répond à une question d'un flux ou publie une commande en brouillon du tableau HighFive seulement quand Cover est activé, que la freedom n'est pas `low`, et que le modèle de jugement et vos consignes sont là. La limite a trois couches. Ce qui est sans risque, il le fait seul ; ce qu'on ne peut pas vérifier, il ne le fait que si vous l'avez confié une fois ; ce qui ne peut pas être annulé, il ne le fait pas, même confié. `<hub> settings › HighFive` en donne la liste sous `decided for you`.
 
 **Questions d'un flux.** Dans l'exécution d'un flux publié, Cover choisit un seul des choix prévus et n'écrit rien.
 
@@ -63,7 +63,7 @@ Quand Cover publie, l'Inbox et le téléphone reçoivent « Cover a publié la c
 
 ## Quand il se met en pause ou s'arrête de lui-même
 
-- **Il se met en pause quand vous êtes à la console.** Si la fenêtre de la console est au premier plan et que vous l'avez touchée dans les 5 dernières minutes, le hub reporte la décision pendant 5 minutes après la dernière notification.
+- **Il se met en pause pendant que vous tapez dans ce terminal.** Seul le terminal où vous avez tapé dans les 2 dernières minutes attend ; utiliser la console ne l’arrête pas. Ce qu’il ne décide pas (ce qui ne peut pas être annulé, ou une question à laquelle vos consignes ne permettent pas de répondre), il le laisse sans le refuser : la demande reste ouverte tant que le hook du terminal attend, puis le terminal demande avec la raison à l’écran et une ligne reste dans l’Inbox.
 - Pendant que le hub a suspendu les tours automatiques parce que la limite d'utilisation est presque atteinte, le juge se met aussi en pause.
 - Il se désactive quand l'heure de `until` arrive.
 - Une fois désactivé, il ne prend plus de nouvelles décisions. Un tour déjà approuvé et en cours d'exécution va jusqu'au bout.
@@ -248,7 +248,7 @@ Créez les tâches planifiées dans `<hub> settings › Jobs`. Pour chaque ligne
 
 ## Répondre aux propositions de continuation des terminaux
 
-Si personne ne répond dans les 10 minutes (Wait for an answer, dans `<hub> settings › Terminal continuity`) à une proposition de l'Inbox de faire passer un terminal dont la conversation est pleine dans une nouvelle conversation ([Terminaux](terminals.md)), HighFive décide quand il est activé. `high` procède, `medium` demande au juge (en cas de refus, la décision vous revient, avec la raison), `low` et l'état désactivé vous la laissent. Tant que vous êtes devant la console, ce compte à rebours s'arrête.
+Si personne ne répond dans les 10 minutes (Wait for an answer, dans `<hub> settings › Terminal continuity`) à une proposition de l'Inbox de faire passer un terminal dont la conversation est pleine dans une nouvelle conversation ([Terminaux](terminals.md)), HighFive décide quand il est activé. `high` procède, `medium` demande au juge (en cas de refus, la décision vous revient, avec la raison), `low` et l'état désactivé vous la laissent.
 
 ## Renouvellement des sessions et pause aux limites
 

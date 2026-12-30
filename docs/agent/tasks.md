@@ -100,6 +100,10 @@ When you run a flow's agent step: `flow_read` for the run's input, the steps so 
 
 As the builder (an attached terminal): write the order first, as an `_order.yaml` in the KB (orders.md has where it goes and a template; `hub_docs` with read orders), then `hub_plan_read` for the candidate terminals, ask each one you mean to use about itself with `hub_send` (kind ask, a short wait), and `hub_plan_propose` with the order's path and the tasks. The person arranges, decides and runs it; `hub_plan_read` with the plan's id shows how far it got.
 
+## Put work in a milestone
+
+`hub_board_read` lists a board's milestones with their numbers and what is in none. `hub_board_propose` (`milestone`) puts orders and cards in one, many at once with `cards`; a refused one comes back with why. From the terminal that leads the board it is written at once, from another it waits for the person, one question a card, so leave many cards to the lead. A connected hub's board gives the number of cards in no milestone and no list, in a full read too. One order is one milestone, and tasks that go to the next version are a new order. A new project or milestone and a state (done, dropped, completed) you only propose, with `hub_project_propose`, the lead too: the person decides. `kb_propose` does not take a project file (`portfolios/<id>.md`): it is refused. A milestone is not done while work is left or a decision is not answered (one the person put off too), and one said done takes only finished work: a decision put off is not finished. Completing a project is not refused for work left; you are told how much is. A planning or research document's card is not counted as work.
+
 ## Publish an artifact
 
 `hub_artifact_publish` with a slug and a file, folder or inline content puts a new version on the artifact host node and returns its address. `hub_artifact_list` and `hub_artifact_read` read them; `hub_artifact_archive` hides one without deleting it. All four are listed when the hub has an artifact host node. `hub_artifact_list` also shows, by hub, the artifacts of the connected hubs that let this one read (read.sessions); a hub not reached now comes with the time its list was last seen.
@@ -147,7 +151,7 @@ When the person hands you a flow another hub shared: `hub_flow_offer_read` for i
 
 ## Propose a plugin
 
-`hub_skill_propose` puts one line in the person's Inbox proposing to install, update or remove a Claude Code or Codex plugin. It installs nothing; the person applies it.
+`hub_skill_propose` puts one line in the person's Inbox proposing to install, update or remove a Claude Code or Codex plugin. It installs nothing; the person applies it, or Cover for some changes while they are away.
 
 ## Work to the project's specs
 

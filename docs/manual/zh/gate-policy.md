@@ -53,4 +53,4 @@ description: 决定代理可以不经询问做哪些事、哪些事要等人的�
 
 - 策略按中枢各自独立。其他中枢的策略要在该中枢的 Settings 中修改。
 - Windows 中枢的 shell 会话以 PowerShell 运行时，审批规则也按 Bash 规则进行匹配。不符合 bash 语法规则的命令适用 default。
-- 在终端中，用 `hubctl approvals` 查看等待中的事项，用 `hubctl approve <id>`、`hubctl deny <id>` 做决定。
+- 在终端中，用 `hubctl approvals` 查看等待中的事项。在 Quilt 之外的终端中，用 `hubctl approve <id>`、`hubctl deny <id>` 做决定。在 Quilt 的终端中，macOS 和 Linux 上的中枢会拒绝这两个命令，请在 Inbox 或手机上做决定。

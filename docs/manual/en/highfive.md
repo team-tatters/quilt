@@ -18,7 +18,7 @@ When you turn it on, you set three things.
 | Field | Meaning |
 |---|---|
 | `scope` | Session names or node names, separated by commas. A node name means all of that node's sessions. Empty means all sessions |
-| `freedom` | `low`: approves nothing (questions wait for you). `medium`: for each question, the judge (a small model) decides against the guidance you wrote, and refuses what the guidance does not cover. For a question you could answer in your own words, when none of the options fits, the judge may answer in its own words; that answer goes out as if it were yours, and the record keeps those words. `high`: approves every question in scope |
+| `freedom` | `low`: approves nothing (questions wait for you). `medium`: for each question, the judge (a small model) decides against the guidance you wrote, and leaves what the guidance does not cover to you, not refused, whether a terminal, a session the hub started or a node asks. A call your guidance plainly forbids is refused at once, with the reason, also for what Cover never approves, such as a delete or a deploy. For a question you could answer in your own words, when none of the options fits, the judge may answer in its own words; that answer goes out as if it were yours, and the record keeps those words. `high`: approves every question in scope |
 | `until` | A length such as `8h` or a time such as `07:00`. Empty means until you turn it off |
 
 medium turns on only when you have written guidance, and does not turn on if the hub has no judge. `turn on` and `turn off` save at once.
@@ -39,7 +39,7 @@ A call the approval rules set to deny is refused in the node at once and never e
 
 ## When it answers flow questions and publishes orders
 
-Cover answers a flow's question or publishes a draft order on the HighFive board only when Cover is on, you are not at the console, the freedom is not `low`, and the judging model and your guidance are both there. The boundary has three layers. What is safe it does by itself, what cannot be checked it does only when you handed it over once, and what cannot be undone it does not do even when handed over. `<appliqué> settings › HighFive` lists this under `decided for you`.
+Cover answers a flow's question or publishes a draft order on the HighFive board only when Cover is on, the freedom is not `low`, and the judging model and your guidance are both there. The boundary has three layers. What is safe it does by itself, what cannot be checked it does only when you handed it over once, and what cannot be undone it does not do even when handed over. `<appliqué> settings › HighFive` lists this under `decided for you`.
 
 **Flow questions.** In a run of a published flow, Cover picks one of the set choices and writes nothing.
 
@@ -63,7 +63,7 @@ When Cover publishes, the Inbox and your phone get "Cover published the order '�
 
 ## When it rests and stops by itself
 
-- **It rests when you are at the console.** If the console window is in front and you have touched it in the last 5 minutes, the hub holds off deciding for 5 minutes after the last notification.
+- **It rests while you type in that terminal.** A terminal you typed in within the last 2 minutes waits, and only that one; using the console does not stop it. What it will not decide (it cannot be undone, or your guidance does not let it answer a question) it leaves, never refuses: the request stays open while the terminal's hook waits, then the terminal asks with the reason on screen and a line in the Inbox.
 - While the hub has paused automatic turns because a usage limit is nearly full, judging rests too.
 - It turns off when the `until` time comes.
 - Once turned off, it makes no new decisions. A turn already approved and running runs to the end.
@@ -248,7 +248,7 @@ Make jobs in `<appliqué> settings › Jobs`. For each row, choose when (a sched
 
 ## Answering terminal continuity proposals
 
-When nobody answers an Inbox proposal to carry a terminal whose conversation is full on into a new conversation ([Terminals](terminals.md)) within 10 minutes (Wait for an answer in `<appliqué> settings › Terminal continuity`), HighFive decides if it is on. `high` goes ahead, `medium` asks the judge (if the judge says no, it leaves it to you with the reason), and `low` or off leaves it to you. While you are at the console, that clock stops.
+When nobody answers an Inbox proposal to carry a terminal whose conversation is full on into a new conversation ([Terminals](terminals.md)) within 10 minutes (Wait for an answer in `<appliqué> settings › Terminal continuity`), HighFive decides if it is on. `high` goes ahead, `medium` asks the judge (if the judge says no, it leaves it to you with the reason), and `low` or off leaves it to you.
 
 ## Sessions' renewal and limit pauses
 

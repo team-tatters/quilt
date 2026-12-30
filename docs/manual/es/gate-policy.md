@@ -53,4 +53,4 @@ Cuando no estés, puedes hacer que [HighFive](highfive.md) responda por ti dentr
 
 - Las reglas son independientes en cada hub. Las de otro hub se cambian en los Settings de ese hub.
 - Aunque la sesión de shell de un hub de Windows se ejecute en PowerShell, las reglas de aprobación la comparan con las reglas de Bash. A los comandos que no coinciden con reglas de sintaxis bash se les aplica default.
-- En la terminal, `hubctl approvals` muestra lo que está esperando, y `hubctl approve <id>` y `hubctl deny <id>` deciden.
+- En la terminal, `hubctl approvals` muestra lo que está esperando. En una terminal fuera de Quilt, `hubctl approve <id>` y `hubctl deny <id>` deciden. Dentro de una terminal de Quilt, un hub en macOS o Linux rechaza estos dos comandos, así que decide en el Inbox o en el teléfono.

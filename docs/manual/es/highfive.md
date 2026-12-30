@@ -18,7 +18,7 @@ Al activarlo, fijas tres cosas.
 | Campo | Significado |
 |---|---|
 | `scope` | Nombres de sesión o de nodo, separados por comas. Un nombre de nodo incluye todas las sesiones de ese nodo. Si lo dejas vacío, todas las sesiones |
-| `freedom` | `low`: no aprueba nada (las preguntas te esperan a ti). `medium`: en cada pregunta decide un juez (un modelo pequeño) según la guidance que escribiste, y rechaza lo que la guidance no cubre. En las preguntas que se pueden responder con tus palabras, si no hay una opción adecuada, el juez a veces responde con sus propias palabras; esa respuesta va como si fuera tuya, y esas palabras quedan en el registro. `high`: aprueba todas las preguntas dentro del alcance |
+| `freedom` | `low`: no aprueba nada (las preguntas te esperan a ti). `medium`: en cada pregunta decide un juez (un modelo pequeño) según la guidance que escribiste, y lo que la guidance no cubre no se rechaza: te lo deja a ti, lo pida un terminal, una sesión que abrió el hub o un nodo. Lo que la guidance prohíbe claramente se rechaza al momento, con el motivo, también lo que Cover nunca aprueba, como un borrado o un despliegue. En las preguntas que se pueden responder con tus palabras, si no hay una opción adecuada, el juez a veces responde con sus propias palabras; esa respuesta va como si fuera tuya, y esas palabras quedan en el registro. `high`: aprueba todas las preguntas dentro del alcance |
 | `until` | Una duración como `8h` o una hora como `07:00`. Si lo dejas vacío, hasta que lo desactives |
 
 medium solo se activa si escribes una guidance, y no se activa si el hub no tiene juez. `turn on` y `turn off` guardan al instante.
@@ -39,7 +39,7 @@ Una llamada que las reglas de aprobación fijan en deny se rechaza directamente 
 
 ## Cuándo responde preguntas de flujos y publica órdenes
 
-Cover responde una pregunta de un flujo o publica una orden en borrador del tablero HighFive solo cuando Cover está activado, no estás ante la consola, la freedom no es `low`, y están el modelo de juicio y tus indicaciones. El límite tiene tres capas. Lo seguro lo hace solo, lo que no se puede comprobar lo hace únicamente si lo confiaste una vez, y lo que no se puede deshacer no lo hace ni confiado. `<hub> settings › HighFive` tiene esta lista en `decided for you`.
+Cover responde una pregunta de un flujo o publica una orden en borrador del tablero HighFive solo cuando Cover está activado, la freedom no es `low`, y están el modelo de juicio y tus indicaciones. El límite tiene tres capas. Lo seguro lo hace solo, lo que no se puede comprobar lo hace únicamente si lo confiaste una vez, y lo que no se puede deshacer no lo hace ni confiado. `<hub> settings › HighFive` tiene esta lista en `decided for you`.
 
 **Preguntas de un flujo.** En la ejecución de un flujo publicado, Cover elige una sola de las opciones fijadas y no escribe nada.
 
@@ -63,7 +63,7 @@ Cuando Cover publica, el Inbox y el teléfono reciben «Cover publicó la orden 
 
 ## Cuándo descansa o se detiene solo
 
-- **Descansa mientras estás en la consola.** Si la ventana de la consola está delante y la has tocado en los últimos 5 minutos, el hub aplaza las decisiones durante 5 minutos desde la última notificación.
+- **Descansa mientras escribes en ese terminal.** Solo espera el terminal en el que has escrito en los últimos 2 minutos; usar la consola no lo detiene. Lo que no decide (algo que no se puede deshacer, o una pregunta que tus indicaciones no permiten responder) lo deja, sin rechazarlo: la petición sigue abierta mientras espera el hook del terminal; después el terminal pregunta con el motivo en pantalla y queda una línea en la Inbox.
 - Mientras el hub detiene los turnos automáticos porque el límite de uso está casi lleno, el juez también descansa.
 - Cuando llega la hora de `until`, se desactiva.
 - Al desactivarlo, deja de tomar decisiones nuevas. Los turnos que ya se aprobaron y están en marcha siguen hasta el final.
@@ -248,7 +248,7 @@ Las tareas se crean en `<hub> settings › Jobs`. En cada fila eliges cuándo (u
 
 ## Responder a las propuestas de continuidad de una terminal
 
-Si nadie responde en 10 minutos (Wait for an answer, en `<hub> settings › Terminal continuity`) a la propuesta del Inbox de continuar en una conversación nueva una terminal con la conversación llena ([Terminales](terminals.md)), decide HighFive si está activado. `high` sigue adelante, `medium` pregunta al juez (si la respuesta es un rechazo, te lo deja a ti con el motivo), y `low` o desactivado te lo dejan a ti. Mientras estás delante de la consola, ese reloj se detiene.
+Si nadie responde en 10 minutos (Wait for an answer, en `<hub> settings › Terminal continuity`) a la propuesta del Inbox de continuar en una conversación nueva una terminal con la conversación llena ([Terminales](terminals.md)), decide HighFive si está activado. `high` sigue adelante, `medium` pregunta al juez (si la respuesta es un rechazo, te lo deja a ti con el motivo), y `low` o desactivado te lo dejan a ti.
 
 ## Renovación de sesiones y pausa por límite
 

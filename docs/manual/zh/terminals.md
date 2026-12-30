@@ -110,7 +110,7 @@ hubctl mcp remove           # 撤销
 你启动的终端中的 Claude Code、Codex、Antigravity，在对话已满时也可以转入新对话继续。中枢提出提议，由人（或 HighFive）选择。中枢启动的会话的续接（70%）与此分开（[HighFive 与 Jobs](highfive.md)）。
 
 1. **提议。** 对话达到 80% 以上且该终端处于空闲（20 秒没有输出和按键）时，Inbox 的 Needs you 中会出现一行 "<名称> is at N% and idle"（标签 `handoff`），并发送通知。每个对话只出现一次，比例上升时只更新数字。
-2. **决定。** `Hand off now` 继续进行，`Not now` 在该对话达到 90% 之前不再询问，`Later` 只是先放到一边。10 分钟内没有回答且 HighFive 处于开启状态时，由 HighFive 决定。你在控制台前的期间，这个计时会暂停。
+2. **决定。** `Hand off now` 继续进行，`Not now` 在该对话达到 90% 之前不再询问，`Later` 只是先放到一边。10 分钟内没有回答且 HighFive 处于开启状态时，由 HighFive 决定。
 3. **转入。** 中枢在终端每次空闲时推进一步：让它写交接文件，文件生成后输入新对话的命令（Claude Code、Antigravity 是 `/clear`，Codex 是 `/new`），再让它读取该文件并继续。窗格顶部下方的横条显示这三步和 `Stop`。
 4. **停止时。** 在此期间你一输入就会停止（`Resume`、`Cancel handoff`）；文件 3 分钟内没有生成时，不更换对话并停止。一次只处理一个终端，用量限额导致自动轮次暂停期间不会进行。
 
@@ -118,7 +118,7 @@ hubctl mcp remove           # 撤销
 
 ### 权限和问题
 
-终端里的 Claude Code 请求权限或向你提问时，如果你在控制台前（5 分钟内用过）或刚在那个终端里打过字（2 分钟内），它照常在终端里询问。没有人在时，它在 Inbox 中等待，你从控制台或手机回答后，答案会回到代理。权限有 `Allow` 和 `Deny`；问题有选项和一个写自己答案的框，多个问题在一个条目里一起回答。5 分钟内没有回答时，如果 HighFive 开着就由它判断；否则等到 10 分钟，再由终端重新询问。Codex 只交出权限，Antigravity 什么也不交出。在 `<中枢> settings › Terminal continuity › Permissions & questions` 中按代理 `Install`。会先显示设置文件中 hooks 的前后，你自己的钩子保留，`Remove` 只移除 Quilt 加入的部分。中枢关着时，钩子什么也不做，由终端询问。
+终端里的 Claude Code 请求权限或向你提问时，如果你在控制台前（5 分钟内用过）或刚在那个终端里打过字（2 分钟内），它照常在终端里询问。如果该终端开启了 HighFive，你是否在控制台前不再计入：请求进入 Inbox，HighFive 立即回答（`hubctl highfive on --wait 5m` 会先把这段时间留给你）。只有你正在那个终端打字时不同：请求等到按键停止；问题等待期间按任意键，就立即在终端里询问。没有人在时，它在 Inbox 中等待，你从控制台或手机回答后，答案会回到代理。权限有 `Allow` 和 `Deny`；问题有选项和一个写自己答案的框，多个问题在一个条目里一起回答。HighFive 关闭时，等到 10 分钟，再由终端重新询问。Codex 只交出权限，Antigravity 什么也不交出。在 `<中枢> settings › Terminal continuity › Permissions & questions` 中按代理 `Install`。会先显示设置文件中 hooks 的前后，你自己的钩子保留，`Remove` 只移除 Quilt 加入的部分。中枢关着时，钩子什么也不做，由终端询问。
 
 ### 邮件提醒
 

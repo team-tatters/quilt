@@ -77,12 +77,13 @@ Approve or deny another session's pending action. Only works for approvals the H
 
 ### hub_exec
 
-Run a shell command in a remote node (a machine elsewhere running quilt-piece or reached over ssh), or in a read-only node that has ssh (its command goes over that ssh; a read-only node without ssh refuses it). A local node's commands go to its shell session instead (hub_send to <node>.shell with kind ask); a vm or container node has no shell session: ask its agent. Commands that only read run at once unless the node's approval rules denies them. Anything else waits here for a person's yes (or HighFive's while they are away), unless the node is set to send commands directly: then only sensitive ones wait (deleting, a forced push, disk writes, or a shape the hub cannot read). The call returns when it is decided, with the output, or with why nothing ran (refused, or withdrawn when nobody was there). Denied commands are refused at once. Output over 8 KB comes shortened: its beginning, its end and the lines between that look like errors, with the hub_read call (a key and an offset) that gives the rest. Loose names work ("dev" for dev-server); an unknown or unclear name returns the current names; call hub_here when unsure.
+Run a shell command in a remote node (a machine elsewhere running quilt-piece or reached over ssh), or in a read-only node that has ssh (its command goes over that ssh; a read-only node without ssh refuses it). A local node's commands go to its shell session instead (hub_send to <node>.shell with kind ask); a vm or container node has no shell session: ask its agent. A node reached over AWS SSM is different: every command there waits for that yes, one that only reads too, because AWS runs it as root. Commands that only read run at once unless the node's approval rules denies them. Anything else waits here for a person's yes (or HighFive's while they are away), unless the node is set to send commands directly: then only sensitive ones wait (deleting, a forced push, disk writes, or a shape the hub cannot read). The call returns when it is decided, with the output, or with why nothing ran (refused, or withdrawn when nobody was there). Denied commands are refused at once. Output over 8 KB comes shortened: its beginning, its end and the lines between that look like errors, with the hub_read call (a key and an offset) that gives the rest. Loose names work ("dev" for dev-server); an unknown or unclear name returns the current names; call hub_here when unsure.
 
 | Argument | Type | Required | What it is |
 |---|---|---|---|
-| `command` | string | yes | the command, run with sh -c in the node's home |
-| `piece` | string | yes | the node's name on the hub |
+| `command` | string | yes | the command, run with sh -c in the node's home, or in the container |
+| `container` | string |  | a container that was already running on that computer, to run the command in (with sh -c, by docker exec) instead of on the computer itself. It waits for a person's yes as a command that changes does. A view-only computer takes none, Quilt starts, stops and removes no container, and one that is gone or stopped ends the call with its reason: nothing runs anywhere else. |
+| `piece` | string |  | the node's name on the hub; left out only with container, for a container on the computer the hub runs on |
 | `timeout_s` | number |  | seconds to wait before the command is stopped (default 60, max 600) |
 
 ### hub_ask
@@ -119,7 +120,7 @@ Find and read Quilt's own documents, carried in this hub and always of its versi
 
 ### hub_inbox_summary
 
-Read a summary of the person's Quilt Inbox on this hub, read only: how many items wait for the person right now, the oldest waiting items up to limit (each with its approval_id, why it waits, title, where it came from, and whether it is an ordinary tool approval), how many notices (and unread or must-do update notices) are in the Inbox, and in attention, up to limit, what needs someone now: accounts past their usage limit, sessions whose context is nearly full, must-do updates and work from other hubs not answered yet (attention_more: how many more there are). Answers and notices that came back from other hubs take no answer and are only counted (forwarded_settled).
+Read a summary of the person's Quilt Inbox on this hub, read only: how many items wait for the person right now, the oldest waiting items up to limit (each with its approval_id, why it waits, title, where it came from, and whether it is an ordinary tool approval), how many notices (and unread or must-do update notices) are in the Inbox, and in attention, up to limit, what needs someone now: accounts past their usage limit, sessions whose context is nearly full, must-do updates and work from other hubs not answered yet, newest first (attention_more: how many more there are; attention_undelivered: how many were not delivered and are left out; attention_undelivered_to: the sessions they were for). read_more says how to read what was left out. Answers and notices that came back from other hubs take no answer and are only counted (forwarded_settled).
 
 | Argument | Type | Required | What it is |
 |---|---|---|---|
@@ -146,10 +147,11 @@ Relay a message from this terminal to a hub session: a node's agent (<node>.clau
 
 ### hub_inbox
 
-Read what waits in this terminal's hub mailbox: the person's words sent from the Quilt app, other sessions' questions (ask), tasks (handoff), questions a person typed on another session's screen, answers to your own asks, and notices that work you sent is not read yet, has no agent there, or is read now. Reading marks them read. Answer each with hub_reply and the id it shows, but task mail (kind task: a task given to you, or news of one you gave) is acted on with hub_task. With wait, the call waits that many seconds for mail when there is none.
+Read what waits in this terminal's hub mailbox: the person's words sent from the Quilt app, other sessions' questions (ask), tasks (handoff), questions a person typed on another session's screen, answers to your own asks, and notices that work you sent is not read yet, has no agent there, or is read now. Reading marks them read. Answer each with hub_reply and the id it shows, but task mail (kind task: a task given to you, or news of one you gave) is acted on with hub_task. Unread mail that came before this agent attached and has waited more than a day is listed by its id and first line only: give that id to read it whole. With wait, the call waits that many seconds for mail when there is none.
 
 | Argument | Type | Required | What it is |
 |---|---|---|---|
+| `id` | string |  | read this one mail whole (an id hub_inbox listed), and no other |
 | `wait` | number |  | seconds to wait for mail when the mailbox is empty (default 0, at most 600) |
 
 ### hub_reply
@@ -270,7 +272,7 @@ Stop a flow run this terminal started and that is still open. A run the person o
 
 ### hub_skill_propose
 
-Propose installing, updating or removing a Claude Code or Codex plugin on this machine, or adding a marketplace. This only proposes: it puts one line in the person's Inbox and installs nothing. Applying is the person's only — on this machine's Quilt console or its paired phone, after they see what changes (current → new version and commit, new hooks and MCP servers, the exact commands). Do not run claude plugin install, codex plugin add or any marketplace command yourself, and never with -y or --yes. Say in reason why the work needs it.
+Propose installing, updating or removing a Claude Code or Codex plugin on this machine, or adding a marketplace. This only proposes: it puts one line in the person's Inbox and installs nothing. Applying is the person's only (but Cover, while they are away, applies some changes from a registered marketplace) — on this machine's Quilt console or its paired phone, after they see what changes (current → new version and commit, new hooks and MCP servers, the exact commands). Do not run claude plugin install, codex plugin add or any marketplace command yourself, and never with -y or --yes. Say in reason why the work needs it.
 
 | Argument | Type | Required | What it is |
 |---|---|---|---|
@@ -354,7 +356,7 @@ Before changing code, find the specs that own it: give the repository paths you 
 
 ### hub_board_read
 
-Read a HighFive board of this hub or of a connected hub that lets this one read its boards (a goal's cards in the KB: decisions, orders, tasks, issues, with what blocks them). By default you get a short summary: your first read gives the counts, the decisions waiting on the person and the open blocks; every later read gives only the cards that changed since your last read, then the decisions waiting and the blocks again, and is one line when nothing changed. For one card whole — its fields, blocks, evidence, relations both ways, chain to done and the card to free first — give card (HF-12, task-03, order:<order>/<task>). full gives every card of the board and is large: use it only when the summary and a card are not enough. With no board and several on the hub, the answer lists them; give board then. A connected hub's board has its hub in the key (<hub>/<project>/<board>) and the answer's first line names that hub and says when it was read there if the hub is not reached now; it is written on that hub only. Read boards with this tool: don't read or change the board files in the vault, a copy there may be behind.
+Read a HighFive board of this hub or of a connected hub that lets this one read its boards (a goal's cards in the KB: decisions, orders, tasks, issues, with what blocks them). By default you get a short summary: your first read gives the counts, the decisions waiting on the person and the open blocks; every later read gives only the cards that changed since your last read, then the decisions waiting and the blocks again, and is one line when nothing changed. For one card whole — its fields, blocks, evidence, relations both ways, chain to done and the card to free first — give card (HF-12, task-03, order:<order>/<task>). full gives every card of the board and is large: use it only when the summary and a card are not enough. With no board and several on the hub, the answer lists them; give board then. On a board a project holds, the read also gives each milestone's numbers (decisions put off apart from those waiting; both keep it from done) and what is in no milestone (a summary names the first of the work left, full all of it; a connected hub's board gives the numbers only, in full too), and a card its milestone. A connected hub's board has its hub in the key (<hub>/<project>/<board>) and the answer's first line names that hub and says when it was read there if the hub is not reached now; it is written on that hub only. Read boards with this tool: don't read or change the board files in the vault, a copy there may be behind.
 
 | Argument | Type | Required | What it is |
 |---|---|---|---|
@@ -377,21 +379,23 @@ Add evidence (the default) or a comment to a card of a HighFive board: what you 
 
 ### hub_board_propose
 
-Change a HighFive board (Drive). action: card_new (kind research, fact, decision, mock, fix, spec or task; title; text its first evidence), decision (raise a decision for the person: title the question, problem, options two or more with what each gains and costs, recommend one of them and why), edit (one of: a card's title, its plain words with plain, an order's lane with lane, or what a decision that waits still does not say with problem, options, recommend and why), move (to a column), block / unblock, link / unlink (one relation), end (knowledge only), or board_new (a new board: project, name, title the goal, done_if, scope — always waits for the person's yes). Give a new card, a decision too, plain: what it does, why, what changes and what it gives the next work, in words the person reads without the code; the answer names the ones missing and nothing is held up. An order's and its tasks' go in the order file, by edit or by hand (hub_docs orders). The person decides from the decision card alone, without the code or this conversation: write it in their words, with no code names, paths or record numbers. problem is what is hard now, in one or two sentences; each option gets one thing it gains and one it costs instead. Leave out what you do not know rather than make it up: the decision goes up all the same, and the answer names what is missing. Before board_new, read the boards (hub_board_read with no board) and propose on an open one that fits; when the work is one order's worth, say 보드 없이 오더로 to the person instead of making a board. Head changes (edit, move, block, unblock, link, unlink, end) need base: the card's base as hub_board_read card gave it (plain and lane of an order or its task: its base for plain and lane when it shows one); when the card changed since, read it again. When the person picked your terminal to lead the board, these are written at once; otherwise each becomes one proposal in the person's Inbox and is written on their yes. Even from the lead, what would get past the person becomes such a proposal: unblock or block on a card held for the person (a person or hold block), end on such a card or on a decision not answered yet, move of a waiting decision out of waiting, unlink of a blocked_by that points to the person's task, to an open decision (or an answer that left the card waiting), to a card that itself waits on the person or to a card the board does not have, and end of a card that waits on the person while another card waits on it. A block written in a handoff is not freed here: change the handoff. Answering a decision, absorbing one, ending a card folded, passed or absorbed, publishing an order (draft → planned), changing a task's status, running a plan, merging, closing a board, switching to another account of the same agent, deploying, picking the terminal that leads and saying whether the goal needs an order are the person's: the hub refuses them and, when you lead, puts a 사람이 할 일 decision card on the board instead. Returns the card and the commit, the proposal's id, or the refusal in one line.
+Change a HighFive board (Drive). action: card_new (kind research, fact, decision, mock, fix, spec or task; title; text its first evidence), decision (raise a decision for the person: title the question, problem, options two or more with what each gains and costs, recommend one of them and why), edit (one of: a card's title, its plain words with plain, an order's lane with lane, or what a decision that waits still does not say with problem, options, recommend and why), move (to a column), block / unblock, link / unlink (one relation), end (knowledge only), milestone (put orders and cards in a milestone of a project that holds the board), or board_new (a new board: project, name, title the goal, done_if, scope — always waits for the person's yes). Give a new card, a decision too, plain: what it does, why, what changes and what it gives the next work, in words the person reads without the code; the answer names the ones missing and nothing is held up. An order's and its tasks' go in the order file, by edit or by hand (hub_docs orders). The person decides from the decision card alone, without the code or this conversation: write it in their words, with no code names, paths or record numbers. problem is what is hard now, in one or two sentences; each option gets one thing it gains and one it costs instead. Leave out what you do not know rather than make it up: the decision goes up all the same, and the answer names what is missing. Before board_new, read the boards (hub_board_read with no board) and propose on an open one that fits; when the work is one order's worth, say 보드 없이 오더로 to the person instead of making a board. milestone: give milestone as <project>/<milestone> (hub_board_read lists them; empty takes it off) and card, or cards for many in one call; each refusal comes back with why. Leave many cards to the terminal that leads the board: from another, each card asks the person once. An order is in one milestone and its tasks and the cards pointing at it go with it: set it on the order (order:<id>), and write tasks that go to the next version as a new order. A card in no milestone needs no base; to change or take off one, give the base you read. A new card or order goes in by a milestone call after it is made. A milestone said done takes only finished work: a card with work not done or a decision not answered is refused. Head changes (edit, move, block, unblock, link, unlink, end) need base: the card's base as hub_board_read card gave it (plain and lane of an order or its task: its base for plain and lane when it shows one); when the card changed since, read it again. When the person picked your terminal to lead the board, these are written at once; otherwise each becomes one proposal in the person's Inbox and is written on their yes. Even from the lead, what would get past the person becomes such a proposal: unblock or block on a card held for the person (a person or hold block), end on such a card or on a decision not answered yet, move of a waiting decision out of waiting, unlink of a blocked_by that points to the person's task, to an open decision (or an answer that left the card waiting), to a card that itself waits on the person or to a card the board does not have, and end of a card that waits on the person while another card waits on it. A block written in a handoff is not freed here: change the handoff. Answering a decision, absorbing one, ending a card folded, passed or absorbed, publishing an order (draft → planned), changing a task's status, running a plan, merging, closing a board, switching to another account of the same agent, deploying, picking the terminal that leads and saying whether the goal needs an order are the person's: the hub refuses them and, when you lead, puts a 사람이 할 일 decision card on the board instead. Returns the card and the commit, the proposal's id, or the refusal in one line.
 
 | Argument | Type | Required | What it is |
 |---|---|---|---|
-| `action` | string | yes | card_new, decision, edit, move, block, unblock, link, unlink, end or board_new |
+| `action` | string | yes | card_new, decision, edit, move, block, unblock, link, unlink, end, milestone or board_new |
 | `base` | string |  | the card's base as you read it (head changes) |
 | `block` | object |  | block: why the card stops and what frees it |
 | `board` | string |  | the board's key (<project>/<board>) or name; leave it out when the hub has one board |
 | `card` | string |  | the card the act is on |
+| `cards` | array of object |  | milestone: many cards at once, each {card, base} or a card's id; base only to change or take off a milestone |
 | `done_if` | string |  | board_new: when the goal is done, in one sentence the person can check |
 | `draft` | string |  | card_new: the request draft (rq-…) this card is made of; hub_board_read full lists them |
 | `end` | string |  | end: knowledge |
 | `kind` | string |  | card_new: the card's kind |
 | `lane` | string |  | edit: the lane an order is on, by the id the board lists; empty takes it off |
 | `link` | object |  |  |
+| `milestone` | string |  | milestone: <project>/<milestone> of a project that holds the board; empty takes the cards out of theirs |
 | `name` | string |  | board_new: the board's folder name |
 | `options` | array of object |  | decision: two options or more, each {name, gains, costs}; a bare name is taken too. edit: the ones to fill in, by the name they have; names already there stay |
 | `plain` | object |  | card_new, decision and edit: the card in plain words for the person, one line each, with no code names, paths or decision numbers |
@@ -407,6 +411,36 @@ Change a HighFive board (Drive). action: card_new (kind research, fact, decision
 | `title` | string |  | card_new and edit: the title; decision: the question; board_new: the goal |
 | `to` | string |  | move: the column (research, waiting, decided, mock, order, running, done) |
 | `why` | string |  | decision: why you recommend it, in one sentence |
+
+### hub_project_propose
+
+Propose to the person a new project or milestone, or another state for one (a project gathers boards; a milestone is one version or stage of it). Nothing is written by this call, from the terminal that leads a board too: it becomes one proposal in the person's Inbox and is written on their yes. action: create (a project: name, summary, boards), milestone_new (name, summary, date, changes, checks, loose), milestone_state (state delayed, done or dropped, empty to open it again), state (the project's: completed or dropped, empty to open it again). Give only the fields of the act. A milestone with work left or a decision not answered, one the person put off too, cannot be proposed done; the refusal says how much. A milestone said done takes only finished work; a decision put off is not finished. Completing a project is not refused for work left: the answer says how much is. Which milestones there are and what is in none: hub_board_read. To put orders and cards in a milestone use hub_board_propose milestone. When the person says no with a note that asks for something else, change only that and propose again; with no such note, leave it.
+
+| Argument | Type | Required | What it is |
+|---|---|---|---|
+| `action` | one of create \| milestone_new \| milestone_state \| state | yes |  |
+| `project` | string | yes | the project's id: lower case letters, digits, '-' and '.' (create: the new one) |
+| `boards` | array of string |  | create: the boards it gathers, each <project>/<board> |
+| `changes` | array of string |  | milestone_new: what is different once it is out, one line each |
+| `checks` | array of string |  | milestone_new: what to check before it goes out; marking one is the person's |
+| `date` | string |  | milestone_new: its day, 2006-01-02 |
+| `loose` | array of string |  | milestone_new: work that has no card |
+| `milestone` | string |  | milestone_new: the new milestone's id; milestone_state: the milestone |
+| `name` | string |  | create, milestone_new: the name the person reads |
+| `state` | string |  | milestone_state and state: the new state; empty opens it again |
+| `summary` | string |  | create, milestone_new: what it is, in the person's words |
+
+### hub_board_check
+
+Check one item of an order task's done_when (what the person asked for, one item per thing) with its evidence. Read the task's card first (hub_board_read card): it lists the items by number and gives the base to check against. Check an item only once that very thing is done and you can show it; a task with an item not checked is not done, and the hub refuses to call it done. Items of a task written as the person's are theirs to check. Only the person takes a check off; after that you may check the item again with new evidence, and the record of it stays. Returns the card and the commit, the base for the next check, and the items still empty by number and text; a refusal comes as 'refused: …'.
+
+| Argument | Type | Required | What it is |
+|---|---|---|---|
+| `base` | string | yes | the base to check against, as the card or your last check gave it |
+| `card` | string | yes | the task's card: its id, or the end of one (task-03) |
+| `evidence` | string | yes | what shows it is done, in one line: a PR, a commit, a test and its result, where to look (three characters or more, with a letter or a digit) |
+| `item` | integer | yes | the item's number as the card lists it, from 1 |
+| `board` | string |  | the board's key (<project>/<board>) or name; leave it out when the hub has one board |
 
 ### hub_board_submit
 

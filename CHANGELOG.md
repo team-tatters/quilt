@@ -4,6 +4,80 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 
 The day beside a version is the day that release was published, in Korea time. The entries before 1.0.0-beta.18 were written on 2026-12-28, from the changes merged for each release; they say what each release held when it went out.
 
+## 1.0.0-beta.34 — 2026-12-31
+
+### What is new
+
+- Cover decides requests in your Inbox, not only a terminal's approvals: what agents propose (document edits and board writes), installing, updating and removing skills and plugins, flows offered, published or run, work one terminal hands to another, and what your own other computers send. What it lets in from agents' proposals and skills can be undone.
+- While Cover is on and set to approve something, a terminal that asked a question in writing, or stopped without asking, is put in your Inbox. Cover can also type the answer to a written question, as one line marked as not typed by you; this is off in this release unless you set highfive.type_replies to true in hub.json.
+- While on and set to approve something, Cover presses the yes of a confirmation window that asks to run one command, in Claude Code and Codex. This is on by default; set highfive.press_windows to false in hub.json to turn it off. It never presses an Antigravity window, and it leaves to you a command that cannot be undone, one it cannot read, and a sensitive one.
+- Cover and other people's computers: what of theirs waits in your Inbox still waits for you, unless you choose to have Cover take it in when you turn it on, with the check box in the console or with hubctl highfive on --others. In such a run, a command Cover cannot read is left to you. When you do not take them in, a question that another person's flow asks in a step is left to you too, also for a step that was handed over.
+- Separate Cover instructions for each terminal: when Cover approves only what you wrote down, Set up HighFive lists the open terminals of this hub's computer, and each can have its own text in place of the common one.
+- One page when you come back: what Cover approved, what it left and why, what it approved without being able to read it, and what it took in from other people's computers. You can tell it there to leave a kind of command or file change to you from now on, and you can open the page again from Settings > HighFive.
+- Projects and milestones: a project is one file in your vault, and orders and cards name a milestone. A project list, a screen for each milestone, the left list grouped by project and a board filtered by milestone show what is left, what waits for your answer and what is late. Only you create a project, or mark a milestone done or dropped; agents propose it. There is no screen yet to create or edit a project.
+- Files beside a terminal: a Files tab shows the terminal's folder as a tree and opens code, Markdown and pictures read-only. A file can move from the drawer to a tab of its own and back, keeping your place.
+- Put a file into a terminal: drag it onto the terminal, or use the file's menu or the Put in terminal button. The path goes into the input line and Enter is not pressed. From Files, a file goes only into a terminal on the same computer as the file for now.
+- Files on a phone or a tablet too: the tree and the viewer cover the screen, with Put in terminal in the file's menu.
+- Appearance: four app themes, a color scheme choice, and a terminal appearance page with a live preview for font, size, padding and cursor. Terminal themes are cards that show their colors, with one theme or one for light and one for dark; you can make, edit, copy, rename and delete your own, make faint text easier to read, or have terminals follow the app theme.
+- Board: when a task has done conditions, a card shows each one, and you can check or uncheck it. A View button chooses what cards show, and a question mark button explains the marks.
+- Board: the hub can now record a follow-up question on a decision card, put a decision off, answer a group at once and take an answer back. There are no buttons for these yet.
+- Nodes: a container that was already on a computer can be where agents and flows work, and a computer can be reached through AWS SSM with your signed-in AWS CLI profile. Every command on an SSM node waits for your approval.
+- Nodes: a remote shell node (view-only with an SSH shell) can be set to Run at once. Commands on the hub's list of risky commands still wait; others, such as stopping a service or deleting one file, run without asking.
+- A template manager in one window to find, add, edit and remove node templates, make one, check for a new version, use another list (it shows the address of each new or changed pack before you take it) and have the helper tidy names and descriptions.
+- Settings > Keyboard shortcuts: find a command by name or key, press the new keys to set them, and go back to the defaults. Commands heard in a terminal cannot take Ctrl+C, Ctrl+D or Ctrl+Z, except Copy, which can take Ctrl+C. The page is not on phones or tablets.
+Known limits in this release: Cover's pressing of confirmation windows has not yet been measured in real terminals of Claude Code and Codex, and typing answers to written questions is off. Cover cannot yet judge some commands that run indirectly, or work that has moved on to another computer, and may approve them: keep your instructions narrow, and read what the page shown before turning Cover on says. The file views cannot yet go up above the terminal's folder, you cannot yet open a secret file from your phone, and the new Files view beside a terminal is not there for a node's terminal; a node's files are in the Files tab of the node's own screen, as before. In a folder that uses git-lfs or git-crypt, the status line and a handoff summary can show a file as changed when it is not; the files are not altered. A node's view of changes leaves out submodules and files that go through a git filter set in the folder's own git settings, so when only those changed it says nothing changed; on a node with git older than 2.26, or older than 2.31 when the folder sets such a filter, the view is refused, with the reason.
+
+### What changed
+
+- Cover leaves more to you: deleting, force-pushing, releasing and deploying, money, keys and device pairing, and Cover's own settings; writing to protected files such as shell start-up files, agent instructions and tool connection settings; widening an agent's permissions; deleting with a wildcard; and overwriting that throws changes away. It tells you why, once on the phone too, and the question waits instead of being refused. A command Cover cannot read is still approved and marked as unread.
+- While Cover is on and not taking in other people's computers, a terminal that text or work from another person's trusted hub has reached keeps receiving it as before, but Cover leaves commands it cannot read there to you. This stays until you turn Cover off yourself. It also applies to what your own computer sends if you gave it only some of the rights.
+- Cover refuses what your instructions clearly forbid; what they do not cover is left to you.
+- Cover leaves a Codex patch of a file named like a protected one in your home (.npmrc, .zshrc and the like) to you, also when the file is in a project.
+- Cover pauses for a terminal only while you have typed there in the last two minutes; using the console no longer pauses it.
+- Turning Cover on shows first what you are handing over, and it stays marked while on.
+- Turning Cover on, approving, answering and making a pairing code are refused on macOS and Linux when they come from inside a Quilt terminal, also when you type them there yourself. Use the console or the phone.
+- A change you make by hand to the approval settings in the hub's settings file is not applied by a reload asked from a terminal.
+- A view-only computer with an SSH shell can be set to Run at once or As the approval rules say, like any remote computer. Before going back to an older version, set it back to Run after approval: an older hub refuses the settings.
+- A task marked done with an empty done condition goes back to In progress, and the hub refuses to mark it done until each condition is checked.
+- Mail left unanswered for seven days expires and the sender is told; this includes older mail, shortly after you update. An answer you have read moves to Removed.
+- Flow steps that ask an agent a question, and the hub's verdicts and drafts, no longer read your global instructions (~/.claude/CLAUDE.md) or use tools. Write what a step needs in its prompt.
+- Codex called as a helper takes only the model, the model provider and where the sign-in is kept from your Codex settings. A provider that signs in by running a command is not called, and the reason is noted.
+- A judge program set with judge_exec receives the @ sign in its prompt field as a different, full-width character.
+- A document proposal can no longer change a project file; use a project proposal.
+- tailscale's read subcommands, docker --version and git --version count as commands that only read.
+- Board: cards show less by default (evidence, comments and a few more are in the opened card, and View brings them back), and folded order cards show up to two moving tasks. An open board reloads by itself when it changes.
+- Board on a phone opens on Your turn, with the tabs at the top. The column buttons are one row you can swipe, empty columns write their names across instead of one letter under another, and the marks open in a sheet from the bottom.
+- Shortcuts on Windows and Linux: Ctrl+3 to Ctrl+8 go to the terminal when you are in one; a popped-out terminal window closes with Ctrl+F4, and Ctrl+Shift+W there ends the terminal after asking.
+- In a narrow pane, Files moves from the terminal's header into its ⋯ menu. That menu, and the same menu on tabs, the sidebar and flows, works from the keyboard: opening it puts the focus on the first item and the arrow keys move through it.
+- Korean screens use Korean words in many places where English was left, and a repository folder is now called 저장소, not 프로젝트. Korean wording is also unified, so one thing has one word.
+- Settings show each node kind in one line, with what to do in your language, and only the node templates in use; making and changing templates moved into the template manager.
+- In a node's Files tab, a link written as a full path is no longer followed, even when it leads inside the folder, and a file marked read-only is not saved.
+
+### What was fixed
+
+- Security: a link that opens a node's web page carries a one-time code instead of your token.
+- Security: agents the hub starts no longer receive API keys from the hub's environment.
+- Security: the calls the helper and the verdicts make to Claude or Codex are hardened, and run in their own empty folder.
+- Security: Cover reads a command in the folder it runs in, and leaves more writes to protected settings to you.
+- Security: reading a node's files and their changes is hardened, and stays inside the node's folder.
+- Security: the git commands the hub and the status line run in your folders are hardened.
+- Security: more shapes of passwords and keys are hidden, and hashes and paths are no longer hidden by mistake.
+- Inbox: a handoff that could not be delivered no longer stays open, the sending terminal is told why, and a failure on another computer is reported back at once.
+- Hub link (experimental, off by default): work can be handed again to another terminal of the same computer, and a late reply to an earlier try no longer wakes an agent.
+- Board: a decision can be answered in an order that has an empty list of decisions, and a long question to the board's terminal is no longer cut off.
+- The iPhone app no longer closes when you press a notification it made itself.
+- A phone or another computer no longer shows the button that opens a node's web page when it cannot use it.
+- A hub started from a terminal no longer reports that no agent is installed after waiting for its shell.
+- A helper or judge call that runs out of time now ends what it started, so the hub no longer keeps waiting for it.
+- On a phone, the Cover table in Settings no longer runs off the screen with a long session name.
+
+### After updating
+
+- If this hub used only an API key, sign in once on its computer with claude auth login or codex login: agents the hub starts no longer get the key, so they do not answer until you do.
+- If the hub's agents reached a company gateway through ANTHROPIC_BASE_URL, they now call Anthropic directly: for a gateway with its own key, add its address and key_file under providers in hub.json and name it as the provider of claude.main (claude.provider) or of a node; a gateway used with your Claude sign-in cannot be set in hub.json, and the documents session and the helper model do not use a provider.
+- While Cover is on it now also presses the yes of some confirmation windows about a command; to keep those for yourself, set highfive.press_windows to false in hub.json. (optional)
+- If your hubs are connected, update them at about the same time: mail unanswered for seven days now expires, and a hub on an older release does not receive a result that arrives after that. (optional)
+
 ## 1.0.0-beta.33 — 2026-12-29
 
 ### What is new

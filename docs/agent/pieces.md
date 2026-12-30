@@ -34,7 +34,7 @@ The person can also wake, sleep and stop a node from its screen in the console, 
 
 - A shell session runs what it is sent as one command line, exactly as written. Send a complete command, not a request in words.
 - `hub_exec` runs one command in a remote node, or in a read-only node that has ssh.
-- Look before you change: commands that only read run at once; anything more waits for the person's yes under the node's approval rules, and one the rules deny is refused. A node the person set to send at once runs your commands without asking, except sensitive ones (deleting, forced git, disks, power, stopping or removing containers, any of these inside a container, and any shape the hub cannot read such as `sh -c`, `eval` or `$(…)`), which still wait. Do not look for a way around either, and do not reshape a command to avoid the wait.
+- Look before you change: commands that only read run at once; anything more waits for the person's yes under the node's approval rules, and one the rules deny is refused. A node the person set to send at once runs your commands without asking, except sensitive ones (deleting by force or recursively, forced git, disks, power, stopping or removing containers, any of these inside a container, and any shape the hub cannot read such as `sh -c`, `eval` or `$(…)`), which still wait. Stopping a service with `systemctl`, ending one process with `kill` and deleting a single file are not on that list and run at once, so take care with them. Do not look for a way around either, and do not reshape a command to avoid the wait.
 - A remote node is a machine other people may depend on: do not install, restart, stop or delete anything there unless the person asked.
 - `hub_screen` reads what the node's terminal shows now.
 
@@ -50,7 +50,7 @@ A computer may have containers Quilt did not make. Read them before you guess wh
 
 ## Read-only nodes
 
-A read-only node is a Linux server that only sends its system, packages, containers and records (network, logins, privilege escalation). The hub refuses any terminal, command or file request to it (`read-only piece: it only sends`). Read its state through the person's tools or what the hub reports; `hub_exec` works only when the person gave it an SSH shell.
+A read-only node is a Linux server that only sends its system, packages, containers and records (network, logins, privilege escalation). The hub refuses any terminal, command or file request to it (`read-only piece: it only sends`). Read its state through the person's tools or what the hub reports; `hub_exec` works only when the person gave it an SSH shell, and there a command that changes something waits unless the person set the node to run at once or by the approval rules. A flow's command step and `container_exec` are refused on it.
 
 ## Accounts and limits
 

@@ -53,4 +53,4 @@ When you are away, you can have [HighFive](highfive.md) answer for you within th
 
 - Each hub has its own approval rules. Edit another hub's rules in that hub's Settings.
 - Even when shell sessions on a Windows hub run in PowerShell, the approval rules match them against the Bash rules. Commands that do not match rules written in bash syntax get the default.
-- In a terminal, see what is waiting with `hubctl approvals`, and decide with `hubctl approve <id>` and `hubctl deny <id>`.
+- In a terminal, see what is waiting with `hubctl approvals`. In a terminal outside Quilt, decide with `hubctl approve <id>` and `hubctl deny <id>`. Inside a Quilt terminal, a hub on macOS or Linux refuses these two, so decide in the Inbox or on your phone.

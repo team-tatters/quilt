@@ -53,4 +53,4 @@ ask로 정한 호출은 인박스의 Needs you에 올라옵니다. 줄은 누가
 
 - 승인 규칙은 허브마다 따로입니다. 다른 허브의 규칙은 설정 맨 위에서 그 허브를 골라 고칩니다.
 - Windows 허브의 셸 세션이 PowerShell로 돌 때도 승인 규칙은 Bash 규칙으로 맞춰 봅니다. bash 문법의 규칙에 걸리지 않는 명령에는 default가 적용됩니다.
-- 터미널에서는 `hubctl approvals`로 기다리는 것을 보고 `hubctl approve <id>`, `hubctl deny <id>`로 정합니다.
+- 터미널에서는 `hubctl approvals`로 기다리는 것을 봅니다. Quilt 밖의 터미널에서는 `hubctl approve <id>`, `hubctl deny <id>`로 정합니다. Quilt 터미널 안에서는 macOS와 Linux의 허브가 이 두 명령을 거절하므로 인박스나 휴대폰에서 정합니다.
