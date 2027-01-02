@@ -49,7 +49,58 @@ A tab that is needs you or new output turns the accent colour, and goes back to 
 
 ## How the terminal looks
 
-Choose the theme, font, font size (8 to 32) and padding (0 to 40) in `<appliqué> settings › Terminal look` (on the General page). They are kept on the hub, so Macs and phones attached to that hub see the same look. There are six built-in themes (Quilt, Catppuccin Frappe · Mocha · Latte, TokyoNight, GitHub Light Default), and you can add your own by pasting text in Ghostty theme format into add a theme. A font shows only if it is installed on that device. The text size chosen here is the default that every device of that hub sees; to make it different on one device only, choose text size in `This device › Copy and paste` on that device (left empty, it follows this size). Copying, pasting and links are each device's own, so the last line of Terminal look leads there, and the last line of Terminal links leads back to Terminal look.
+Choose the font, font size (8 to 32), padding, cursor and theme in `Settings › Terminal › Terminal look`. The preview at the top is drawn the way an open terminal is, and stays in view as you scroll. While you point at a choice such as a font or a cursor shape, the preview shows it first; once chosen, open terminals take it too. The choices are kept on the hub, so Macs and phones attached to that hub see the same look.
+
+- **Font.** Each row is a sample in that font. A font shows only if it is installed on the device; a missing one is named so and the default font is shown.
+- **Size and padding.** Change the size with `−` and `+`; padding is None, Normal or Wide. For another size on one device only, choose `Font size on this device` (left empty, it follows the hub's).
+- **Cursor.** The shape is Block, Bar or Underline, and blinking can be turned off. A program in the terminal may change the cursor.
+
+### Themes
+
+![Terminal look: the preview on top, how to choose a theme and the theme cards below.](/captures/guide/terminal-look.webp)
+
+Themes are cards that show their colours. Six come built in (Quilt, Catppuccin Frappe · Mocha · Latte, TokyoNight, GitHub Light Default). Set `How to choose` to `By light and dark` to pick one theme for light and one for dark; terminals then follow Color scheme (`Settings › Appearance`), and on System they follow the device. `One theme` uses the same theme in both.
+
+`Make faint text easier to read` draws the current theme's faint colours so they stand out from the background. The line says how many colours change.
+
+### Your own themes
+
+`New theme` opens an editor that starts from the colours of the theme in use; `Copy and edit` on a built-in card opens the same editor. Change the name, the six terminal colours (background, text, cursor, text under cursor, selection, selected text) and the sixteen ANSI colours, with a colour picker or as `#rrggbb`, and check them in the editor's preview. Colours that are hard to read are pointed out, and you can still save. Open terminals do not change until `Save and apply`, and closing with unsaved changes asks first.
+
+A card of a theme you made has `Edit` and a `…` menu (rename, duplicate, delete). Deleting takes it off the list only, the file stays on the hub, and if the theme is in use you are told which one you go back to. If you have text in Ghostty theme format, paste it under `Paste a theme · type it in` and press `Add theme`. A font name that is not listed and padding in pixels are typed there too.
+
+Copying, pasting and links are each device's own, so the last line of Terminal look leads there, and the last line of Terminal links leads back to Terminal look.
+
+## The app's colours: App theme
+
+In `Settings › Appearance`, under `App theme`, choose Default, Linen, Wine or Highlight. It changes the background, accent and line colours; light and dark follow `Color scheme` (System, Light, Dark). The choice is kept on this device only.
+
+With `Match terminals to the app theme` on, this device's terminals use the pair of the app theme (one theme for light, one for dark). The same switch is in Terminal look. While it is on you cannot pick a theme separately; turn it off to pick again. The hub's themes and other devices do not change. Saving a new theme while it is on turns matching off.
+
+## Changing the keyboard shortcuts
+
+`Settings › Keyboard shortcuts` lists the console's commands by group. Find one by name or by key (for example `cmd+k`). The phone apps do not have this page. Changed keys are kept on this device only, and tooltips and help show the new ones. `Settings…` in the Mac app menu follows your key too.
+
+![Keyboard shortcuts: each command by group, with where it is heard, its keys and Change.](/captures/guide/shortcuts.webp)
+
+1. Press `Change` on a row (`Set` for a command with no key), then press the keys. They are saved at once. Esc stops; Backspace clears the key.
+2. For commands over the tab numbers (1–9) or the arrows, one combination applies to all of them.
+3. `Undo` or `Reset` puts one row back, `Reset all` (it asks once) puts all of them back.
+
+A clash is settled where you are.
+
+- **A key another command uses.** Choose `Move to this command` or `Stop`. If the two are heard in different places and do not clash, you are only told.
+- **A key programs in the terminal use.** You are told that the shell or agent will no longer receive it, and `Stop` is selected first. `Set it anyway` keeps it.
+- **A key the operating system takes first**, or **one that typing presses**, cannot be set. For the latter, hold Ctrl, Alt or ⌘ with it.
+- **A key of the Mac app menu** cannot be moved.
+
+The top of the page counts overlapping keys and keys covering terminal keys, and `Show only these` shows just those rows. To send a covered key to the terminal once, give `Send the next key to the terminal` a key, press it in the terminal, then press the key to send. It has no key at first.
+
+**Three keys changed on Windows and Linux.**
+
+- Inside a terminal, Ctrl+3 to Ctrl+8 go to the program in the terminal. Ctrl+1, 2 and 9, and Ctrl+1 to 9 outside a terminal, still bring a tab to the front.
+- A separate terminal window closes with Ctrl+F4.
+- Ctrl+Shift+W in a separate terminal window ends the terminal, as in the work window.
 
 ## Clicking paths and URLs
 

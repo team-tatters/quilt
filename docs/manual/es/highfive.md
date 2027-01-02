@@ -94,13 +94,13 @@ Para que aparezcan tableros, el hub necesita una carpeta de documentos (una KB l
 
 La pantalla `Boards` muestra cada tablero abierto en una fila. Las columnas son `Board` (el título), `Lead · now` (el terminal que lo lleva y lo que está haciendo ahora), `Next` (lo siguiente, en una línea), `Decide`, `Blocked` y `Progress`. Los tableros que ningún terminal lleva (`no lead`) o cuyo terminal no está conectado (`not connected`) van primero, porque en ellos nada avanza hasta que eliges uno. Una fila abre su tablero; los tableros cerrados están en el desplegable de abajo, y `Start a new goal` está al pie. En una pantalla estrecha, cada tablero es una tarjeta propia.
 
-**El número de bloqueadas cuenta solo los bloqueos reales.** El número de bloqueadas del panel Boards y de la lista, y `Blocked` arriba del tablero, cuentan las tarjetas que debe liberar una persona o algo externo. Una tarjeta que solo espera a que terminen las anteriores no está bloqueada, sino esperando su turno, y se cuenta aparte en `In turn`, arriba del tablero.
+**El número de bloqueadas cuenta solo los bloqueos reales.** El número de bloqueadas del panel Boards y de la lista cuenta las tarjetas que debe liberar una persona o algo externo. Una tarjeta que solo espera a que terminen las anteriores no está bloqueada, sino esperando su turno, y no se cuenta ahí.
 
 ### La pantalla del tablero
 
-La primera línea de arriba tiene el título y los números, `New card` y `Close the board`. Los números son `Decide` (tarjetas que esperan tu decisión), `Blocked` (tarjetas que debe liberar una persona o algo externo), `In turn` (tarjetas que esperan su turno detrás de otras), `From handoffs` (bloqueos leídos de los traspasos, solo si los hay) y `Tasks` (terminadas / todas). `Problem`, `Scope` y `Done when` del objetivo se despliegan con ▸. La segunda línea es el terminal que lo lleva (`Lead`; ver «El terminal que lleva un tablero» más abajo).
+La primera línea de arriba tiene el título, cuánto está terminado y el menú `⋯` (`New card`, `Edit the goal`, el terminal que lo lleva, `Close the board`).
 
-La pantalla tiene dos pestañas, `Flow` y `Board`. Un tablero se abre en `Flow`, y después en la pestaña que usaste por última vez en él. Las pestañas Report, Map, Plan y el antiguo Flow ya no están: lo que mostraban está ahora en las dos pestañas y en la ventana de reparto, y un tablero recordado en una de ellas se abre en `Flow`.
+La pantalla tiene las pestañas `Your turn`, `Flow`, `Board`, `Mocks` y `History` (el móvil tiene las tres primeras). Un tablero se abre en `Your turn`, y después en la pestaña que usaste por última vez en él. `Board` es donde se ordenan las tarjetas.
 
 ### La pestaña Flow
 
@@ -114,7 +114,7 @@ La pantalla tiene dos pestañas, `Flow` y `Board`. Un tablero se abre en `Flow`,
 
 **Elige una tarjeta** y solo quedan nítidas las tarjetas anteriores y posteriores a ella; las demás se atenúan. Bajo el flujo aparecen las palabras de la tarjeta: `Why`, `Qué cambia`, `Qué entrega`, `Requiere` (las tarjetas que espera, las liberadas marcadas, y de dónde vino) y `Relacionado`, y `Open card` abre su cajón. Con el teclado, ← y → pasan a la tarjeta que espera y a la que ella bloquea, y ↑ y ↓ a la tarjeta anterior y a la siguiente. Una tarjeta sin palabras sencillas muestra `Aún sin descripción` junto a su título original; no se inventa nada para ella.
 
-Los **bocetos** van bajo el flujo cuando el tablero tiene alguno (ver «Bocetos y chinchetas» más abajo). **Orders not tied to the goal** lista las órdenes que no pertenecen a ningún grupo, cada una con su nombre y una línea. Una orden en borrador o que puede empezar ya tiene `Split`; una orden que el tablero nombra y aún no tiene archivo dice `Aún no escrita`; las demás dicen cuántas de sus tareas están hechas.
+Los **bocetos** van bajo el flujo cuando el tablero tiene alguno (ver «Bocetos y chinchetas» más abajo). **Orders not tied to the goal** lista las órdenes que no pertenecen a ningún grupo, cada una con su nombre y una línea. Una orden en borrador o que puede empezar ya tiene `Repartir el trabajo`; una orden que el tablero nombra y aún no tiene archivo dice `Aún no escrita`; las demás dicen cuántas de sus tareas están hechas.
 
 **Historial** muestra, día a día, las tarjetas terminadas y las decisiones que tomaste, cuatro días al principio y más con `More`. Las `n notas` de un día abren las líneas del registro de flujo de ese día. Al final del todo, `Todas las notas por día` despliega todo el registro de flujo con sus filtros: lo que salió de una conversación, investigación, terminales y trabajadores, el repositorio, decisiones, órdenes, la KB y los artefactos. Una línea que se convirtió en tarjeta abre esa tarjeta; `To a card` en una línea que no lo hizo abre una tarjeta nueva con las palabras de la línea ya escritas.
 
@@ -124,29 +124,45 @@ En el teléfono, Tu turno va primero (tres tarjetas, luego `+n`), y debajo cada 
 
 ### La pestaña Board
 
-La pestaña Board es donde ordenas las tarjetas. En esta pestaña la cabecera tiene además las fichas de tres listas, `Esperan tu decisión n`, `Esperan Publish n` y `En curso n`: cada una abre su lista bajo la cabecera (las decisiones con la opción recomendada, las órdenes en borrador que esperan Publish con su número de tareas, y las tarjetas en curso con quién trabaja en ellas, dónde, desde cuándo y su última línea) y la vuelve a plegar. Una lista muestra tres filas y luego `Ver todo`.
+La pestaña Board es donde se ordenan las tarjetas. Su barra tiene, desde la izquierda, el selector de qué tarjetas ver, una casilla de búsqueda, `View`, `?` y `New card`. `En el objetivo` son las tarjetas del objetivo, `Órdenes sin relación con el objetivo` las órdenes abiertas sin relación con él (ahí puedes usar `Repartir el trabajo`) y `Terminadas fuera de una orden` las tarjetas que terminaron sin entrar en una orden. Un grupo sin tarjetas no aparece en el selector. La búsqueda recorre todos los grupos por título o número de tarjeta y, si la coincidencia está solo en otro grupo, ofrece ir allí.
 
 Debajo hay cinco columnas.
 
 | Columna | Qué contiene |
 |---|---|
-| `Research` | Tarjetas que aún se investigan, y tarjetas de boceto |
+| `Research` | Tarjetas que aún se investigan y tarjetas de boceto |
 | `Waiting on you` | Tarjetas de decisión que esperan tu decisión |
-| `Decided` | Decisiones que ya tienen respuesta, y órdenes aún sin empezar |
+| `Decided` | Decisiones ya respondidas y órdenes sin empezar |
 | `Running · checking` | Tareas en curso o en revisión |
-| `Done` | Órdenes, tareas y tarjetas de corrección terminadas. Empieza plegada como una banda estrecha; púlsala para desplegarla |
+| `Done` | Órdenes, tareas y correcciones terminadas. Empieza plegada en una banda estrecha; púlsala para abrirla |
 
-Los archivos siguen guardando sus siete estados; solo la pantalla los agrupa en cinco. Una orden es una tarjeta que contiene sus tareas: muestra `tasks done/all` y una barra, y `Tasks` despliega una fila por cada tarea. Cada columna muestra cinco tarjetas y luego `n más`; una columna desplegada se pliega de nuevo con `Ver menos`. Cuando la tarjeta que eliges pasa de la quinta, su columna se despliega sola. Ninguna columna crece más allá de la pantalla. En el teléfono una columna ocupa el ancho de una pantalla: desliza hacia los lados, o pulsa uno de los cinco botones de arriba para ir directo a una columna.
+Los archivos siguen teniendo siete estados; solo la pantalla los agrupa en cinco. Una columna vacía se reduce a una banda estrecha. Cada columna muestra cinco tarjetas, `n más` muestra más y `Ver menos` vuelve a acortarla. Si la tarjeta que eliges está después de la quinta, su columna se despliega sola.
 
-Las tarjetas de investigación y de boceto absorbidas por una orden entran en esa tarjeta como evidencia plegada. Las tarjetas que terminaron sin pasar a una orden quedan bajo las columnas, en `Cards ended outside an order`, en cuatro grupos: `decided` (a un registro de decisión), `knowledge` (a la KB o a un artefacto), `folded` (descartada, con el motivo) y `passed on` (a otro tablero o proyecto). Las tarjetas terminadas tampoco se borran, para no repetir la misma investigación. Bajo ellas, la cinta `Flow` muestra el registro de flujo en orden de tiempo: los puntos azules se convirtieron en tarjetas, los verdes se decidieron.
+**Cómo leer una tarjeta.** Columnas y tarjetas se distinguen por el tono, sin líneas. Se lee primero el título, luego el estado y después el tipo y el número. Solo la tarjeta que espera tu respuesta tiene fondo azul, con `A la espera de respuesta`. Una tarjeta retenida tiene un borde discontinuo del color de aviso y dice el motivo bajo el título. Una tarjeta que espera a otras anteriores nombra el título de la que espera. Hay seis motivos de retención: `prior card`, `decision on hold`, `subscription limit`, `outside integration`, `a person's task` y `conflict review`. Una tarea con condiciones de terminado muestra además cuántas se han comprobado.
 
-**El bloqueo va aparte de la columna.** La cara de una tarjeta bloqueada muestra el motivo con una marca y una línea, y hay seis motivos: `prior card` (tarjeta previa), `decision on hold` (decisión en espera), `subscription limit` (límite de la suscripción), `outside integration` (integración externa), `a person's task` (tarea de una persona) y `conflict review` (revisión de conflicto). Una tarjeta que espera a otras nombra la primera por su título, `después de <título>`, o `después de <título> y n más` si son varias, así sabes qué tiene que terminar sin buscar números de tarjeta. Debajo, la línea **`se libera cuando`** dice qué libera la tarjeta, con las palabras con que se escribió: la condición del bloqueo o el `unblocked_by` de la tarea de la orden (por ejemplo, «cuando se fusione task-01»). Va marcada aparte para que no se lea como el motivo.
+**La tarjeta de una orden** contiene sus tareas. Bajo el número de terminadas y una barra muestra hasta dos tareas en curso o retenidas; `Ver todas las tareas` las despliega todas y `Ver menos` las pliega. Las líneas hacia tareas que no se muestran llegan a la tarjeta de la orden. Las tarjetas de investigación y de boceto absorbidas por una orden quedan dentro de ella como evidencia. Las que terminaron sin entrar en una orden quedan en `Terminadas fuera de una orden`, en cuatro grupos: `decided` (a un registro de decisión), `knowledge` (a la base de conocimiento o a un artefacto), `folded` (descartada, con el motivo) y `passed on` (a otro tablero o proyecto). No se borran.
 
-Un tablero cerrado se abre igual, y arriba dice cuándo y cómo se cerró. Si otro hub escribe el tablero, su nombre aparece arriba, y una escritura desde aquí se rechaza.
+Un tablero cerrado se abre igual, y arriba dice cuándo y cómo se cerró. Cuando otro hub escribe el tablero, su nombre aparece arriba y desde aquí no se puede escribir.
+
+### Elegir qué muestra una tarjeta: View
+
+`View` decide qué muestra la cara de una tarjeta. El cambio se ve en las tarjetas al momento, con la ventana abierta.
+
+![La pestaña Board con la ventana del signo de interrogación abierta: la tarjeta discontinua y los puntos, los seis motivos de retención y las cinco líneas de relación.](/captures/guide/board-marks.webp)
+
+- Elegir de una vez: `None` (solo título y estado), `Recommended` (hasta las tarjetas que retiene; es el valor inicial) y `All` (las ocho).
+- Las ocho: cuántas tarjetas retiene, qué la libera, número de evidencias, número de comentarios, quién sigue tras la respuesta y si se leyó, cuántas tarjetas absorbió, etiquetas de tareas de una orden y el número de su orden.
+- Bajo la línea: marca de tipo, número y etiqueta del motivo de retención, y el nombre del hito cuando el tablero tiene hitos. Los tres grupos de arriba las dejan encendidas.
+
+Si la elección difiere del valor inicial, el botón `View` lleva un punto. Se guarda para cada tablero en este dispositivo. Lo que apagues sigue legible en el cajón de la tarjeta. Pulsa `?` para ver qué significan las marcas; vuelve a pulsarlo, pulsa Esc o fuera para cerrarlo.
+
+### La pestaña Board en el móvil
+
+En el móvil, las listas `Esperan tu decisión`, `Esperan Publish` e `En curso` están arriba como líneas plegables. Debajo, `View` y `?` abren hojas desde el pie de la pantalla, que se cierran arrastrándolas hacia abajo, pulsando fuera o volviendo atrás. Los botones de columna son una fila que se desliza, y al pulsar uno se va a esa columna. Una columna ocupa el ancho de la pantalla y una vacía escribe su nombre en horizontal. Bajo las columnas están `Cards ended outside an order` y la cinta `Flujo` del registro.
 
 ### La ventana de reparto: iniciar una orden
 
-La ventana de reparto muestra las tareas que le quedan a una orden antes de iniciarla. Se abre con `Split` en una orden bajo Orders not tied to the goal, con una orden que espera para empezar en Tu turno, o con `Publish` en la lista Esperan Publish. Ya no hay una tabla de plan fija.
+La ventana de reparto muestra las tareas que le quedan a una orden antes de iniciarla. Se abre con `Repartir el trabajo` en una orden bajo Orders not tied to the goal, con una orden que espera para empezar en Tu turno, o con `Publish` en la lista Esperan Publish. Ya no hay una tabla de plan fija.
 
 - **A la izquierda** están las tandas de izquierda a derecha: qué va primero y qué puede ir en paralelo. Cada tarea dice qué hace, quién la hace (`Trabajador n`, o ◆ `Tú` si es una tarea tuya) y los días que puede llevar. Una tarea que espera a otra orden lo dice y no entra en ninguna tanda. Las tareas terminadas no se cuentan.
 - **A la derecha** están la estimación de todas las tareas y en qué se basa (las tareas terminadas de la misma capa; con menos de tres, todas las tareas terminadas, y entonces dice que el rango es amplio), cuántas van a la vez y cuántos árboles de trabajo hacen falta, y las cuentas a las que entregarlas, con el uso de 5 horas de cada una. Tú eliges la cuenta; la primera elección es una sugerencia, la menos usada. Los árboles de trabajo se crean solo cuando pulsas `Start`, y solo se fusiona lo que pasó sus pruebas.
@@ -229,7 +245,7 @@ La fuente de un tablero son archivos del vault; el hub los lee y los indexa en q
 - **Registros de decisión**: las notas de decisión que nombran el tablero y sus tarjetas se convierten en tarjetas decididas. Una decisión sustituida queda como `superseded` y se enlaza con la nueva.
 - **Traspasos**: en el traspaso más reciente del proyecto, el blocker de cada elemento en curso se convierte en un bloqueo. Si el elemento nombra una tarjeta o una tarea de una orden, el bloqueo va a esa tarjeta; si no, es un bloqueo de todo el tablero (`From handoffs`). Cuando el elemento sale del traspaso, el bloqueo se va con él.
 
-El estado de una tarjeta leída vive solo en su archivo original. Aunque el vault tenga un archivo de tarjeta para la misma tarjeta, el estado sigue a la orden o al registro de decisión, y el archivo de tarjeta solo añade evidencia y comentarios. Puedes editar los archivos del vault directamente con un editor; el hub los sigue en la siguiente lectura. Si algún archivo o línea no se puede leer, el tablero se abre con el resto y muestra `n archivos no se pudieron leer`. Un tablero, una orden o una tarjeta escritos antes de los grupos y las palabras sencillas se abren tal cual, con esas partes vacías. Los archivos bajo `kb.never` del nodo KB no se muestran en ninguna pantalla ni a ningún agente.
+El estado de una tarjeta leída vive solo en su archivo original. Aunque el vault tenga un archivo de tarjeta para la misma tarjeta, el estado sigue a la orden o al registro de decisión, y el archivo de tarjeta solo añade evidencia y comentarios. Puedes editar los archivos del vault directamente con un editor; el hub los sigue en la siguiente lectura. Si algún archivo o línea no se puede leer, el tablero se abre con el resto y muestra `n archivos no se pudieron leer`. Abre esa línea para ver cada archivo y el motivo. Una orden que no se pudo leer también aparece ahí, en el tablero que nombra su línea `board`. Un tablero, una orden o una tarjeta escritos antes de los grupos y las palabras sencillas se abren tal cual, con esas partes vacías. Los archivos bajo `kb.never` del nodo KB no se muestran en ninguna pantalla ni a ningún agente.
 
 ### Cómo leen y escriben un tablero los agentes
 

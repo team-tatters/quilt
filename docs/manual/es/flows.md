@@ -94,6 +94,16 @@ Lo que eliges en el inspector:
 
 Los dos límites están en `<hub> settings › Flows`: el de un paso (16 si está vacío) y el de todo el hub (32 si está vacío). Las ejecuciones que pasan del límite esperan a que haya sitio, y su paso lo indica. En la terminal, `hubctl flow runs` muestra la misma línea y `hubctl flow children <run> [--failed]` la tabla de los hijos.
 
+## Valores de pasos anteriores en un comando
+
+`{{out.text}}` en la línea de un comando inserta un valor del paso anterior. El valor entra como texto: con o sin comillas, llega al programa tal cual, y un comando que contenga no se ejecuta.
+
+Si en un lugar el valor solo puede leerse como un comando, la publicación y la ejecución de prueba se rechazan, e indican el paso, el lugar y cómo escribirlo. Son las comillas invertidas, los here-document, `${ }` y las cuentas, el nombre del programa que se ejecuta, el texto que `eval`, `sh -c`, `awk`, `sed`, `sqlite3` o `ssh` leen como código, y una tubería hacia un shell o hacia un programa escrito solo con una variable. Pasa el valor como argumento: `sh -c 'echo "$1"' sh {{out.text}}`.
+
+Algunas líneas no se rechazan aunque su programa pueda ejecutar el valor: un programa que lee sus propios argumentos como código (`make NAME={{out.text}}`, un script que usa `eval`, `sh -c 'eval "$1"' sh {{out.text}}`) y una imagen cuyo programa nombra el valor (`docker run image {{out.text}}`). No pongas ahí texto que venga de fuera. En un nodo al que se llega por ssh y cuyo shell de inicio de sesión es csh o tcsh, lo que sigue a un salto de línea en un valor se ejecuta como comando, en cualquier línea: cambia el shell de esa cuenta o no envíes valores con saltos de línea.
+
+Un valor puede tener hasta 128 KB en este equipo, 64 KB en un nodo o un contenedor y 31 KB en Windows. Si es mayor no se recorta: el paso falla y dice por qué. Lee los valores grandes por stdin. Un valor que empieza por `-` puede leerse como una opción; pon `--` delante si el programa lo admite.
+
 ## Dónde se ejecuta un paso
 
 El inspector de un paso de comando y de un paso pipe tiene dos campos para elegir dónde se ejecuta el paso.

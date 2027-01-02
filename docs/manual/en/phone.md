@@ -94,7 +94,7 @@ The phone is a remote: the terminal you are working in takes the whole screen, a
 
 **Choosing an area** closes the menu and the area takes the whole screen. At the top of it, `Back to <terminal>` returns to the last terminal you looked at. Terminals goes to the last terminal; with none open, it opens the terminals screen, whose tabs are Open, Past and Bridges. Under Past, `Clear past terminals` hides them on this phone and deletes nothing. A hub opens its screen with the same tabs as on the desktop (Summary, Activity, one per default agent) and `Settings ↗`. Agents and Nodes are lists grouped by hub.
 
-**Boards** lists every open board in a row, its lead terminal and what it is doing, the next step, and what waits for a decision or is blocked. Boards that no terminal leads, or whose lead is not connected, come first. `Boards by hub` and `Start a new goal` are below the list.
+**Boards** lists every open board in a row, its lead terminal and what it is doing, the next step, and what waits for a decision or is blocked. Boards that no terminal leads, or whose lead is not connected, come first. `Boards by hub` and `Start a new goal` are below the list. A board opens on `Your turn`; the `Flow` and `Board` tabs are at the top. The `Board` tab's column buttons and its `View` and `?` sheets are described in [HighFive and Jobs](highfive.md).
 
 - **Inbox.** The icon's sheet shows what waits; approvals are decided right there with Approve, Deny (with a note) or Later, and `Open Inbox` opens the whole Inbox, as Inbox in the ≡ menu does. In the Inbox, what needs your hand comes first, and what you only need to read is below it.
 - **Terminals.** There are a key bar, a text input field, and attaching photos · files ([Terminals](terminals.md)). Holding the text gives Copy, Copy as shown, Paste and Select All.
@@ -114,6 +114,8 @@ A paired phone rings even with the app closed. The hub sends directly, to the iP
 - When a person is at the console on the Mac, the hub holds back and does not send a push.
 - Approvals from connected hubs are also followed and sent to the phone by the paired hub. That hub's name appears before the title.
 - The same notification never comes twice. Paired with several hubs, one event still rings once, and a request that waits for input and for approval is one notification. While the app is in front, the phone shows no banner; the app shows it once inside.
+- When you write on one board several times in a row, the first write rings at once. Those of the next 2 minutes come as one notification with their number. What waits for you, such as a decision or an approval, is never grouped and always comes at once.
+- Mail that agents send to a terminal does not ring when it reaches the mailbox. Approvals, questions for you and turns that really ended ring as before.
 
 What turns pushes on is a key file that the person running the hub places in the hub's home folder (`~/.quilt`). For the iPhone, it is Apple's key (`apns/AuthKey_<Key ID>.p8` and the `push` section of `hub.json`); for Android, a Firebase service account key (`fcm/service-account.json`). An iPhone app installed through TestFlight needs the production key (`production_key_id`). Some Android phones delay notifications from closed apps to save battery. If they arrive late, allow background activity in that phone's battery settings for Quilt.
 

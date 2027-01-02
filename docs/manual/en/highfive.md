@@ -94,13 +94,13 @@ For boards to appear, the hub needs an open document folder (a local KB) whose v
 
 The `Boards` screen shows every open board in a row. The columns are `Board` (the title), `Lead · now` (the leading terminal and what it is doing now), `Next` (what comes next, in one line), `Decide`, `Blocked` and `Progress`. Boards that no terminal leads (`no lead`) or whose leading terminal is not connected (`not connected`) come first, because nothing goes on there until you pick one. A row opens its board; closed boards are in the fold below, and `Start a new goal` is at the foot. On a narrow screen each board is a card of its own.
 
-**The blocked count is the real blocks only.** The blocked count in the Boards panel and the list, and `Blocked` at the top of a board, count the cards that a person or something outside has to free. A card that only waits for the cards before it to finish is not held but waiting its turn, and is counted apart as `In turn` at the top of the board.
+**The blocked count is the real blocks only.** The blocked count in the Boards panel and the list counts the cards that a person or something outside has to free. A card that only waits for the cards before it to finish is not held but waiting its turn, and is not counted there.
 
 ### The board screen
 
-The first line at the top has the title and the numbers, `New card` and `Close the board`. The numbers are `Decide` (cards waiting for your decision), `Blocked` (cards a person or something outside has to free), `In turn` (cards waiting their turn behind cards before them), `From handoffs` (blocks read from handoffs, only when there are some) and `Tasks` (finished / all). The goal's `Problem`, `Scope` and `Done when` unfold with ▸. The second line is the leading terminal (`Lead`; see "The terminal that leads a board" below).
+The first line at the top has the title, how much is done, and the `⋯` menu (`New card`, `Edit the goal`, the leading terminal, `Close the board`).
 
-The screen has two tabs, `Flow` and `Board`. A board opens on `Flow`, and after that on the tab you last used on it. The Report, Map, Plan and old Flow tabs are gone: what they showed is now in the two tabs and in the split window, and a board remembered on one of them opens on `Flow`.
+The screen has the tabs `Your turn`, `Flow`, `Board`, `Mocks` and `History` (a phone has the first three). A board opens on `Your turn`, and after that on the tab you last used on it. `Board` is where you sort the cards.
 
 ### The Flow tab
 
@@ -124,7 +124,7 @@ On a phone, Your turn comes first (three cards, then `+n`), and under it each la
 
 ### The Board tab
 
-The Board tab is where you sort the cards. On this tab the head also has the three lists' chips, `Waiting on your decision n`, `Waiting for Publish n` and `In progress n`: each opens its list under the head (the decisions with the recommended option, the draft orders waiting for Publish with their task counts, and the running cards with who works on them, where, since when and their last line), and folds it again. A list shows three rows and then `See all`.
+The Board tab is where you sort the cards. Its bar has, from the left, the chooser of which cards to see, a find box, `View`, `?` and `New card`. `In the goal` is the goal's cards, `Orders not tied to the goal` is the open orders not tied to it (you can `Split` them there), and `Ended outside an order` is the cards that ended without going into an order. A set with no card is not offered. The find box looks through every set by title or card number, and offers a way there when a match is only in another set.
 
 Below are five columns.
 
@@ -136,13 +136,29 @@ Below are five columns.
 | `Running · checking` | Tasks in progress or under review |
 | `Done` | Finished orders, tasks and fix cards. It starts folded as a narrow band; press it to unfold |
 
-The files still keep their seven states; only the screen groups them into five. An order is one card that holds its tasks: it shows `tasks done/all` and a bar, and `Tasks` unfolds a row for each task. Each column shows five cards and then `n more`; an unfolded column folds again with `Show fewer`. When the card you choose is past the fifth, its column unfolds by itself. No column grows past the screen. On a phone one column is a screen wide: swipe sideways, or press one of the five buttons at the top to go straight to a column.
+The files still keep their seven states; only the screen groups them into five. An empty column shrinks to a narrow band. A column shows five cards, `n more` shows more, and `Show fewer` shortens it again. When the card you choose is past the fifth, its column unfolds by itself.
 
-Research and mock cards absorbed into an order go inside that order card as folded evidence. Cards that ended without going into an order stay under the columns in `Cards ended outside an order`, in four groups: `decided` (to a decision record), `knowledge` (to the KB or an artifact), `folded` (dropped, with the reason) and `passed on` (to another board or project). Ended cards are not deleted either, so the same research is not done again. Under them, the `Flow` ribbon shows the flow log in time order: blue dots became cards, green ones were decided.
+**Reading a card.** Columns and cards are told apart by shade rather than lines. A card reads title first, then where it stands, then its kind and number. Only a card waiting for your answer has a blue face, with `Waiting for an answer`. A held card has a dashed border in the warning colour and says why under its title. A card waiting on cards before it names the first of them, `after <title>`, or `after <title> and n more`. There are six reasons for being held: `prior card`, `decision on hold`, `subscription limit`, `outside integration`, `a person's task` and `conflict review`. A task with done conditions also shows how many are checked.
 
-**A block is separate from the column.** The face of a held card shows why, as a mark and one line, and there are six reasons: `prior card`, `decision on hold`, `subscription limit`, `outside integration`, `a person's task` and `conflict review`. A card waiting on cards before it names the first of them by its title, `after <title>`, or `after <title> and n more` when there are several, so you can see what has to finish without looking up card numbers. Under it, the **`frees when`** line says what frees the card, in the words it was written with: the block's condition, or the order task's `unblocked_by` (for example "when task-01 is merged"). It is labelled so it does not read as the reason.
+**An order card** is one card that holds its tasks. Under the finished count and a bar it shows up to two tasks that are running or held; `Show all tasks` unfolds every one and `Show fewer` folds them again. Lines to tasks that are not shown meet the order card. Research and mock cards absorbed into an order go inside its card as evidence. Cards that ended without going into an order stay in `Ended outside an order`, in four groups: `decided` (to a decision record), `knowledge` (to the KB or an artifact), `folded` (dropped, with the reason) and `passed on` (to another board or project). They are not deleted.
 
 A closed board opens the same way, and its top says when and how it closed. When another hub writes the board, its name shows at the top, and a write from here is refused.
+
+### Choosing what a card shows: View
+
+`View` sets what a card shows on its face. A change shows on the cards at once, with the window still open.
+
+![The Board tab with the question mark's window open: the dashed card and the dots, the six reasons a card is held and the five relation lines.](/captures/guide/board-marks.webp)
+
+- Choose at once: `None` (title and state only), `Recommended` (up to the cards it holds; the default) and `All` (all eight).
+- The eight: how many cards it holds, what frees it, evidence count, comment count, who goes on after an answer and whether it was read, how many cards it took in, task tags of an order, and the number of its order.
+- Under the line: kind mark, number and why-held chip, and the milestone name when the board has milestones. All three sets above leave these on.
+
+A small dot stands on the `View` button when the choice differs from the default. The choice is kept for each board on this device. What you turn off can still be read in the card's drawer. Press `?` for what the marks mean; press it again, press Esc or press outside to close it.
+
+### The Board tab on a phone
+
+On a phone the lists `Waiting on your decision`, `Waiting for Publish` and `In progress` stand at the top as lines that fold. Below them, `View` and `?` open sheets from the foot of the screen, closed by drawing them down, pressing outside or going back. The column buttons are one row you swipe, and pressing one goes to that column. A column is a screen wide, and an empty one writes its name across. Under the columns are `Cards ended outside an order` and the `Flow` ribbon of the flow log.
 
 ### The split window: starting an order
 
@@ -229,7 +245,7 @@ A board's truth is files in the vault; the hub reads them and indexes them in qu
 - **Decision records**: the decision notes the board and its cards name become decided cards. A superseded decision stays as `superseded` and is linked to the new one.
 - **Handoffs**: in the project's latest handoff, the blocker of each in-progress item becomes a block. If the item names a card or an order's task, the block goes on that card; otherwise it is a block of the whole board (`From handoffs`). When the item leaves the handoff, the block goes too.
 
-A read card's state lives only in its original file. Even when the vault has a card file for the same card, the state follows the order or decision record, and the card file adds only evidence and comments. You may edit the vault files directly in an editor; the hub follows them on the next read. If some file or line cannot be read, the board opens with the rest and shows `n files could not be read`. A board, order or card written before lanes and plain words opens as it is, with those parts empty. Files under the KB node's `kb.never` are shown on no screen and to no agent.
+A read card's state lives only in its original file. Even when the vault has a card file for the same card, the state follows the order or decision record, and the card file adds only evidence and comments. You may edit the vault files directly in an editor; the hub follows them on the next read. If some file or line cannot be read, the board opens with the rest and shows `n files could not be read`. Open that line to see each file and why. An order that could not be read is listed here too, on the board its `board` line names. A board, order or card written before lanes and plain words opens as it is, with those parts empty. Files under the KB node's `kb.never` are shown on no screen and to no agent.
 
 ### How agents read and write a board
 

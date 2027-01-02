@@ -94,6 +94,16 @@ What you choose in the inspector:
 
 The two limits are in `<appliqué> settings › Flows`: one step's limit (16 when empty) and the whole hub's (32 when empty). Runs over the limit wait for room, and their step says so. In a terminal, `hubctl flow runs` shows the same line and `hubctl flow children <run> [--failed]` the children's table.
 
+## Values from earlier steps in a command
+
+`{{out.text}}` in a command's line puts in a value from the step before. The value is text: with or without quotes around it, it reaches the program as it is, and a command inside it does not run.
+
+Where a value could only be read as a command, publishing and test runs are refused, with the step, the place and how to write it instead. These are backticks, here-documents, `${ }` and arithmetic, the name of the program that runs, text that `eval`, `sh -c`, `awk`, `sed`, `sqlite3` or `ssh` reads as code, and a pipe into a shell or into a program named only by a variable. Give the value as an argument: `sh -c 'echo "$1"' sh {{out.text}}`.
+
+Some lines are not refused although the program in them may run the value: a program that reads its own arguments as code (`make NAME={{out.text}}`, a script of yours that uses `eval`, `sh -c 'eval "$1"' sh {{out.text}}`), and an image whose program the value names (`docker run image {{out.text}}`). Do not put text from outside there. A node reached over ssh whose login shell is csh or tcsh runs what follows a line break in a value as a command, on any line: change that account's login shell, or do not send such values there.
+
+One value can be up to 128 KB on this computer, 64 KB in a node or a container, and 31 KB on Windows. A bigger one is not cut: the step fails and says why. Read big values on stdin. A value that begins with `-` may be read as an option; put `--` before it if the program takes that.
+
 ## Where a step runs
 
 The inspector of a command step and of a pipe step has two fields for where the step runs.

@@ -49,7 +49,58 @@ Las pestañas en needs you y new output cambian al color de acento, y vuelven a 
 
 ## El aspecto de la terminal
 
-El tema, la fuente, el tamaño de fuente (8–32) y el margen (0–40) se eligen en `<hub> settings › Terminal look` (apartado General). Se guardan en el hub, así que el Mac y el móvil conectados a ese hub ven el mismo aspecto. Hay seis temas predeterminados (Quilt, Catppuccin Frappe · Mocha · Latte, TokyoNight, GitHub Light Default), y en add a theme puedes pegar un texto en formato de tema de Ghostty para añadir tu propio tema. Una fuente solo se ve si está instalada en ese dispositivo. El tamaño de texto que eliges aquí es el predeterminado que ven todos los dispositivos de ese hub; para que sea distinto en un solo dispositivo, elige text size en `This device › Copy and paste` de ese dispositivo (si lo dejas vacío, sigue este tamaño). Copiar, pegar y los enlaces son de cada dispositivo, así que la última línea de Terminal look lleva allí, y la última línea de Terminal links vuelve a Terminal look.
+La fuente, el tamaño de letra (8–32), el margen, el cursor y el tema se eligen en `Ajustes › Terminal › Apariencia del terminal`. La vista previa de arriba se dibuja igual que una terminal abierta y sigue visible al bajar. Mientras señalas una opción, como una fuente o una forma de cursor, la vista previa la muestra antes; al elegirla, las terminales abiertas también cambian. Se guarda en el hub, así que el Mac y el móvil conectados a ese hub ven el mismo aspecto.
+
+- **Fuente.** Cada fila es una muestra escrita en esa fuente. Solo se ve si está instalada en el dispositivo; si falta, se avisa y se usa la fuente predeterminada.
+- **Tamaño y margen.** El tamaño se cambia con `−` y `+`; el margen es Ninguno, Normal o Amplio. Para otro tamaño en un solo dispositivo, elige `Tamaño de letra en este dispositivo` (vacío, sigue el del hub).
+- **Cursor.** La forma es Bloque, Barra o Subrayado, y el parpadeo se puede apagar. Un programa de la terminal puede cambiar el cursor.
+
+### Temas
+
+![Apariencia del terminal: la vista previa arriba; debajo, cómo elegir el tema y las tarjetas de temas.](/captures/guide/terminal-look.webp)
+
+Los temas son tarjetas con una muestra de colores. Hay seis incluidos (Quilt, Catppuccin Frappe · Mocha · Latte, TokyoNight, GitHub Light Default). Pon `Cómo elegir` en `Según claro u oscuro` para elegir un tema para claro y otro para oscuro; las terminales siguen entonces el esquema de color (`Ajustes › Apariencia`) y, con Sistema, el brillo del dispositivo. `Un solo tema` usa el mismo en los dos.
+
+`Hacer más legible el texto tenue` dibuja los colores tenues del tema actual para que destaquen del fondo. La línea dice cuántos colores cambian.
+
+### Tus propios temas
+
+`Tema nuevo` abre un editor que parte de los colores del tema en uso; `Copiar y editar` en una tarjeta incluida abre el mismo editor. Cambia el nombre, los seis colores del terminal (fondo, texto, cursor, texto bajo el cursor, selección, texto seleccionado) y los dieciséis colores ANSI, con un selector o como `#rrggbb`, y compruébalos en la vista previa del editor. Los colores difíciles de leer se señalan, pero puedes guardar. Las terminales abiertas no cambian hasta `Guardar y aplicar`, y al cerrar con cambios se pregunta antes.
+
+La tarjeta de un tema tuyo tiene `Editar` y un menú `…` (renombrar, duplicar, eliminar). Eliminar solo lo quita de la lista, el archivo queda en el hub y, si está en uso, se dice a cuál vuelves. Si tienes un texto en formato de tema de Ghostty, pégalo en `Pegar un tema · escribirlo` y pulsa `Añadir tema`. Ahí se escriben también un nombre de fuente que no esté en la lista y el margen en píxeles.
+
+Copiar, pegar y los enlaces son de cada dispositivo, así que la última línea de la apariencia del terminal lleva allí, y la última línea de la sección de enlaces vuelve.
+
+## Los colores de la app: tema de la app
+
+En `Ajustes › Apariencia`, en `Tema de la app`, elige Predeterminado, Lino, Vino o Resaltado. Cambia los colores de fondo, acento y líneas; claro y oscuro siguen el `Esquema de color` (Sistema, Claro, Oscuro). La elección se guarda solo en este dispositivo.
+
+Con `Ajustar los terminales al tema de la app` activado, las terminales de este dispositivo usan la pareja del tema de la app (un tema para claro y otro para oscuro). El mismo interruptor está en la apariencia del terminal. Mientras está activado no se puede elegir un tema aparte; desactívalo para volver a elegir. Los temas del hub y los demás dispositivos no cambian. Guardar un tema nuevo con él activado lo desactiva.
+
+## Cambiar los atajos de teclado
+
+`Ajustes › Atajos de teclado` muestra los comandos de la consola por grupos. Busca por nombre o por tecla (por ejemplo `cmd+k`). Las apps del móvil no tienen esta página. Las teclas cambiadas se guardan solo en este dispositivo, y las ayudas emergentes muestran las nuevas. `Settings…` del menú de la app de Mac también sigue tu tecla.
+
+![Atajos de teclado: cada comando por grupo, con dónde se escucha, sus teclas y el botón para cambiarlas.](/captures/guide/shortcuts.webp)
+
+1. Pulsa `Cambiar` en una fila (`Asignar` si el comando no tiene tecla) y pulsa la combinación; se guarda al momento. Esc cancela y Backspace borra la tecla.
+2. En los comandos con los números de pestaña (1–9) o las flechas, una combinación vale para todos.
+3. `Deshacer` o `Restablecer` devuelven una fila; `Restablecer todo` (pregunta una vez) las devuelve todas.
+
+Los choques se resuelven ahí mismo.
+
+- **Una tecla que usa otro comando.** Elige `Pasar a este comando` o `Cancelar`. Si se escuchan en sitios distintos y no chocan, solo se avisa.
+- **Una tecla que usan los programas de la terminal.** Se avisa de que el shell o el agente dejará de recibirla, con `Cancelar` preseleccionado. `Asignar igualmente` la mantiene.
+- **Una tecla que el sistema toma antes**, o **una que se pulsa al escribir**, no se puede asignar. Para esta última, mantén Ctrl, Alt o ⌘.
+- **Una tecla del menú de la app de Mac** no se puede mover.
+
+Arriba se cuentan las teclas que se solapan y las que tapan teclas de la terminal; `Mostrar solo estas` deja solo esas filas. Para enviar una vez una tecla tapada a la terminal, asigna una tecla a `Enviar la siguiente tecla al terminal`, púlsala en la terminal y luego la tecla que quieras enviar. Al principio no tiene tecla.
+
+**Tres teclas cambiadas en Windows y Linux.**
+
+- Dentro de una terminal, Ctrl+3 a Ctrl+8 van al programa de la terminal. Ctrl+1, 2 y 9, y Ctrl+1 a 9 fuera de una terminal, siguen trayendo una pestaña al frente.
+- Una ventana de terminal aparte se cierra con Ctrl+F4.
+- Ctrl+Shift+W en esa ventana aparte termina la terminal, como en la ventana de trabajo.
 
 ## Pulsar rutas y URL
 

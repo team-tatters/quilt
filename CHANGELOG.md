@@ -4,6 +4,78 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 
 The day beside a version is the day that release was published, in Korea time. The entries before 1.0.0-beta.18 were written on 2026-12-28, from the changes merged for each release; they say what each release held when it went out.
 
+## 1.0.0-beta.35 — 2027-01-02
+
+### What is new
+
+- Projects and milestones from the screen: the project list has New project, New milestone, Edit project and a status menu, and a milestone's screen has Edit milestone. A change of a project's status can be undone, and marking one completed tells you how much work is left. It is the same on a phone. On a hub that is not yours the buttons are not shown.
+- Projects from inside a board: a line at the top of the board shows its projects, and you can add the board to one, take it out or make a new one there. The milestone filter and a card's milestone choice can make a new milestone too; made from a card, it takes the card in at once.
+- A file beside its terminal: open it with Open beside or Open below, or drag it from the tree to the right or bottom edge of the terminal. Each tab holds one file pane. When there is not enough room, the file opens below or in a tab.
+- Files to a terminal on another computer: drag them from Files, from a file's pane or from Finder, or paste them. Quilt asks once before anything is sent, shows how far it is, and lets you stop, copy the rest or give up. The path goes into the input line once everything has arrived. One file's path is put in by the other computer, which may ask its person first. Several files' paths are put in together only on a computer of your own connected with full trust; elsewhere several files are only copied. Folders cannot be sent, and the files have to be on this computer.
+- Go to Declaration and Find Usages in the file viewer: hold ⌘ (Ctrl on Windows and Linux) and press a name, or use the right-click or long-press menu. It works for files on this computer and on a node, and the back arrow returns you to the line you were reading. When not everything could be searched, the list says so.
+- Guidance for one terminal, drafted for you: under a terminal's own Cover guidance, say what you want in a line and press Draft guidance. The helper model works from that terminal's records and offers sentences with what each is based on. Only the sentences you tick go in, and nothing is saved until you save it.
+- Keyboard shortcuts tell you about clashes: when you pick a key that a program in the terminal uses, the page says what you would lose and asks. A count at the top shows the shortcuts that clash or hide a terminal's key. A new command, Send the next key to the terminal, passes one key straight through; it has no key until you set one.
+- A node says why its agent is not starting: while the hub's files are not in place on it, the node's screen shows one line with the reason.
+- Release notes and change records are now written in Korean as well, and what to do after updating is shown in Korean where the app is in Korean.
+
+### What changed
+
+- What you take back is saved before you are told it is done. Refusing or answering a request, turning Cover off or changing it, ending a work scope, stopping a flow, disconnecting a device or a hub, revoking a link, narrowing what a device may do and changing approval rules now answer only after the change is on disk, so a hub that stops right after does not bring the old state back. An agent hears your yes or no after that too. On Windows, a power cut at that very moment may still undo a change to devices or settings.
+- When such a change could not be saved, the screen says so: a refused request stays in the Inbox marked not saved, a disconnected device keeps the same mark in the list, and Cover's switch does not show a plain off. Press the same button again to save it.
+- A pairing code is used up even when its use could not be saved. The device is not paired then, and you make a new code.
+- A published flow asks you again when the address of a node it uses has changed since you approved it, including the model server of a step that asks a model. The flow is marked address changed and does not run until you approve it. Cover leaves this to you, also when the flow is published again under another name. For flows approved before this update, the address the hub first sees counts as the approved one.
+- Agents start on a node only once the hub's files, the approval rules among them, are fully in place there, also on SSH nodes and virtual machines, and the hub keeps trying until they are. A command that starts an agent waits as well, and if the files do not arrive in time nothing is run and you are told why. A shell you open on a node yourself does not wait.
+- Cover leaves more to you: commands that stop or restart the hub; writing to, moving or removing the settings folder of an agent, also when you keep it in another place; and questions and approvals in a run that was called by another person's flow or holds its results.
+- Flows received from your own other computer before this update count as another person's until you receive them again, because nothing in them says whose they are.
+- A flow placed from the offer of one of your own machines is now marked so in its file (`mine: true`). If you go back to 1.0.0-beta.34 or earlier, that hub passes over such a flow file and says why in the flow list; take the line out of the file and it is read again.
+- Fewer phone notifications. Mail between agents that is put in a terminal's mailbox is no longer announced as a finished turn. Of what is written on one board in a row, the first notification comes at once and the ones within two minutes after it come as one. Approvals, decisions, questions and turns that did finish or fail come at once as before. A connected hub's board is folded too once that hub runs this release.
+- A `$NAME` written in a remote node's work folder is now kept as written. Before, it became the value from the hub's environment, not the node's. `~/` still becomes the home.
+- Settings says when the Codex hooks wait for your trust in Codex, and when they need installing again.
+- Ctrl+C, Ctrl+D and Ctrl+Z can now be given to a command after you confirm. Keys of the macOS app menu, such as ⌘X and ⌘Z, cannot be moved to another command.
+- On a phone, a mock opens at phone width, so its text can be read without zooming. The wider sizes can still be chosen.
+- On a phone, the two buttons of a question share the width, Files covers the whole screen, and the menu of a file has icons.
+- A node's view of changes says when submodules, or files that go through a git filter, may be missing from it.
+- When Cover's past decisions are judged again, requests that were not recorded in full are counted apart. Notes and answers kept in the approval record have passwords and keys hidden.
+- A flow's command line is refused where a value from an earlier step would be read as code, when you publish it, try it, and just before the step runs — so a flow published before this update can stop at such a step and say which place to rewrite. Lines now refused include a value in the program's or script's name (`{{input.repo}}/run.sh`, `python3 {{out.dir}}/x.py`), in text that `sh -c`, `eval`, `ssh`, `awk`, `sed`, `sqlite3`, `osascript -e`, `watch` or `tmux send-keys` reads as code, inside backticks, a here-document or `$(( ))`, and in a pipe into a shell. Give the value as an argument instead: `sh -c 'echo "$1"' sh {{out.text}}`. See what to do after updating.
+- A value written inside quotes on a flow's command line now arrives as it is: `"{{out.text}}"` no longer puts single quotes around the value, so a later step that stripped them needs changing. One value can be 128 KB on this computer, 64 KB on a node or in a container and 31 KB on Windows; a larger one is not cut, and the step fails saying why.
+- Korean wording: one thing has one word in more places, such as 내 차례, 보드, 작업, 여는 방식 and 연결 시험.
+
+### What was fixed
+
+- Security: an approval that waits, or is not used yet, is withdrawn when the node's address changes, so the command does not run on another computer.
+- Security: when Codex had moved to another folder and then named a patch's file alone, Cover read the file as one in the project and approved it. It now reads the folder Codex is in, so a patch to `config` made in `.ssh` is left to you. A patch a shell command applies (`patch`, `git apply`, `git am`) is read as the files it changes, a link inside the project is followed to where it leads, and a `cd` that may or may not have moved is read from both folders. A new Codex hook tells the hub the folder of each patch; see what to do after updating.
+- Security: the git commands the hub and the status line run in your folders and on nodes are hardened further.
+- Security: more shapes of passwords and keys are hidden, also in what a terminal asks you, and a password written in a model server's address no longer shows in a flow's error.
+- Security: a value from an earlier step written inside double quotes on a flow's command line (`echo "{{out.text}}"`) could be run as a command; it cannot now. Values reach the shell as variables and are never read as part of the line, on this computer, nodes, ssh and containers alike. What cannot be refused is in the manual: a program that reads its own argument as code (`make NAME={{out.text}}`, a script that uses `eval`), `docker run image {{out.text}}`, and an ssh node whose login shell is csh or tcsh, where the text after a line break in a value runs as a command.
+- Security: a file sent by another computer whose name held certain quote characters could have part of its name read as a command in a PowerShell terminal; it cannot now. A remote node's user name and a model provider's key value could be read as commands by the node's shell; they cannot now. On Windows a value put into a flow's command step, and a pack's repository folder name, had the same fault and are fixed with them.
+- The iPhone app and the Mac app open mocks from another computer on your Tailscale network, which were blank before; the Mac app opens its artifacts too. When a mock's address does not answer, you see why, with buttons to open it in the browser or try again.
+- When the hub you reach through another one is turned off, the phone no longer piles up the same hub in its list or jumps between screens. The message says which of the two does not answer, and a button brings the one that does to the front. On an iPhone this needs the new release of the iPhone app too.
+- In a file, Escape pressed right as the list of a name's declaration and usages opened did not close it; it does now. On a phone, a back right after a write box or a menu closed is no longer lost.
+- A handoff that was cancelled no longer goes on being typed into the terminal, and the cancel answers once the typing has stopped.
+- An order that could not be read no longer vanishes from its board without a word: open the board's line "N files could not be read" to see which file and why. After updating, this number may grow as hidden ones come to light.
+- Reading the Inbox again no longer gets slower the more you have removed from it.
+- The list of a job's events and its queue no longer changes under a screen or an agent that has just read it.
+- A node that reconnects right away no longer stays marked as stopped, and its published ports work again.
+- One node that does not answer no longer holds up other nodes or saving settings, and large files over a slow SSH connection are no longer cut off.
+- When an agent ends in the middle of a turn, that turn is recorded as failed and the ones behind it wait, instead of being lost or handed to an agent that is gone. A Codex conversation is kept when its node's connection changes while it starts.
+- A turn waiting for a node starts as soon as the hub's files are in place, not up to a minute later.
+- A line you stopped is no longer typed into a node's shell afterwards.
+- A flow step that runs out of time while waiting for your approval says that this is what it was waiting for.
+- Documents: the table and the Proposals tab keep updating when the hub answers slowly, and indexing no longer holds up other reading.
+- Terminal appearance: the field to type a font name is back beside the list of fonts.
+- In a narrow split, the ⋯ and close buttons of a terminal no longer slip out of its header, and Tab past the end of a menu closes it.
+- Files: moving a file to a tab keeps the tree beside it, and the drag hint and the message after a drop are no longer covered.
+- Settings: changing the key that opens Settings changes it in the Mac app's menu too, and long theme names are no longer cut off on a phone.
+- Leaving the template manager stops what it was reading or updating.
+- Board: when the hub could not keep its record of an undo, it now tells you.
+- Saving a document that git sees as unchanged no longer fails.
+
+### After updating
+
+- If you want Cover to go on deciding for flows you received from another computer of your own before this update, receive them again from that computer and publish them; until then Cover leaves their questions and approvals to you. (optional)
+- If you use Cover with Codex terminals, install the Codex hooks again in Settings and then trust the new hook in Codex: until both are done, a Codex patch that names its files by a relative path waits for you even while Cover is on. (optional)
+- If you use flows whose command steps take a value from an earlier step, open each one and run its test once: a place where the value could be read as a command is now refused, and the flow says which place to rewrite and how. (optional)
+
 ## 1.0.0-beta.34 — 2026-12-31
 
 ### What is new

@@ -94,13 +94,13 @@ Pour que des tableaux apparaissent, le hub doit avoir un dossier de documents (u
 
 L'écran `Boards` montre chaque tableau ouvert sur une ligne. Les colonnes sont `Board` (le titre), `Lead · now` (le terminal qui le mène et ce qu'il fait maintenant), `Next` (la suite, en une ligne), `Decide`, `Blocked` et `Progress`. Les tableaux qu'aucun terminal ne mène (`no lead`) ou dont le terminal n'est pas connecté (`not connected`) viennent en premier, car rien n'y avance tant que vous n'en choisissez pas un. Une ligne ouvre son tableau ; les tableaux fermés sont dans le repli du bas, et `Start a new goal` est au pied. Sur un écran étroit, chaque tableau est une carte à part.
 
-**Le nombre de bloquées ne compte que les vrais blocages.** Le nombre de bloquées du panneau Boards et de la liste, et `Blocked` en haut du tableau, comptent les cartes qu'une personne ou quelque chose d'extérieur doit libérer. Une carte qui attend seulement que les précédentes finissent n'est pas bloquée mais attend son tour ; elle est comptée à part dans `In turn`, en haut du tableau.
+**Le nombre de bloquées ne compte que les vrais blocages.** Le nombre de bloquées du panneau Boards et de la liste compte les cartes qu'une personne ou quelque chose d'extérieur doit libérer. Une carte qui attend seulement que les précédentes finissent n'est pas bloquée mais attend son tour ; elle n'y est pas comptée.
 
 ### L'écran du tableau
 
-La première ligne du haut porte le titre et les nombres, `New card` et `Close the board`. Les nombres sont `Decide` (cartes qui attendent votre décision), `Blocked` (cartes qu'une personne ou quelque chose d'extérieur doit libérer), `In turn` (cartes qui attendent leur tour derrière d'autres), `From handoffs` (blocages lus dans les passations, seulement s'il y en a) et `Tasks` (terminées / toutes). `Problem`, `Scope` et `Done when` de l'objectif se déplient avec ▸. La deuxième ligne est le terminal qui mène le tableau (`Lead` ; voir « Le terminal qui mène un tableau » plus bas).
+La première ligne du haut porte le titre, ce qui est terminé et le menu `⋯` (`New card`, `Edit the goal`, le terminal qui mène, `Close the board`).
 
-L'écran a deux onglets, `Flow` et `Board`. Un tableau s'ouvre sur `Flow`, puis sur l'onglet que vous avez utilisé en dernier sur lui. Les onglets Report, Map, Plan et l'ancien Flow n'existent plus : ce qu'ils montraient se trouve maintenant dans les deux onglets et dans la fenêtre de partage, et un tableau resté sur l'un d'eux s'ouvre sur `Flow`.
+L'écran a les onglets `Your turn`, `Flow`, `Board`, `Mocks` et `History` (le téléphone a les trois premiers). Un tableau s'ouvre sur `Your turn`, puis sur l'onglet que vous avez utilisé en dernier sur lui. `Board` est l'endroit où l'on range les cartes.
 
 ### L'onglet Flow
 
@@ -114,7 +114,7 @@ L'écran a deux onglets, `Flow` et `Board`. Un tableau s'ouvre sur `Flow`, puis 
 
 **Choisissez une carte** et seules les cartes avant et après elle restent nettes ; les autres pâlissent. Sous le parcours apparaissent les mots de la carte : `Why`, `Ce qui change`, `Ce qui est livré`, `Nécessite` (les cartes qu'elle attend, les libérées marquées, et d'où elle vient) et `Liés`, et `Open card` ouvre son tiroir. Au clavier, ← et → vont à la carte qu'elle attend et à la carte qu'elle bloque, et ↑ et ↓ à la carte précédente et à la suivante. Une carte sans mots simples montre `Pas encore de description` à côté de son titre d'origine ; rien n'est inventé pour elle.
 
-Les **maquettes** viennent sous le parcours quand le tableau en a (voir « Maquettes et épingles » plus bas). **Orders not tied to the goal** liste les commandes qui n'appartiennent à aucun groupe, chacune avec son nom et une ligne. Une commande en brouillon ou qui peut démarrer maintenant a `Split` ; une commande que le tableau nomme et qui n'a pas encore de fichier dit `Pas encore écrit` ; les autres disent combien de leurs tâches sont terminées.
+Les **maquettes** viennent sous le parcours quand le tableau en a (voir « Maquettes et épingles » plus bas). **Orders not tied to the goal** liste les commandes qui n'appartiennent à aucun groupe, chacune avec son nom et une ligne. Une commande en brouillon ou qui peut démarrer maintenant a `Répartir le travail` ; une commande que le tableau nomme et qui n'a pas encore de fichier dit `Pas encore écrit` ; les autres disent combien de leurs tâches sont terminées.
 
 **Historique** montre, jour par jour, les cartes terminées et les décisions que vous avez prises, quatre jours au début et davantage avec `More`. Les `n notes` d'un jour ouvrent les lignes du journal de flux de ce jour. Tout en bas, `Toutes les notes par jour` déplie tout le journal de flux avec ses filtres : ce qui vient d'une conversation, la recherche, les terminaux et les exécutants, le dépôt, les décisions, les commandes, la KB et les artefacts. Une ligne devenue carte ouvre cette carte ; `To a card` sur une ligne qui ne l'est pas devenue ouvre une nouvelle carte avec les mots de la ligne déjà remplis.
 
@@ -124,29 +124,45 @@ Sur un téléphone, À vous vient en premier (trois cartes, puis `+n`), et desso
 
 ### L'onglet Board
 
-L'onglet Board est l'endroit où vous triez les cartes. Sur cet onglet, l'en-tête a aussi les puces des trois listes, `Attendent votre décision n`, `Attendent Publish n` et `En cours n` : chacune ouvre sa liste sous l'en-tête (les décisions avec l'option recommandée, les commandes en brouillon qui attendent Publish avec leur nombre de tâches, et les cartes en cours avec qui y travaille, où, depuis quand et leur dernière ligne), et la referme. Une liste montre trois lignes puis `Tout voir`.
+L'onglet Board est l'endroit où l'on range les cartes. Sa barre porte, depuis la gauche, le choix des cartes à voir, un champ de recherche, `View`, `?` et `New card`. `Dans l’objectif` correspond aux cartes de l'objectif, `Ordres sans lien avec l’objectif` aux commandes ouvertes sans lien avec lui (vous pouvez y utiliser `Répartir le travail`) et `Terminées hors d’un ordre` aux cartes terminées sans entrer dans une commande. Un ensemble sans carte n'est pas proposé. La recherche parcourt tous les ensembles par titre ou numéro de carte et, si le résultat n'est que dans un autre ensemble, propose d'y aller.
 
-Dessous, cinq colonnes.
+En dessous se trouvent cinq colonnes.
 
 | Colonne | Ce qu'elle contient |
 |---|---|
-| `Research` | Les cartes encore à l'étude, et les cartes de maquette |
+| `Research` | Les cartes encore à l'étude et les cartes de maquette |
 | `Waiting on you` | Les cartes de décision qui attendent votre décision |
-| `Decided` | Les décisions qui ont une réponse, et les commandes pas encore commencées |
-| `Running · checking` | Les tâches en cours ou en revue |
-| `Done` | Les commandes, tâches et cartes de correction terminées. Elle commence repliée en bande étroite ; appuyez dessus pour la déplier |
+| `Decided` | Les décisions qui ont une réponse et les commandes pas encore commencées |
+| `Running · checking` | Les tâches en cours ou en relecture |
+| `Done` | Les commandes, tâches et correctifs terminés. Elle commence repliée en une bande étroite ; appuyez pour l'ouvrir |
 
-Les fichiers gardent toujours leurs sept états ; seul l'écran les groupe en cinq. Une commande est une carte qui contient ses tâches : elle montre `tasks done/all` et une barre, et `Tasks` déplie une ligne par tâche. Chaque colonne montre cinq cartes puis `n de plus` ; une colonne dépliée se replie avec `Voir moins`. Quand la carte que vous choisissez est au-delà de la cinquième, sa colonne se déplie d'elle-même. Aucune colonne ne dépasse l'écran. Sur un téléphone, une colonne fait la largeur d'un écran : glissez sur le côté, ou appuyez sur l'un des cinq boutons du haut pour aller directement à une colonne.
+Les fichiers gardent leurs sept états ; seul l'écran les regroupe en cinq. Une colonne vide se réduit à une bande étroite. Une colonne montre cinq cartes, `n de plus` en montre davantage et `Voir moins` la raccourcit. Quand la carte choisie est au-delà de la cinquième, sa colonne se déplie d'elle-même.
 
-Les cartes de recherche et de maquette absorbées par une commande entrent dans cette carte comme éléments repliés. Les cartes terminées sans passer par une commande restent sous les colonnes, dans `Cards ended outside an order`, en quatre groupes : `decided` (vers un enregistrement de décision), `knowledge` (vers la KB ou un artefact), `folded` (abandonnée, avec la raison) et `passed on` (vers un autre tableau ou projet). Les cartes terminées ne sont pas supprimées non plus, pour ne pas refaire la même recherche. Dessous, le ruban `Flow` montre le journal de flux dans l'ordre du temps : les points bleus sont devenus des cartes, les verts ont été décidés.
+**Lire une carte.** Colonnes et cartes se distinguent par la nuance, sans traits. On lit d'abord le titre, puis l'état, puis le type et le numéro. Seule la carte qui attend votre réponse a un fond bleu, avec `En attente d’une réponse`. Une carte retenue a une bordure en pointillés de la couleur d'alerte et indique la raison sous son titre. Une carte qui attend des cartes précédentes nomme le titre de celle qu'elle attend. Il y a six raisons de blocage : `prior card`, `decision on hold`, `subscription limit`, `outside integration`, `a person's task` et `conflict review`. Une tâche avec des conditions de fin montre aussi combien sont vérifiées.
 
-**Le blocage est à part de la colonne.** La face d'une carte bloquée montre pourquoi, par une marque et une ligne, et il y a six raisons : `prior card` (carte préalable), `decision on hold` (décision en attente), `subscription limit` (limite de l'abonnement), `outside integration` (intégration externe), `a person's task` (tâche d'une personne) et `conflict review` (revue de conflit). Une carte qui attend d'autres cartes nomme la première par son titre, `après <titre>`, ou `après <titre> et n de plus` s'il y en a plusieurs : vous voyez ce qui doit finir sans chercher de numéro de carte. En dessous, la ligne **`se libère quand`** dit ce qui libère la carte, avec les mots qui l'ont écrit : la condition du blocage, ou le `unblocked_by` de la tâche de la commande (par exemple « quand task-01 est fusionnée »). Elle est marquée à part pour ne pas se lire comme la raison.
+**La carte d'une commande** contient ses tâches. Sous le nombre de tâches finies et une barre, elle montre jusqu'à deux tâches en cours ou retenues ; `Voir toutes les tâches` les déplie toutes et `Voir moins` les replie. Les lignes vers des tâches non affichées rejoignent la carte de la commande. Les cartes de recherche et de maquette absorbées par une commande se trouvent dedans, comme preuves. Celles terminées sans entrer dans une commande restent dans `Terminées hors d’un ordre`, en quatre groupes : `decided` (vers un registre de décision), `knowledge` (vers la base de connaissances ou un artefact), `folded` (abandonnée, avec la raison) et `passed on` (vers un autre tableau ou projet). Elles ne sont pas supprimées.
 
-Un tableau fermé s'ouvre de la même façon, et son haut dit quand et comment il a été fermé. Quand un autre hub écrit le tableau, son nom apparaît en haut, et une écriture depuis ici est refusée.
+Un tableau fermé s'ouvre de la même façon, et son haut dit quand et comment il a été fermé. Quand un autre hub écrit le tableau, son nom s'affiche en haut et une écriture depuis ici est refusée.
+
+### Choisir ce que montre une carte : View
+
+`View` règle ce que montre la face d'une carte. Un changement se voit aussitôt sur les cartes, fenêtre ouverte.
+
+![L'onglet Board avec la fenêtre du point d'interrogation ouverte : la carte en pointillés et les points, les six raisons de blocage et les cinq lignes de relation.](/captures/guide/board-marks.webp)
+
+- Choisir en une fois : `None` (titre et état seulement), `Recommended` (jusqu'aux cartes qu'elle retient ; valeur initiale) et `All` (les huit).
+- Les huit : nombre de cartes retenues, ce qui la libère, nombre de preuves, nombre de commentaires, qui poursuit après la réponse et si c'est lu, nombre de cartes absorbées, étiquettes des tâches d'un ordre et numéro de son ordre.
+- Sous le trait : marque du type, numéro et puce de la raison du blocage, et le nom du jalon quand le tableau en a. Les trois ensembles ci-dessus les laissent allumés.
+
+Si le choix diffère de la valeur initiale, le bouton `View` porte un petit point. Il est gardé pour chaque tableau sur cet appareil. Ce que vous éteignez reste lisible dans le tiroir de la carte. Appuyez sur `?` pour le sens des repères ; un nouvel appui, Échap ou un appui à l'extérieur le ferme.
+
+### L'onglet Board sur le téléphone
+
+Sur le téléphone, les listes `Attendent votre décision`, `Attendent Publish` et `En cours` sont en haut, en lignes repliables. Au-dessous, `View` et `?` ouvrent des panneaux depuis le bas de l'écran, fermés en les tirant vers le bas, en appuyant à l'extérieur ou en revenant en arrière. Les boutons de colonne forment une rangée qu'on fait glisser ; en appuyer un mène à la colonne. Une colonne occupe la largeur de l'écran, et une colonne vide écrit son nom à l'horizontale. Sous les colonnes se trouvent `Cards ended outside an order` et le ruban `Flux` du journal.
 
 ### La fenêtre de partage : lancer une commande
 
-La fenêtre de partage montre les tâches qui restent d'une commande avant que vous la lanciez. Ouvrez-la avec `Split` sur une commande sous Orders not tied to the goal, avec une commande qui attend son lancement dans À vous, ou avec `Publish` dans la liste Attendent Publish. Il n'y a plus de tableau de plan permanent.
+La fenêtre de partage montre les tâches qui restent d'une commande avant que vous la lanciez. Ouvrez-la avec `Répartir le travail` sur une commande sous Orders not tied to the goal, avec une commande qui attend son lancement dans À vous, ou avec `Publish` dans la liste Attendent Publish. Il n'y a plus de tableau de plan permanent.
 
 - **À gauche** se trouvent les vagues, de gauche à droite : ce qui passe en premier, et ce qui peut aller côte à côte. Chaque tâche dit ce qu'elle fait, qui la fait (`Exécutant n`, ou ◆ `Vous` pour une tâche à vous) et les jours qu'elle peut prendre. Une tâche qui attend une autre commande le dit et n'est mise dans aucune vague. Les tâches terminées ne sont pas comptées.
 - **À droite** se trouvent l'estimation de toutes les tâches et sur quoi elle repose (les tâches terminées de la même couche ; avec moins de trois, toutes les tâches terminées, et elle dit alors que la fourchette est large), combien tournent en même temps et combien d'arbres de travail cela demande, et les comptes à qui les confier, avec l'usage sur 5 heures de chacun. Vous choisissez le compte ; le premier choix est une suggestion, le moins utilisé. Les arbres de travail ne sont créés qu'après votre appui sur `Start`, et seul ce qui a passé ses tests est fusionné.
@@ -229,7 +245,7 @@ La source d'un tableau, ce sont des fichiers du vault ; le hub les lit et les in
 - **Les enregistrements de décision** : les notes de décision que nomment le tableau et ses cartes deviennent des cartes décidées. Une décision remplacée reste comme `superseded` et est reliée à la nouvelle.
 - **Les passations** : dans la dernière passation du projet, le blocker de chaque élément en cours devient un blocage. Si l'élément nomme une carte ou une tâche de commande, le blocage va sur cette carte ; sinon c'est un blocage de tout le tableau (`From handoffs`). Quand l'élément quitte la passation, le blocage part avec lui.
 
-L'état d'une carte lue n'existe que dans son fichier d'origine. Même si le vault a un fichier de carte pour la même carte, l'état suit la commande ou l'enregistrement de décision, et le fichier de carte n'ajoute que des éléments et des commentaires. Vous pouvez modifier les fichiers du vault directement dans un éditeur ; le hub les suit à la lecture suivante. Si un fichier ou une ligne ne peut pas être lu, le tableau s'ouvre avec le reste et affiche `n fichiers illisibles`. Un tableau, une commande ou une carte écrits avant les groupes et les mots simples s'ouvrent tels quels, avec ces parties vides. Les fichiers sous `kb.never` du nœud KB ne sont montrés sur aucun écran ni à aucun agent.
+L'état d'une carte lue n'existe que dans son fichier d'origine. Même si le vault a un fichier de carte pour la même carte, l'état suit la commande ou l'enregistrement de décision, et le fichier de carte n'ajoute que des éléments et des commentaires. Vous pouvez modifier les fichiers du vault directement dans un éditeur ; le hub les suit à la lecture suivante. Si un fichier ou une ligne ne peut pas être lu, le tableau s'ouvre avec le reste et affiche `n fichiers illisibles`. Ouvrez cette ligne pour voir chaque fichier et la raison. Une commande illisible y figure aussi, sur le tableau que nomme sa ligne `board`. Un tableau, une commande ou une carte écrits avant les groupes et les mots simples s'ouvrent tels quels, avec ces parties vides. Les fichiers sous `kb.never` du nœud KB ne sont montrés sur aucun écran ni à aucun agent.
 
 ### Comment les agents lisent et écrivent un tableau
 

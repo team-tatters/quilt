@@ -49,7 +49,58 @@ Un onglet en needs you ou new output passe à la couleur d'accent, et revient à
 
 ## L'apparence du terminal
 
-Le thème, la police, la taille de police (8 à 32) et les marges (0 à 40) se choisissent dans `<hub> settings › Terminal look` (partie General). Ces réglages restent sur le hub : le Mac et le téléphone rattachés à ce hub voient donc la même apparence. Il y a six thèmes de base (Quilt, Catppuccin Frappe · Mocha · Latte, TokyoNight, GitHub Light Default), et vous pouvez ajouter votre propre thème en collant un texte au format de thème Ghostty dans add a theme. Une police ne s'affiche que si elle est installée sur l'appareil. La taille de texte choisie ici est la valeur par défaut que voient tous les appareils de ce hub ; pour qu'elle diffère sur un seul appareil, choisissez text size dans `This device › Copy and paste` sur cet appareil (vide, elle suit cette taille). La copie, le collage et les liens sont propres à chaque appareil : la dernière ligne de Terminal look y mène donc, et la dernière ligne de Terminal links ramène à Terminal look.
+La police, la taille de texte (8 à 32), la marge, le curseur et le thème se choisissent dans `Réglages › Terminal › Apparence du terminal`. L'aperçu du haut est dessiné comme un terminal ouvert et reste visible quand vous faites défiler. Tant que vous pointez un choix, comme une police ou une forme de curseur, l'aperçu le montre d'abord ; une fois choisi, les terminaux ouverts le prennent aussi. Les choix sont gardés sur le hub : le Mac et le téléphone rattachés à ce hub voient la même apparence.
+
+- **Police.** Chaque ligne est un exemple dans cette police. Une police ne s'affiche que si elle est installée sur l'appareil ; sinon c'est signalé et la police par défaut est utilisée.
+- **Taille et marge.** La taille se change avec `−` et `+` ; la marge est Aucune, Normale ou Large. Pour une autre taille sur un seul appareil, choisissez `Taille du texte sur cet appareil` (vide, elle suit celle du hub).
+- **Curseur.** La forme est Bloc, Barre ou Soulignement, et le clignotement peut être coupé. Un programme du terminal peut changer le curseur.
+
+### Thèmes
+
+![Apparence du terminal : l’aperçu en haut, puis le mode de choix et les cartes de thèmes.](/captures/guide/terminal-look.webp)
+
+Les thèmes sont des cartes montrant leurs couleurs. Six sont fournis (Quilt, Catppuccin Frappe · Mocha · Latte, TokyoNight, GitHub Light Default). Réglez `Mode de choix` sur `Selon clair ou sombre` pour choisir un thème en clair et un en sombre ; les terminaux suivent alors le jeu de couleurs (`Réglages › Apparence`) et, en Système, l'appareil. `Un seul thème` emploie le même dans les deux cas.
+
+`Rendre le texte pâle plus lisible` dessine les couleurs pâles du thème actuel pour qu'elles ressortent sur le fond. La ligne dit combien de couleurs changent.
+
+### Vos propres thèmes
+
+`Nouveau thème` ouvre un éditeur qui part des couleurs du thème utilisé ; `Copier et modifier` sur une carte fournie ouvre le même éditeur. Changez le nom, les six couleurs du terminal (fond, texte, curseur, texte sous le curseur, sélection, texte sélectionné) et les seize couleurs ANSI, avec un sélecteur ou en `#rrggbb`, et vérifiez-les dans l'aperçu de l'éditeur. Les couleurs difficiles à lire sont signalées, et vous pouvez enregistrer. Les terminaux ouverts ne changent pas avant `Enregistrer et appliquer`, et fermer avec des changements demande confirmation.
+
+La carte d'un thème que vous avez créé porte `Modifier` et un menu `…` (renommer, dupliquer, supprimer). Supprimer ne le retire que de la liste, le fichier reste sur le hub et, s'il est utilisé, on vous dit auquel vous revenez. Si vous avez un texte au format de thème Ghostty, collez-le sous `Coller un thème · le saisir` et appuyez sur `Ajouter le thème`. On y saisit aussi un nom de police absent de la liste et la marge en pixels.
+
+La copie, le collage et les liens sont propres à chaque appareil : la dernière ligne de l'apparence du terminal y mène, et la dernière ligne de la section des liens y ramène.
+
+## Les couleurs de l'application : thème de l'app
+
+Dans `Réglages › Apparence`, sous `Thème de l’app`, choisissez Par défaut, Lin, Vin ou Surbrillance. Il change les couleurs du fond, d'accent et des lignes ; clair et sombre suivent le `Jeu de couleurs` (Système, Clair, Sombre). Le choix est gardé sur cet appareil seulement.
+
+Avec `Accorder les terminaux au thème de l’app`, les terminaux de cet appareil utilisent la paire du thème de l'app (un thème en clair, un en sombre). Le même interrupteur figure dans l'apparence du terminal. Tant qu'il est activé, on ne choisit pas de thème à part ; désactivez-le pour choisir de nouveau. Les thèmes du hub et les autres appareils ne changent pas. Enregistrer un nouveau thème quand il est activé le désactive.
+
+## Changer les raccourcis clavier
+
+`Réglages › Raccourcis clavier` liste les commandes de la console par groupe. Cherchez par nom ou par touche (par exemple `cmd+k`). Les applications du téléphone n'ont pas cette page. Les touches changées sont gardées sur cet appareil seulement, et les info-bulles montrent les nouvelles. `Settings…` du menu de l'application Mac suit aussi votre touche.
+
+![Raccourcis clavier : chaque commande par groupe, avec l’endroit où elle est écoutée, ses touches et le bouton pour les changer.](/captures/guide/shortcuts.webp)
+
+1. Appuyez sur `Modifier` sur une ligne (`Définir` pour une commande sans touche), puis sur la combinaison ; elle est enregistrée aussitôt. Échap arrête, Retour arrière efface la touche.
+2. Pour les commandes sur les numéros d'onglet (1–9) ou les flèches, une combinaison vaut pour toutes.
+3. `Annuler` ou `Réinitialiser` rétablit une ligne ; `Tout réinitialiser` (demande une fois) les rétablit toutes.
+
+Un conflit se règle sur place.
+
+- **Une touche d'une autre commande.** Choisissez `Déplacer vers cette commande` ou `Arrêter`. Si les deux sont écoutées à des endroits différents, on vous le signale seulement.
+- **Une touche utilisée par les programmes du terminal.** On vous prévient que le shell ou l'agent ne la recevra plus, `Arrêter` étant présélectionné. `Définir quand même` la garde.
+- **Une touche que le système prend d'abord**, ou **qu'on presse en tapant**, ne peut pas être définie. Pour la seconde, maintenez Ctrl, Alt ou ⌘.
+- **Une touche du menu de l'application Mac** ne se déplace pas.
+
+Le haut de la page compte les touches qui se chevauchent et celles qui masquent des touches du terminal ; `Afficher seulement ceux-ci` n'affiche que ces lignes. Pour envoyer une fois une touche masquée au terminal, donnez une touche à `Envoyer la prochaine touche au terminal`, appuyez-la dans le terminal puis appuyez sur la touche à envoyer. Elle n'a pas de touche au départ.
+
+**Trois touches changées sous Windows et Linux.**
+
+- Dans un terminal, Ctrl+3 à Ctrl+8 vont au programme du terminal. Ctrl+1, 2 et 9, et Ctrl+1 à 9 hors d'un terminal, amènent toujours un onglet au premier plan.
+- Une fenêtre de terminal séparée se ferme avec Ctrl+F4.
+- Ctrl+Shift+W dans cette fenêtre séparée termine le terminal, comme dans la fenêtre de travail.
 
 ## Cliquer sur les chemins et les URL
 

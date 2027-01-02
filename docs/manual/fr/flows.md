@@ -94,6 +94,16 @@ Ce que vous choisissez dans l'inspecteur :
 
 Les deux limites se trouvent dans `<hub> settings › Flows` : celle d'une étape (16 si vide) et celle de tout le hub (32 si vide). Les exécutions au-delà attendent une place, et leur étape le signale. Dans le terminal, `hubctl flow runs` affiche la même ligne et `hubctl flow children <run> [--failed]` le tableau des enfants.
 
+## Valeurs des étapes précédentes dans une commande
+
+`{{out.text}}` dans la ligne d'une commande insère une valeur de l'étape précédente. La valeur entre comme du texte : avec ou sans guillemets, elle arrive telle quelle au programme, et une commande qu'elle contient ne s'exécute pas.
+
+Là où une valeur ne pourrait être lue que comme une commande, la publication et l'exécution de test sont refusées, avec l'étape, l'endroit et la façon de l'écrire. Ce sont les accents graves, les here-documents, `${ }` et les calculs, le nom du programme exécuté, le texte que `eval`, `sh -c`, `awk`, `sed`, `sqlite3` ou `ssh` lisent comme du code, et un pipe vers un shell ou vers un programme écrit seulement par une variable. Passez la valeur en argument : `sh -c 'echo "$1"' sh {{out.text}}`.
+
+Certaines lignes ne sont pas refusées alors que leur programme peut exécuter la valeur : un programme qui lit ses propres arguments comme du code (`make NAME={{out.text}}`, un script qui utilise `eval`, `sh -c 'eval "$1"' sh {{out.text}}`) et une image dont la valeur nomme le programme (`docker run image {{out.text}}`). N'y mettez pas de texte venu de l'extérieur. Sur un nœud joint par ssh dont le shell de connexion est csh ou tcsh, ce qui suit un saut de ligne dans une valeur s'exécute comme une commande, quelle que soit la ligne : changez le shell de ce compte, ou n'y envoyez pas de valeur avec un saut de ligne.
+
+Une valeur peut faire jusqu'à 128 Ko sur cet ordinateur, 64 Ko dans un nœud ou un conteneur et 31 Ko sous Windows. Au-delà, elle n'est pas coupée : l'étape échoue et dit pourquoi. Lisez les grandes valeurs sur stdin. Une valeur qui commence par `-` peut être lue comme une option ; mettez `--` devant si le programme l'accepte.
+
 ## Où une étape s'exécute
 
 L'inspecteur d'une étape de commande et d'une étape pipe a deux champs pour choisir où l'étape s'exécute.
