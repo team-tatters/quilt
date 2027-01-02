@@ -18,7 +18,7 @@ Si vous débutez, commencez par [Premiers pas](getting-started.md). Vous y suivr
 | [Premiers pas](getting-started.md) | vous installez Quilt pour la première fois et confiez un premier travail |
 | [Hubs et agent par défaut](appliques.md) | vous voulez comprendre les écrans de la console, trouver un réglage ou changer d'agent par défaut |
 | [Nœuds](pieces.md) | vous ajoutez un ordinateur (celui-ci ou un autre) et les dossiers, conteneurs et machines virtuelles qu'il contient |
-| [Terminaux](terminals.md) | vous ouvrez un terminal dans l'app, le laissez tourner une fois fermé, rattachez son agent au hub, et le faites passer dans une nouvelle conversation quand la sienne est pleine |
+| [Terminaux](terminals.md) | vous ouvrez un terminal dans l'app, le laissez tourner une fois son onglet fermé, rattachez son agent au hub, et le faites passer dans une nouvelle conversation quand la sienne est pleine |
 | [Inbox](inbox.md) | vous traitez approbations, questions, travail reçu, fichiers et propositions, ou consultez vos décisions passées |
 | [Règles d’approbation et approbations](gate-policy.md) | vous décidez ce qu'un agent peut faire sans demander et ce qui doit attendre une personne |
 | [Passations et liaison de hubs](handoffs.md) | vous envoyez du travail et des messages entre sessions, vers une autre de vos machines ou vers le hub d'un collègue |
@@ -27,22 +27,24 @@ Si vous débutez, commencez par [Premiers pas](getting-started.md). Vous y suivr
 | [Documents et recherche dans la KB](documents.md) | vous rassemblez et cherchez des documents, les interrogez, et examinez les propositions des sessions |
 | [Flux et partage de flux](flows.md) | vous faites d'un travail répétitif un graphe que vous exécutez, et le partagez avec des hubs reliés |
 | [HighFive et Jobs](highfive.md) | vous faites répondre quelqu'un à votre place pendant votre absence, ou lancez du travail selon un calendrier |
-| [Skills et plugins](skills.md) | vous consultez et modifiez les plugins · skills installés par les agents |
+| [Modèles locaux](local-models.md) | vous faites tourner des agents ou des brouillons sur votre propre serveur de modèles |
+| [Skills et plugins](skills.md) | vous consultez et modifiez les plugins et skills installés par les agents |
 | [Téléphone et appareils](phone.md) | vous rattachez au hub l'app du téléphone ou un autre PC qui n'a que l'app |
 | [Installer, mettre à jour, revenir en arrière](install.md) | vous installez selon le système d'exploitation, passez à une nouvelle version ou revenez à la précédente |
 | [Dépannage et questions fréquentes](troubleshooting.md) | le hub est injoignable ou quelque chose ne s'affiche pas |
-| [Glossaire](glossary.md) | vous cherchez le sens de mots comme hub, nœud ou pont |
+| [Glossaire](glossary.md) | vous cherchez le sens de mots comme hub, nœud ou pont de terminal |
+| [Politique de confidentialité (en anglais)](https://quilt.tatters.io/docs/privacy/) | vous voulez savoir ce qui est conservé sur votre machine et ce qui en sort |
 | [Conditions des éditeurs et avertissement](vendor-terms.md) | vous voulez savoir ce que Quilt respecte au regard des conditions de chaque éditeur, et ce dont il n'est pas responsable |
 
 ## Les noms d'écrans et la langue
 
-Les titres d'écrans, menus, boutons et états de Quilt sont en anglais, quelle que soit la langue, à une exception près : les réglages (leurs pages, sections et champs) et les étapes et boutons de l'assistant de configuration s'affichent dans la langue de l'écran. Les autres noms d'écrans, ce manuel les écrit tels qu'ils apparaissent dans l'app. Un emplacement des réglages s'écrit avec les titres anglais que portent les liens de la console ; ces noms anglais servent aussi à chercher dans les réglages. Par exemple, `<hub> settings › Node approval rules` désigne la section Node approval rules (dans la partie Safety) des réglages de ce hub, avec le nom du hub à la place de `<hub>` (la console affiche `alpha settings › Node approval rules`). Ceux de This device s'écrivent comme `This device › Notifications`. Les réglages du hub sont, dans l'app de bureau, les parties Hub de la fenêtre de réglages à part (⌘, ou Ctrl+,, ou Réglages au pied de la barre d’icônes) dans l'app de bureau, Réglages au pied de la barre d’icônes dans un navigateur, et `Settings ↗` sur l'écran du hub ou Réglages dans le menu ≡ sur le téléphone. Les phrases d'explication sont traduites en français.
+Les réglages (leurs pages, sections et champs), les étapes et boutons de l'assistant de configuration et beaucoup d'autres noms d'écrans s'affichent dans la langue de l'écran. Ce manuel écrit en français les noms des réglages ; la plupart des autres noms d'écrans, il les écrit tels qu'ils apparaissent sur un écran en anglais. Un emplacement des réglages s'écrit avec les vrais titres de sa page et de sa section, par exemple `Réglages › Approbations et sécurité › Règles d'approbation des nœuds`. Les réglages sont uniques : ceux du hub choisi en tête et ceux de cet appareil sont sur les mêmes pages. Dans l'app de bureau, ils forment une fenêtre de réglages à part. Ouvrez-la avec ⌘, ou Ctrl+,, ou avec Réglages au pied de la barre d’icônes. Dans un navigateur, appuyez sur Réglages au pied de la barre d’icônes. Sur le téléphone, utilisez `Settings ↗` sur l'écran du hub ou Réglages dans le menu ≡.
 
 ## Ce qui compose Quilt
 
-- **Hub.** Un service d'arrière-plan qui tourne à raison d'un par appareil. Il lance les sessions d'agent, garde une trace de ce qui se passe et se relie aux autres hubs. Dans le panneau de la console, la liste de chaque zone est groupée par hub.
+- **Hub.** Un service d'arrière-plan qui tourne sur chaque ordinateur, avec ses nœuds et son agent par défaut. Il lance les sessions d'agent, garde une trace de ce qui se passe et se relie aux autres hubs. Dans le panneau de la console, la liste de chaque zone est groupée par hub.
 - **Console.** L'app qui permet de voir et de piloter le hub. Les apps de bureau Mac et Linux, les apps iPhone et Android et le navigateur utilisent les mêmes écrans.
-- **Nœud.** Un lieu où un agent travaille à l'écart du reste. Ce peut être un dossier sur cette machine, un conteneur, une machine virtuelle, une autre machine ou un dossier de documents.
+- **Nœud.** Un ordinateur sur lequel le hub exécute des commandes ou qu'il surveille : cet ordinateur ou un autre. Les agents travaillent dans les dossiers, conteneurs et machines virtuelles qu'il contient.
 - **hubctl.** La commande qui fait la même chose depuis un terminal. Sur la machine du hub, `~/.quilt/bin/hubctl` atteint ce hub sans aucune configuration.
 
 Le sens des mots est rassemblé dans le [Glossaire](glossary.md).

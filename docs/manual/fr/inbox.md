@@ -14,7 +14,7 @@ Tout ce qui demande votre intervention arrive dans une seule **Inbox** : approba
 | Puce | Ce qu'on y voit |
 |---|---|
 | **For you** | Les approbations, les questions, les propositions sur les documents, les notifications, et les réponses aux questions que vous avez envoyées avec `Send…` aux sessions d'un autre hub. Le nombre à côté est le nombre d'éléments qui attendent votre décision |
-| **Agents** | Uniquement ce qui a circulé entre sessions. Les questions (`ask · waiting for an answer`), les réponses (`reply`), le travail confié et pas encore clos (`handoff · open`), et ce que vous avez envoyé depuis l'écran d'une autre session (`person · mention`, `person · direct`). Le travail ouvert, quand le hub sait jusqu'où il est allé, le dit à la place (voir plus bas) |
+| **Agents** | Uniquement ce qui a circulé entre sessions. Les questions (`ask · waiting for an answer`), les réponses (`reply`), le travail confié et pas encore clos (`handoff · open`), et ce que vous avez envoyé depuis l'écran d'une autre session (`person · mention`, `person · direct`). Le travail ouvert, quand le hub sait jusqu'où il est allé, le dit à la place de `open` (voir plus bas) |
 | **Decided** | Les approbations déjà décidées et ce qui s'est passé ensuite, les plus récentes d'abord |
 | **Removed** | Les lignes que vous avez retirées de l'Inbox. Elles ne sont pas supprimées : elles restent ici et peuvent être rétablies |
 
@@ -28,6 +28,7 @@ Le hub classe chaque ligne de l'Inbox dans l'une de deux catégories : ce qui vo
 - Ce que les sessions se sont transmis n'est pas compté. Le nombre de travaux ouverts figure à part dans `open handoffs` du Summary ; appuyez dessus pour ouvrir l'Inbox sur Agents.
 - Une ligne d'avis n'a ni `Approve` ni `Deny`. `Seen` la marque seulement comme lue et ne change aucun nombre.
 - Un avis de mise à jour où il reste quelque chose d'obligatoire (`must`) se place en haut de Notices, en gras, avec une pastille `must do`. Il n'est pas compté pour autant parmi ce qui attend.
+- Parmi les avis que vous avez vus, chaque hub liste les 500 plus récents. `Tout afficher`, sous la liste, fait venir les plus anciens, et `Réduire` les replie. Rien n'est supprimé.
 - Le Summary n'a qu'un seul bouton principal plein. Les avis sont une ligne discrète sous Needs you.
 - Sur le téléphone, une bande au-dessus des écrans autres que Home montre la prochaine chose à faire. Elle se cache tant que cet élément est ouvert.
 - Dans un terminal `hubctl inbox`, et pour un agent l'outil `hub_inbox_summary`, donnent le même nombre, avec les quelques éléments qui attendent depuis le plus longtemps et le nombre d'avis.
@@ -48,7 +49,7 @@ La pastille au bout d'une ligne dit ce qu'est cette ligne.
 | `handoff` | Une proposition de faire passer un terminal dont la conversation est pleine dans une nouvelle conversation ([Terminaux](terminals.md)) | `Hand off now`, `Not now`, `Later` |
 | `connect` | Un autre hub demande une liaison ([Passations et liaison de hubs](handoffs.md)) | Vérifier les quatre chiffres, puis `allow` ou `deny` |
 
-S'y ajoutent les propositions sur les documents, les approbations de publication de flux et les notifications du hub. Une fois décidée, la pastille devient le résultat (`received`, `applied`, `declined`, etc.). Une répartition du travail soumise par un terminal ne s'ouvre pas par une ligne de l'Inbox, mais par une notification et la palette de commandes ([Répartir le travail](work-split.md)).
+S'y ajoutent les propositions sur les documents, les approbations de publication de flux et les notifications du hub. Une fois décidée, la pastille devient le résultat (`received`, `applied`, `declined`, etc.). Une répartition du travail soumise par un terminal ne s'ouvre pas par une ligne de l'Inbox, mais par une notification et la palette de commandes ([Répartir le travail](work-split.md)). Vous pouvez annuler une proposition sur un document ou un tableau que Cover a appliquée (voir Décisions passées plus bas).
 
 ### L'avis de mise à jour
 
@@ -58,8 +59,8 @@ Après une mise à jour, le hub laisse un avis : `Quilt was updated: what change
 
 La ligne d'une approbation dit quoi, qui et où. La ligne du haut est le quoi (la commande à exécuter sur un nœud, sinon l'outil et ses arguments), et celle du bas dit qui l'a demandé et où.
 
-- `terminal · notes → gpu-server` : l'agent du terminal ouvert dans le dossier notes veut exécuter une commande sur le nœud gpu-server.
-- Le demandeur s'écrit `terminal · <dossier>` pour un terminal, `piece <nœud>` pour la session d’un nœud, et par son nom (`claude-1`) pour l'agent par défaut.
+- `notes terminal on gpu-server` : l'agent du terminal ouvert dans le dossier notes veut exécuter une commande sur le nœud gpu-server.
+- Le demandeur s'écrit `<dossier> terminal` pour un terminal, `node <nœud>` pour la session d’un nœud, et par son nom (`claude-1`) pour l'agent par défaut.
 
 Choisissez une ligne : à droite s'affichent la commande entière, Why, Where, Asked by et jusqu'à quand elle attend (`waits until …`). Why dit d'abord, en mots simples, quel genre d'acte les règles d’approbation y voient (un déploiement, un push, une publication, une suppression), puis la raison donnée par l'agent. Where est le nœud, ou `<hub> · this machine` pour une action sur la machine du hub lui-même ; la session qui a demandé figure sous Asked by. Il y a trois boutons de décision. Tant que le hub ne répond pas, Approve et Deny sont désactivés, et une ligne sous Needs you dans Home le signale.
 
@@ -81,6 +82,8 @@ Qui a décidé s'écrit `this machine` (la console ou hubctl de la machine où t
 
 Choisissez une ligne : tout s'affiche à droite, et `show output` déplie la fin de la sortie conservée par le hub. Le champ de recherche filtre aussi cette liste par nom de nœud, fragment de commande, dossier de terminal ou nom d'appareil. 50 éléments sont lus au départ, et `show more` en ajoute.
 
+**Annuler ce que Cover a appliqué.** Quand Cover a appliqué une proposition sur un document ou un tableau, choisissez sa ligne dans Decided : à droite se trouve `Annuler`. Appuyez dessus et une confirmation est demandée : `Annuler` remet ce qu'il y avait avant, et `Le garder` laisse la modification. Si le fichier a changé depuis, rien n'est remis et la ligne le dit. Vous pouvez annuler depuis la console de ce hub, depuis un appareil associé ou avec `hubctl undo <id>` dans un terminal hors de Quilt ; un hub relié ne le peut pas. Les commandes exécutées, les fichiers qu'on a laissés entrer et les propositions que vous avez approuvées vous-même n'ont pas d'`Annuler` ici.
+
 ## Retirer et rétablir : Removed
 
 Les lignes lues peuvent être retirées de l'Inbox. `Remove` à droite d'une ligne (touche E), ou `remove all past (n)` en haut, qui retire d'un coup les lignes lues et toutes les notifications (il demande d'abord s'il y en a de non vues). Vous pouvez aussi choisir plusieurs lignes avec `Select` et les retirer. Les lignes retirées restent dans **Removed**, où vous les choisissez pour les rétablir avec `bring back`. Une approbation qui attend encore votre décision ne peut pas être retirée : il faut d'abord décider. Une demande à laquelle le hub ne peut pas répondre (on n'y répond que dans l'application du fournisseur) peut être retirée sans être décidée.
@@ -93,9 +96,9 @@ Si vous avez des hubs reliés, un sélecteur de hub apparaît à côté du titre
 
 `Send…`, en haut, envoie directement depuis l'Inbox un message ou une question à une session. `Hand off work` dans le Summary ouvre le même panneau. La liste contient les sessions de ce hub et celles des hubs reliés, regroupées par hub.
 
-Au départ, la liste ne montre que les lignes utilisables maintenant : les agents par défaut, les sessions des nœuds, les terminaux attachés ou brièvement absents, les terminaux ouverts des hubs reliés, la personne d'un hub, les trois destinataires auxquels cet appareil a envoyé en dernier (même s'ils ne sont pas ouverts maintenant) et la ligne choisie. Le reste (des terminaux fermés depuis des jours, par exemple) est replié dans une ligne en fin de groupe de chaque hub, `Pas ouverts maintenant (n)` (`Not open now (n)` sur un écran en anglais), qui ouvre ce groupe quand on la touche. Taper dans le champ de recherche cherche dans toutes les lignes, repliées comprises. Les derniers destinataires ne sont mémorisés que sur cet appareil. La feuille Send du téléphone et les sélecteurs `Let in to` et `Hand to a terminal` d'une demande retenue sont la même liste.
+Au départ, la liste ne montre que les lignes utilisables maintenant : les agents par défaut, les sessions des nœuds, les terminaux qui ont un sujet et sont attachés ou brièvement absents, les terminaux ouverts des hubs reliés et la personne d'un hub. Elle montre aussi les trois destinataires auxquels cet appareil a envoyé en dernier (même s'ils ne sont pas ouverts maintenant) et la ligne choisie. Le reste (des terminaux sans sujet ou fermés depuis des jours, par exemple) est laissé de côté, et une ligne à la fin de toute la liste dit combien il y en a et qu'ils apparaissent quand vous cherchez. Taper dans le champ de recherche cherche dans toutes les lignes, celles-là comprises. Les derniers destinataires ne sont mémorisés que sur cet appareil. La feuille Send du téléphone et les sélecteurs `Let in to` et `Hand to a terminal` d'une demande retenue utilisent la même liste.
 
-- **`closed`.** Un terminal que la personne de ce hub n'a pas ouvert aux autres hubs. Seul son nom est visible, et ce que vous envoyez attend dans l'Inbox de ce hub jusqu'à ce que la personne de l'autre côté le laisse entrer. Dans la liste, il fait partie des lignes repliées.
+- **`closed`.** Un terminal que la personne de ce hub n'a pas ouvert aux autres hubs. Seul son nom est visible, et ce que vous envoyez attend dans l'Inbox de ce hub jusqu'à ce que la personne de l'autre côté le laisse entrer. Dans la liste, un terminal `closed` fait partie des lignes repliées.
 - **`<hub> — its person`.** Un message adressé non pas à une session mais à la personne de ce hub. Il attend dans son Inbox jusqu'à ce qu'elle le lise, y réponde ou le transmette à un terminal de son côté.
 - **Lignes de même nom.** Quand deux lignes ou plus ont la même première ligne (un sujet ou un nom de dossier), la deuxième ligne de chacune se termine par l'agent et le moment où il a été vu pour la dernière fois (`Claude Code · il y a 3 j`), pour les distinguer.
 - **Pièces jointes.** Vous pouvez joindre des fichiers à un message ([Envoyer des fichiers](files.md)).
@@ -106,9 +109,13 @@ La réponse à une question envoyée à un autre hub arrive dans For you ([Passa
 
 Dans la puce Agents, le travail ouvert dit, quand le hub le sait, jusqu'où il est allé au lieu de `open`.
 
-- Le travail parti vers une session d'un autre hub : `on its way to <hub>` (pas encore arrivé), `waits for the person on <hub>` (attend que la personne de l'autre côté le laisse entrer ; s'il attend parce que le terminal est fermé, la raison est ajoutée), `let in on <hub>, not answered yet`, `delivered, not answered yet` (si la personne de l'autre côté travaille dans un autre terminal du même projet, ce terminal est aussi indiqué).
+- Le travail parti vers une session d'un autre hub affiche l'un de ces textes :
+  - `on its way to <hub>` : pas encore arrivé.
+  - `waits for the person on <hub>` : attend que la personne de l'autre côté le laisse entrer. S'il attend parce que le terminal est fermé, la raison est ajoutée.
+  - `let in on <hub>, not answered yet`.
+  - `delivered, not answered yet`. Si la personne de l'autre côté travaille dans un autre terminal du même projet, ce terminal est aussi indiqué.
 - Le travail parti vers un terminal de ce hub : `in its mailbox, not read yet`, `read, not answered yet`.
 
 ## Notifications
 
-Tant que la console est ouverte, une notification système apparaît quand survient un événement que vous avez choisi. Ce qui est notifié se choisit dans `This device › Notifications` : quand un appel d'outil attend votre décision, quand un agent pose une question, quand un tour se termine ou échoue, quand une nouvelle ligne arrive dans l'Inbox, quand un nœud se réveille ou se met en veille, et l'activité de HighFive. Rien n'est notifié pour l'écran que vous avez sous les yeux. Les approbations et questions des hubs reliés sont aussi notifiées, avec le nom de ce hub devant le titre.
+Tant que la console est ouverte, une notification système apparaît quand survient un événement que vous avez choisi. Ce qui est notifié se choisit dans `Réglages › Notifications` : quand un appel d'outil attend votre décision, quand un agent pose une question, quand un tour se termine ou échoue, quand quelque chose dans l'Inbox est pour vous (une réponse à ce que vous avez demandé, ce qu'on partage avec vous, un travail qui n'est pas arrivé), quand les agents se passent du travail ou se répondent (désactivé sauf si vous l'activez), quand un nœud se réveille ou se met en veille, l'activité de HighFive, et quand une session pleine se poursuit dans une nouvelle conversation ou que les tours automatiques se mettent en pause ou reprennent près d'une limite d'utilisation. Ces choix sont gardés pour chaque appareil. Un téléphone ou une console qui a enregistré ses choix quand une seule ligne couvrait tout le travail de l'Inbox les garde : si la ligne de ce qui est pour vous y est désactivée, activez-la vous-même. Vous ne recevez aucune notification pour l'écran que vous avez sous les yeux. Vous êtes aussi notifié des approbations et des questions des hubs reliés, avec le nom de ce hub devant le titre.

@@ -16,7 +16,7 @@ Los documentos van en colecciones (collection). Hay dos tipos.
 - **Point at a folder**: indica una carpeta de Markdown que ya tienes. Los archivos se quedan donde están.
 - **Upload here**: el hub guarda los archivos que subes.
 
-En un equipo, una colección se crea en cuatro pasos: elegir la carpeta y un nombre (minúsculas inglesas, números y guiones), elegir quién la lee, crear el índice y probarla, lo que termina con un documento abierto. Un hub sin documentos muestra estos pasos enseguida; si ya los hay, pulsa «Añadir una colección». «Editar», sobre los documentos de la colección elegida, usa los mismos pasos para cambiar la carpeta o quién la lee. Los documentos de la carpeta anterior desaparecen de las búsquedas, y otros hubs leen la nueva solo si los eliges de nuevo. En un teléfono, `+ new collection`, en la pestaña Manage, pide el nombre y el tipo.
+En un equipo, una colección se crea en cuatro pasos: elegir la carpeta y un nombre (minúsculas inglesas, números y guiones), elegir quién la lee, crear el índice y probarla, lo que termina con un documento abierto. Un hub sin documentos muestra estos pasos enseguida; si ya los hay, pulsa `Añadir una colección`. `Editar`, sobre los documentos de la colección elegida, usa los mismos pasos para cambiar la carpeta o quién la lee. Los documentos de la carpeta anterior desaparecen de las búsquedas, y otros hubs leen la nueva solo si los eliges de nuevo. En un teléfono, `+ new collection`, en la pestaña Manage, pide el nombre y el tipo.
 
 Las filas del panel izquierdo muestran el número de documentos de cada colección. Sobre los documentos de la colección elegida, una línea muestra cuántos hay, quién la lee, el tipo y el método de búsqueda. Quilt no tiene un indexador propio. Por defecto se usa plain scan, que recorre los documentos en cada búsqueda sin índice, y si en los ajustes de la colección escribes un motor de búsqueda (el comando de un servidor MCP que busca documentos), busca ese motor.
 
@@ -43,7 +43,7 @@ En una colección de archivos subidos, puedes subir documentos, cambiarles el no
 |---|---|
 | Markdown, texto | `.md` `.markdown` `.mdx` `.txt` |
 | Texto de datos | `.json` `.xml` `.yml` `.yaml` `.conf` `.log` `.sql` |
-| Documentos | PDF, Word (`.docx`), PowerPoint (`.pptx`), libros electrónicos (`.epub`), páginas web (`.html`), correo (`.eml`) |
+| Documentos | PDF, Word (`.docx`), PowerPoint (`.pptx`), libros electrónicos (`.epub`), páginas web (`.html`, `.htm`), correo (`.eml`) |
 | Tablas | `.csv` `.tsv` `.xlsx` `.xlsm` |
 | Imágenes | `.png` `.jpg` `.jpeg` `.webp`. No se buscan; si un documento Markdown las referencia, se ven en ese lugar |
 | zip | Entra con sus carpetas. Solo incorpora los tipos aceptados que contiene y omite el resto |
@@ -80,8 +80,8 @@ En un hub que solo tiene Codex, Ask y la lectura de páginas de PDF quedan desac
 
 El hub lleva consigo los documentos de Quilt: este manual (seis idiomas), una guía para agentes (qué herramienta llamar en cada tarea y en qué orden, flujos, nodos, una referencia de todas las herramientas), el registro de cambios de cada versión y la especificación del hub. No hay nada que instalar, y los documentos son siempre de la versión del hub. Cuando el hub arranca por primera vez con una versión nueva, los indexa en quilt.db (alrededor de un segundo).
 
-- **Los agentes** los buscan y leen con la herramienta `hub_docs`. Los agentes predeterminados, los agentes de los nodos y los de las terminales conectadas al hub la tienen, y sus instrucciones llevan una línea que dice que busquen con hub_docs cómo hace Quilt algo. Si pides, por ejemplo, «un flujo que espere mi aprobación», el agente lee primero el paso de aprobación de la persona en la guía de flujos y luego lo construye.
-- **Tú** ves lo mismo en una terminal con `hubctl docs`: `hubctl docs` los lista, `hubctl docs --search flujo aprobación` busca, `hubctl docs flows#the-person-approval-step` lee esa sección.
+- **Los agentes** los buscan y leen con la herramienta `hub_docs`. Los agentes predeterminados, los agentes de los nodos y los de las terminales conectadas al hub reciben `hub_docs`, y sus instrucciones llevan una línea que dice que busquen con `hub_docs` cómo hace Quilt algo. Si pides, por ejemplo, «un flujo que espere mi aprobación», el agente lee primero el paso de aprobación de la persona en la guía de flujos y luego lo construye.
+- **Tú** ves los mismos documentos en una terminal: `hubctl docs` los lista, `hubctl docs --search flow approval` busca, `hubctl docs flows#the-person-approval-step` lee esa sección.
 - Si no se indica idioma, responde en el idioma del hub (`hub.roster`) y luego en inglés. Las palabras de dos caracteres o menos se buscan sin el índice, y lo avisa.
-- Los agentes que trabajan desde el teléfono o desde la consola de un hub conectado reciben los mismos documentos. Un hub conectado necesita Read sessions para leer los documentos de este hub.
+- Los agentes que trabajan desde el teléfono o desde la consola de un hub conectado reciben los mismos documentos. Un hub conectado necesita el permiso `Lista de sesiones` para leer los documentos de este hub.
 - La búsqueda de documentos no usa ningún servicio ni modelo externo.

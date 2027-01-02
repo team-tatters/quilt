@@ -47,14 +47,14 @@ Quilt 是一个 Mac 应用，把你用自己的订阅使用的 AI 代理（Claud
 
 ## 更新
 
-应用会自己检查新版本。有新版本时，侧边栏下方的 This device 会出现标记；在 This device › Install and update 中按 `download and restart`，应用就会下载并重新启动。如果应用带有更新的中枢，Overview 会出现一行 `update the hub`，只有按下它时中枢才会更换。
+应用会自己检查新版本。有新版本时，侧边栏下方的 This device 会出现标记；在 This device › Install and update 中按 `download and restart`，应用就会下载并重新启动。如果应用带有更新的中枢，已安装的应用会在启动时自己更新这台机器的中枢，并在 Summary 中说明结果。应用无法代为更新时（例如你手动运行的中枢），Summary 会出现一行 `update the hub`，在那里更新后中枢才会更换。
 
 ## 每个发布中的文件
 
 | 文件 | 用途 |
 |---|---|
 | `Quilt.dmg` | 首次安装 |
-| `Quilt.app.tar.gz`、`Quilt.app.tar.gz.sig` | 应用自己下载的更新及其签名 |
+| `Quilt.app.tar.gz`、`Quilt.app.tar.gz.sig` | 按下 `download and restart` 时应用下载的更新及其签名 |
 | `latest.json` | 应用查询的最新版本信息 |
 | `quilt-pieces-<platform>.tar.gz`、`.minisig` | 应用不自带的、用于 Linux 和 Windows 机器的节点程序及其签名 |
 

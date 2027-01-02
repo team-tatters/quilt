@@ -5,7 +5,7 @@ description: Qué mirar cuando no llegas al hub, cuando el agente predeterminado
 
 # Solución de problemas y preguntas frecuentes
 
-Hay dos lugares que mirar primero. El signo de interrogación (**Guide**), al pie de la barra de iconos, muestra qué funciona y qué falta en el hub que estás viendo, y dónde arreglarlo. **This device › Setup** te avisa, con `needs attention` y una línea de motivo, de cuál de las cuatro paradas hasta empezar a usarlo necesita un ajuste. A continuación están los casos frecuentes y cómo resolverlos.
+Hay dos lugares que mirar primero. El signo de interrogación (**Guide**), al pie de la barra de iconos, muestra qué funciona y qué falta en el hub que estás viendo, y dónde arreglarlo. **Ajustes › Inicio** te avisa, con `requiere atención` y una línea de motivo, de cuál de las cuatro paradas de Inicio necesita un ajuste. A continuación están los casos frecuentes y cómo resolverlos.
 
 ## No llego al hub
 
@@ -16,7 +16,7 @@ Si no puedes llegar al hub que abriste, aparece un aviso justo debajo de la fran
 - Comprueba que estáis en la misma red o que Tailscale está activo en los dos lados.
 - Comprueba que el Mac del hub está despierto.
 - Si acabas de cambiar de red, espera un momento: la app busca sola las otras direcciones del hub ([Móviles y dispositivos](phone.md)). `answered with another key` significa que el hub de esa dirección no es con el que emparejaste.
-- Si es el hub de esta máquina, empieza en `This device › Install and update`.
+- Si es el hub de esta máquina, inícialo en `Ajustes › Instalación, actualización y copia`.
 - `retry` vuelve a preguntar al instante, y `connection` abre el panel de conexión. El texto original del error se ve al desplegar `original error`.
 
 Cuando el hub vuelve a responder, el aviso desaparece solo.
@@ -24,30 +24,30 @@ Cuando el hub vuelve a responder, el aviso desaparece solo.
 ## El agente predeterminado no arranca
 
 - **"not started yet — the first message starts it"** no es un error. Arranca cuando envías el primer mensaje.
-- Si el agente no está en esa máquina, aparece una tarjeta en el Summary. Instálalo con `copy the install command` y pulsa `restart`. Para que lo dirija otro agente, elígelo en `<hub> settings › Default agent` y pulsa `save and restart the hub`.
-- Si la sesión ha caducado, vuelve a iniciar sesión en la terminal (`claude auth login`, `codex login`, `agy`). `check again`, en `<hub> settings › Default agent`, vuelve a leer el estado.
+- Si el agente no está en esa máquina, aparece una tarjeta en el Summary. Instálalo con `copiar el comando de instalación` y pulsa `reiniciar`. Para que otro agente sea el predeterminado, elígelo en `Ajustes › Agentes y modelos › Agente predeterminado` y pulsa `guardar y reiniciar el hub`.
+- Si la sesión ha caducado, vuelve a iniciar sesión en la terminal (`claude auth login`, `codex login`, `agy`). `comprobar de nuevo`, en `Ajustes › Agentes y modelos › Agente predeterminado`, vuelve a leer el estado.
 - El hub también encuentra los agentes instalados con nvm, asdf o Homebrew en el PATH de la shell de inicio de sesión. Si aun así no lo encuentra, escribe la ruta en Advanced › command de Default agent.
 
 ## No llegan notificaciones al móvil
 
-1. Mira la fila `push`, arriba de `This device › Notifications` en el móvil. Si dice `off`, indica qué falta.
+1. Mira la fila `push`, arriba de `Ajustes › Notificaciones` en el móvil. Si dice `off`, indica qué falta.
 2. La carpeta de inicio del hub tiene que tener la clave de notificaciones push. Un iPhone instalado con TestFlight necesita la clave de producción, y Android, `fcm/service-account.json` ([Móviles y dispositivos](phone.md)).
 3. Mientras estás delante de la consola del Mac, las notificaciones push no se envían a propósito.
-4. Si el permiso de notificaciones del sistema está desactivado, actívalo en la app Ajustes, en Notificaciones › Quilt. Comprueba con `send a test notification` si llegan.
+4. Si el permiso de notificaciones del sistema está desactivado, actívalo en la app Ajustes, en Notificaciones › Quilt. Usa `enviar una notificación de prueba` para comprobar que las notificaciones llegan.
 5. Si en Android llegan tarde, permite la actividad en segundo plano en los ajustes de batería de Quilt.
 
 ## El código de conexión no funciona
 
-Un código funciona una vez, en un plazo de 10 minutos. Si ha caducado o ya se usó, crea uno nuevo. Los códigos para el móvil y la consola se pegan en `This device › Connect to a hub`, y los de otro hub, en el campo plegado del final de la pantalla de conexión de `Connect a hub` (la cuarta parada). Comprueba también que el hub acepta otros dispositivos (`let other devices in`).
+Un código funciona una vez, en un plazo de 10 minutos. Si ha caducado o ya se usó, crea uno nuevo. Los códigos para el móvil y la consola se pegan en `Ajustes › Dispositivos y otros hubs › Conectar a un hub`, y los de otros hubs, en el campo plegado del final de la pantalla de conexión de `Conectar otro hub`, la cuarta parada. Comprueba también que el hub acepta otros dispositivos (`dejar entrar a otros dispositivos`).
 
 ## No se conecta con otro hub
 
-- Si en la lista de búsqueda el otro aparece como `no answer`, esa máquina no tiene Quilt, está apagada o no está escuchando. Activa `let other devices in` en esa máquina. Los dos lados tienen que estar escuchando.
+- Si en la lista de búsqueda el otro aparece como `no answer`, esa máquina no tiene Quilt, está apagada o no está escuchando. Activa `dejar entrar a otros dispositivos` en esa máquina. Los dos lados tienen que estar escuchando.
 - La persona del otro lado tiene que pulsar `allow` en 10 minutos. Comprobad entre los dos que los cuatro dígitos coinciden.
 
 ## Las aprobaciones no llegan al Inbox
 
-- Puede que las reglas de aprobación hayan fijado esa llamada en allow o deny. Comprueba qué regla decide con try a call en `<hub> settings › Node approval rules`.
+- Puede que las reglas de aprobación hayan fijado esa llamada en allow o deny. Comprueba qué regla decide con `Probar` en `Ajustes › Aprobaciones y seguridad › Reglas de aprobación de nodos`.
 - Si HighFive está activado, puede que haya respondido por ti. Mira en Decided del Inbox si quien decidió es `HighFive`.
 - Lo que se pasaron las sesiones entre ellas no está en For you, sino en el chip Agents.
 
@@ -60,7 +60,7 @@ Un código funciona una vez, en un plazo de 10 minutos. Si ha caducado o ya se u
 
 ## El Mac no deja abrir la app
 
-La app para Mac está notarizada por Apple, así que esto suele indicar que el archivo no vino de la página de versiones. Descarga de nuevo Quilt.dmg desde la [última versión](https://github.com/team-tatters/quilt/releases/latest). Si macOS aún lo bloquea, haz Control-clic › Abrir en el Finder, o pulsa «Abrir igualmente» en Ajustes del Sistema › Privacidad y seguridad.
+La app para Mac está notarizada por Apple, así que esto suele indicar que el archivo no vino de la página de versiones. Descarga de nuevo Quilt.dmg desde la [última versión](https://github.com/team-tatters/quilt/releases/latest). Si macOS aún lo bloquea, haz Control-clic sobre ella en el Finder y elige Abrir, o pulsa «Abrir igualmente» en Ajustes del Sistema › Privacidad y seguridad.
 
 ## Algo va mal después de actualizar
 
@@ -72,8 +72,8 @@ La app para Mac está notarizada por Apple, así que esto suele indicar que el a
 
 **¿Necesito una clave de API?** No. Los agentes funcionan con la sesión iniciada por el usuario de esa máquina.
 
-**¿Puedo tener varios hubs en una máquina?** Sí. Se añaden en `This device › Hubs here`. Cada hub tiene sus propios ajustes, nodos y reglas de aprobación.
+**¿Puedo tener varios hubs en una máquina?** Sí. Se añaden en `Ajustes › Dispositivos y otros hubs › Hubs que abre esta app`. Cada hub tiene sus propios ajustes, nodos y reglas de aprobación.
 
-**¿Puedo activar más de un agente predeterminado?** Se elige un solo agente predeterminado. Los demás agentes los conectas como agentes de terminal con Connect agents o los ejecutas en nodos.
+**¿Puedo activar más de un agente predeterminado?** Se elige un solo agente predeterminado. Los demás agentes los conectas como agentes de terminal con Conectar agentes o los ejecutas en nodos.
 
 **¿Puedo usar solo el móvil, sin hub?** El móvil es una pantalla para ver un hub, así que necesitas al menos una máquina donde se ejecute un hub.

@@ -135,7 +135,7 @@ An answer over 8 KB comes shortened with a key. A line marked `[whole: offset N,
 - `hub_exec` waits for the person's yes on a command that is not read-only and tells you what was decided.
 - `hub_send` with kind ask and wait says when the other side waits for a person.
 - `hub_decide` approves or denies another session's pending action, only when the hub routed that approval to you for review.
-- HighFive may answer for the person while they are away, within the scope they set; it never answers a flow's publish, a flow step's question or command, or a shared flow.
+- HighFive may answer for the person while they are away, within the scope they set; it may also answer a flow's publish, a flow step's question or command, or a flow from their own computers, within its limits, and leaves what cannot be undone to the person.
 
 ## Answer your mail (attached terminal)
 

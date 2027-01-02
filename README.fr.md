@@ -47,14 +47,14 @@ Le détail, et ce qu'il faut sur les autres systèmes, se trouve dans [Installer
 
 ## Mettre à jour
 
-L'app vérifie elle-même les nouvelles versions. Quand il y en a une, This device en bas de la barre latérale porte une marque ; appuyez sur `download and restart` dans This device › Install and update, et l'app la télécharge puis redémarre. Si l'app embarque un hub plus récent, l'Overview affiche une ligne `update the hub`, et le hub ne change que lorsque vous appuyez dessus.
+L'app vérifie elle-même les nouvelles versions. Quand il y en a une, This device en bas de la barre latérale porte une marque ; appuyez sur `download and restart` dans This device › Install and update, et l'app la télécharge puis redémarre. Si l'app embarque un hub plus récent, l'app installée met à jour elle-même le hub de cette machine au démarrage, et le Summary dit comment cela s'est passé. Là où elle ne le peut pas, par exemple pour un hub que vous lancez à la main, le Summary affiche une ligne `update the hub`, et le hub change lorsque vous le mettez à jour à cet endroit.
 
 ## Fichiers de chaque version
 
 | Fichier | À quoi il sert |
 |---|---|
 | `Quilt.dmg` | Première installation |
-| `Quilt.app.tar.gz`, `Quilt.app.tar.gz.sig` | La mise à jour que l'app télécharge elle-même, et sa signature |
+| `Quilt.app.tar.gz`, `Quilt.app.tar.gz.sig` | La mise à jour que l'app télécharge quand vous appuyez sur `download and restart`, et sa signature |
 | `latest.json` | Les informations sur la dernière version, que l'app demande |
 | `quilt-pieces-<platform>.tar.gz`, `.minisig` | Les programmes de nœud pour les machines Linux et Windows que l'app n'embarque pas, et leurs signatures |
 

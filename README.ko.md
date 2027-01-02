@@ -47,14 +47,14 @@ Quilt는 내 구독으로 쓰는 AI 에이전트(Claude Code, Codex, Antigravity
 
 ## 업데이트
 
-앱이 새 버전을 스스로 확인합니다. 새 버전이 있으면 사이드바 아래 This device에 표시가 붙고, `설정 › 설치와 업데이트`에서 `download and restart`를 누르면 받아서 다시 시작합니다. 앱에 더 새 허브가 들어 있으면 Overview에 `update the hub` 한 줄이 뜨고, 누를 때만 허브가 바뀝니다.
+앱이 새 버전을 스스로 확인합니다. 새 버전이 있으면 레일 맨 아래의 설정에 표시가 붙고, `설정 › 설치와 업데이트`에서 `download and restart`를 누르면 받아서 다시 시작합니다. 앱에 더 새 허브가 들어 있으면 설치된 앱이 시작할 때 이 컴퓨터의 허브를 스스로 업데이트하고, 결과를 Summary에 알립니다. 손으로 띄운 허브처럼 앱이 대신하지 못할 때는 Summary에 `update the hub` 한 줄이 뜨고, 거기서 업데이트해야 허브가 바뀝니다.
 
 ## 릴리스마다 있는 파일
 
 | 파일 | 쓰임 |
 |---|---|
 | `Quilt.dmg` | 처음 설치 |
-| `Quilt.app.tar.gz`, `Quilt.app.tar.gz.sig` | 앱이 스스로 받는 업데이트와 그 서명 |
+| `Quilt.app.tar.gz`, `Quilt.app.tar.gz.sig` | `download and restart`를 누르면 앱이 받는 업데이트와 그 서명 |
 | `latest.json` | 앱이 확인하는 최신 버전 정보 |
 | `quilt-pieces-<platform>.tar.gz`, `.minisig` | 앱에 들어 있지 않은 Linux · Windows 컴퓨터용 노드 프로그램과 그 서명 |
 

@@ -5,7 +5,7 @@ description: Mettre LM Studio et Ollama de cet ordinateur, un serveur SGLang d'�
 
 # Modèles locaux
 
-Vous pouvez utiliser dans Quilt LM Studio ou Ollama sur l'ordinateur où tourne le hub, un serveur SGLang d'équipe dont vous connaissez l'adresse, et tout serveur compatible OpenAI. Ce ne sont pas des nœuds mais des **adresses de modèles**, réunies dans une seule liste dans `Réglages › Agents et modèles › Serveurs de modèles`. Les nœuds d'agent et l'agent par défaut travaillent avec les modèles d'un serveur au lieu d'un compte, et le modèle d'aide et l'étape `ask` d'un flux peuvent eux aussi les choisir. Ce que vous envoyez à un modèle de cet ordinateur ne quitte pas cet ordinateur.
+Vous pouvez utiliser dans Quilt LM Studio ou Ollama sur l'ordinateur où tourne le hub, un serveur SGLang d'équipe dont vous connaissez l'adresse, et tout serveur compatible OpenAI. Ce ne sont pas des nœuds mais des **adresses de modèles**, réunies dans une seule liste dans `Réglages › Agents et modèles › Serveurs de modèles`. Les nœuds d'agent et l'agent par défaut travaillent avec les modèles d'un serveur au lieu d'un compte, et le modèle d'assistance et l'étape `ask` d'un flux peuvent eux aussi les choisir. Ce que vous envoyez à un modèle de cet ordinateur ne quitte pas cet ordinateur.
 
 Quilt ne télécharge pas de modèles. Vous les récupérez dans LM Studio ou Ollama ; charger et décharger ne se fait que depuis l'écran du serveur de modèles ci-dessous, après avoir vu la commande et l'avoir autorisée.
 
@@ -16,16 +16,16 @@ Quilt ne télécharge pas de modèles. Vous les récupérez dans LM Studio ou Ol
 - **Trouvé sur cet ordinateur.** Les LM Studio, Ollama et SGLang que le hub a trouvés à leurs emplacements habituels sur cet ordinateur. S'il n'y en a aucun, il est dit que vous n'en avez pas besoin. Un serveur installé mais qui ne tourne pas est affiché comme tel.
 - **Adresses ajoutées.** `Ajouter une adresse` ajoute une adresse qui répond comme le fait OpenAI (un serveur d'inférence d'équipe, ou un serveur d'un autre ordinateur). Saisissez l'adresse et un nom puis appuyez sur `Check` : le hub interroge vraiment cette adresse, montre si elle répond et sa liste de modèles, et ce n'est qu'ensuite que vous pouvez appuyer sur `Add`. Pas de réponse, certificat https non fiable, clé demandée, clé refusée et incompatibilité avec OpenAI sont chacun une phrase distincte. La clé dont elle a besoin est gardée dans le coffre d'identifiants du hub et n'est plus jamais affichée.
 
-Chaque ligne montre si l'adresse répond (répond · ne répond pas), son nombre de modèles et **qui l'utilise** (l'agent par défaut, le modèle d'aide, un agent d'un nœud, un flux). Si un serveur est éteint, la ligne dit ce que font alors ceux qui l'utilisent (utiliser le compte propre de l'agent, utiliser un autre fournisseur, ou échouer jusqu'à changement). Si vous essayez de retirer une adresse que quelque chose utilise, on vous prévient d'abord et on vous demande `Retirer quand même` ou `Le garder`. Cette liste ne démarre pas de serveur et ne charge ni ne décharge de modèle.
+Chaque ligne montre si l'adresse répond (répond · ne répond pas), son nombre de modèles et **qui l'utilise** (l'agent par défaut, le modèle d'assistance, un agent d'un nœud, un flux). Si un serveur est éteint, la ligne dit ce que font alors ceux qui l'utilisent (utiliser le compte propre de l'agent, utiliser un autre fournisseur, ou échouer jusqu'à changement). Si vous essayez de retirer une adresse que quelque chose utilise, on vous prévient d'abord et on vous demande `Retirer quand même` ou `Le garder`. Cette liste ne démarre pas de serveur et ne charge ni ne décharge de modèle.
 
-**Depuis un conteneur.** Quand un conteneur de l'écran d'un ordinateur ressemble à un serveur de modèles, `Ajouter aux modèles` ouvre le formulaire d'ajout de cette liste avec son adresse. Il n'ajoute pas tout seul ; une personne appuie sur `Add` après vérification.
+**Depuis un conteneur.** Quand un conteneur de l'écran d'un ordinateur ressemble à un serveur de modèles, `Ajouter aux modèles` ouvre le formulaire d'ajout de cette liste avec son adresse. Appuyer sur `Ajouter aux modèles` n'ajoute pas le serveur tout seul ; une personne appuie sur `Add` après vérification.
 
 Un serveur que vous aviez réglé avant comme nœud serveur de modèles continue de fonctionner. Dans la suite de ce chapitre, « nœud serveur de modèles » désigne cela.
 
 
-## La choisir pour un nœud d'agent
+## Choisir un serveur de modèles pour un nœud d'agent
 
-En ajoutant un nœud d'agent, choisissez où tourne son modèle sous `where the model runs` dans **Choose**.
+En ajoutant un nœud d'agent, choisissez où tourne son modèle sous `où tourne le modèle` dans **Choose**.
 
 | Choix | Signification |
 |---|---|
@@ -37,11 +37,11 @@ En ajoutant un nœud d'agent, choisissez où tourne son modèle sous `where the 
 
 Quand vous choisissez un modèle, le hub vérifie une fois dans quels formats de requête le serveur répond. Claude Code a besoin du format Anthropic, Codex du format OpenAI Responses et Antigravity du format Gemini ; un agent dont le format manque est désactivé avec la raison. LM Studio n'offre pas le format Gemini, donc Antigravity y est désactivé. Le résultat de la vérification reste quand le hub redémarre.
 
-Quand le nœud se réveille et que le serveur est arrêté ou n'a pas de modèle, ses sessions ne démarrent pas et disent pourquoi, par exemple `piece dev is not started: model server lm: LM Studio is installed but not running on <machine>`.
+Quand le nœud se réveille et que le serveur est arrêté ou n'a pas de modèle, ses sessions ne démarrent pas et disent pourquoi, par exemple `node dev is not started: model server lm: LM Studio is installed but not running on <machine>`.
 
-## La choisir pour un agent par défaut
+## Choisir un serveur de modèles pour un agent par défaut
 
-Dans `Réglages › Agents et modèles › Agent par défaut`, les champs de Claude Code et de Codex ont `where the model runs`. Choisissez le compte propre de l'agent, un serveur de modèles ou un fournisseur de hub.json. Un nœud serveur de modèles peut être choisi même si son serveur est éteint, et sa ligne montre son état actuel. Un serveur qui n'est pas encore un nœud apparaît comme une ligne désactivée.
+Dans `Réglages › Agents et modèles › Agent par défaut`, les champs de Claude Code et de Codex ont `où tourne le modèle`. Choisissez le compte propre de l'agent, un serveur de modèles ou un fournisseur de hub.json. Un nœud serveur de modèles peut être choisi même si son serveur est éteint, et sa ligne montre son état actuel. Un serveur qui n'est pas encore un nœud apparaît comme une ligne désactivée.
 
 Le hub lit cette valeur au démarrage ; après un changement, redémarrez le hub avec `save and restart the hub`. Ensuite, le hub cherche le serveur à chaque démarrage de l'agent par défaut. Si le serveur est arrêté, l'agent par défaut ne démarre pas et dit pourquoi, comme `claude.main is not started: …`.
 
@@ -55,15 +55,15 @@ C'est l'écran d'un serveur réglé comme nœud serveur de modèles.
 
 `Load…`, `Unload…` et `Start server…` montrent d'abord la commande que le hub exécuterait sur cette machine, avec le chemin complet du programme, par exemple `/Users/<vous>/.lmstudio/bin/lms load qwen --context-length 32768 --yes`. Seul `Run it` exécute exactement cette ligne, une fois ; le résultat et la sortie restent sur place et le tableau est relu. `Cancel` n'exécute rien. Charger un gros modèle peut prendre quelques minutes (cinq au plus).
 
-Si un Claude Code utilise ce nœud et que la longueur de contexte choisie est plus courte que le contexte que Claude Code attribue au modèle, un avertissement sous la commande indique qu'une longue session peut déborder avant d'être compactée.
+Claude Code attend d'un modèle une certaine longueur de contexte. Si Claude Code utilise ce nœud et que la longueur de contexte que vous choisissez est plus courte, un avertissement sous la commande indique qu'une longue session peut déborder avant d'être compactée.
 
 Un nœud SGLang, et un serveur sur une autre machine, ne montrent que leur état et n'ont pas de commandes : le hub n'exécute des commandes que sur sa propre machine.
 
 ## Interroger un modèle directement
 
-`Ask` dans l'écran du serveur de modèles, ou `Ask <modèle>…` sur la ligne de l'app LM Studio du panneau Terminals, ouvre un onglet de questions dans la zone de travail. Écrivez un prompt et envoyez-le avec `⌘ Enter` ; sous la réponse s'affichent le temps pris et les jetons, et ce que le modèle a pensé est replié à part sous `Thinking`. Changez de modèle en haut de l'onglet, et réinterrogez le serveur avec `Refresh`.
+`Ask` dans l'écran du serveur de modèles, ou `Ask <modèle>…` sur la ligne de l'app LM Studio du panneau Terminals, ouvre un onglet de questions dans la zone de travail. Écrivez un prompt et envoyez-le avec `⌘ Enter` (`Ctrl+Enter` sous Windows et Linux) ; sous la réponse s'affichent le temps pris et les jetons, et ce que le modèle a pensé est replié à part sous `Thinking`. Changez de modèle en haut de l'onglet, et réinterrogez le serveur avec `Refresh`.
 
-La conversation ne reste que tant que l'onglet est ouvert et n'est enregistrée nulle part. Un modèle non chargé est désactivé avec `Load it first` ; si ce serveur a un nœud serveur de modèles, `Load it on its model server…` mène à cet écran.
+La conversation ne reste que tant que l'onglet est ouvert et n'est enregistrée nulle part. Un modèle non chargé ne peut pas être choisi et porte la mention `Load it first` ; si ce serveur a un nœud serveur de modèles, `Le charger sur son serveur de modèles…` mène à cet écran.
 
 ## Interroger depuis un flux
 

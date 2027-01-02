@@ -47,14 +47,14 @@ Quilt は、自分のサブスクリプションで使う AI エージェント�
 
 ## アップデート
 
-アプリは新しいバージョンを自分で確認します。新しいバージョンがあるとサイドバー下の This device に印が付き、This device › Install and update で `download and restart` を押すとダウンロードして再起動します。アプリがより新しいハブを持っているときは Overview に `update the hub` の一行が出て、押したときだけハブが入れ替わります。
+アプリは新しいバージョンを自分で確認します。新しいバージョンがあるとサイドバー下の This device に印が付き、This device › Install and update で `download and restart` を押すとダウンロードして再起動します。アプリがより新しいハブを持っているときは、インストールされたアプリが起動時にこのマシンのハブを自分で更新し、結果を Summary に表示します。手動で起動したハブのようにアプリが更新できないときは、Summary に `update the hub` の一行が出て、そこで更新したときにハブが入れ替わります。
 
 ## 各リリースのファイル
 
 | ファイル | 用途 |
 |---|---|
 | `Quilt.dmg` | 初回インストール |
-| `Quilt.app.tar.gz`、`Quilt.app.tar.gz.sig` | アプリが自分でダウンロードするアップデートとその署名 |
+| `Quilt.app.tar.gz`、`Quilt.app.tar.gz.sig` | `download and restart` を押すとアプリがダウンロードするアップデートとその署名 |
 | `latest.json` | アプリが問い合わせる最新バージョンの情報 |
 | `quilt-pieces-<platform>.tar.gz`、`.minisig` | アプリに入っていない Linux・Windows マシン用のノードのプログラムとその署名 |
 

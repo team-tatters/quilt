@@ -37,7 +37,7 @@ Quilt는 모델을 내려받지 않습니다. 모델은 LM Studio나 Ollama에�
 
 모델을 고르면 허브가 그 서버가 어떤 요청 형식으로 답하는지 한 번 확인합니다. Claude Code는 Anthropic 형식, Codex는 OpenAI Responses 형식, Antigravity는 Gemini 형식이 있어야 켜지고, 없는 에이전트는 이유와 함께 꺼집니다. LM Studio는 Gemini 형식을 지원하지 않으므로 Antigravity는 꺼집니다. 확인 결과는 허브를 다시 띄워도 남습니다.
 
-노드를 깨울 때 서버가 꺼져 있거나 모델이 없으면 그 노드의 세션은 시작하지 않고 이유를 알려 줍니다. 예: `piece dev is not started: model server lm: LM Studio is installed but not running on <기계>`.
+노드를 깨울 때 서버가 꺼져 있거나 모델이 없으면 그 노드의 세션은 시작하지 않고 이유를 알려 줍니다. 예: `node dev is not started: model server lm: LM Studio is installed but not running on <기계>`.
 
 ## 기본 에이전트에서 고르기
 
@@ -61,7 +61,7 @@ SGLang 노드와 다른 컴퓨터에 있는 서버는 상태만 보이고 명령
 
 ## 모델에게 직접 질문하기
 
-모델 서버 화면의 `Ask`나 Terminals 패널의 LM Studio 앱 줄의 `Ask <모델>…`이 작업 창에 질문하는 탭을 엽니다. 프롬프트를 적고 `⌘ Enter`로 보내면 답 아래에 걸린 시간과 토큰 수가 붙고, 모델이 생각한 글은 `Thinking`에 접혀 따로 보입니다. 탭 위에서 모델을 바꾸고, `Refresh`로 서버에 다시 묻습니다.
+모델 서버 화면의 `Ask`나 Terminals 패널의 LM Studio 앱 줄의 `Ask <모델>…`이 작업 창에 질문하는 탭을 엽니다. 프롬프트를 적고 `⌘ Enter`(Windows와 Linux는 `Ctrl+Enter`)로 보내면 답 아래에 걸린 시간과 토큰 수가 붙고, 모델이 생각한 글은 `Thinking`에 접혀 따로 보입니다. 탭 위에서 모델을 바꾸고, `Refresh`로 서버에 다시 묻습니다.
 
 대화는 탭이 열려 있는 동안만 남고 어디에도 저장되지 않습니다. 올라가 있지 않은 모델은 `Load it first`로 꺼져 있고, 그 서버의 모델 서버 노드가 있으면 `Load it on its model server…`가 그 화면으로 갑니다.
 

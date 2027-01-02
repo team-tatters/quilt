@@ -24,7 +24,7 @@ Utilisez un flux quand un travail passe chaque fois par les mêmes étapes : vou
 
 - Un travail ponctuel — le dire directement à un agent est plus rapide.
 - Une exploration dont la prochaine étape ne se connaît pas d'avance (débogage, réflexion de conception) — une session d'agent convient mieux.
-- Exécuter des branches différentes en même temps dans une exécution et faire passer des choses entre elles — non pris en charge. On n'exécute à la fois qu'élément par élément.
+- Exécuter des branches différentes en même temps dans une exécution et faire passer des choses entre elles — non pris en charge. Seules les exécutions pour les éléments d'une liste peuvent aller en même temps.
 - Un travail qui ne supporte pas que le format de définition change — il est encore en bêta.
 
 | Exemple | Comment le dessiner |
@@ -45,10 +45,10 @@ Quand il n’y a aucun flux, l’écran Flows montre un exemple. La personne ré
 
 ## Dessiner
 
-**Flows** dans la barre d'icônes ouvre un panneau où chaque hub a une ligne vers l'écran Flows, et cette ligne l'ouvre. S'il n'y a pas encore de flux, vous commencez de l'une de ces deux façons.
+**Flows** dans la barre d'icônes ouvre un panneau avec une ligne pour chaque hub. Appuyez sur une ligne pour ouvrir l'écran Flows de ce hub. S'il n'y a pas de flux, commencez de l'une de ces façons, ou avec `Start from this` ci-dessus.
 
 - **New flow…** — écrivez en langage courant ce que vous voulez faire : le [modèle d'assistance](highfive.md) dessine un brouillon sur le canevas. Les étapes sont Find → Choose → Changes → Check. Seuls les noms des nœuds et des sessions partent vers l'assistant avec votre texte ; les secrets et les jetons ne sont pas envoyés. Sans modèle d'assistance, vous partez d'un canevas vide.
-- **new flow** — donnez seulement un nom et dessinez vous-même sur un canevas vide.
+- **Blank flow** — donnez seulement un nom et dessinez vous-même sur un canevas vide.
 
 Le bouton d'ajout d'étape du canevas ouvre les types d'étapes.
 
@@ -63,16 +63,16 @@ L’étape choisie se modifie dans le panneau de droite. `Save` écrit le brouil
 
 ## Essayer, publier, exécuter
 
-- **Test run** — exécute le brouillon tel qu'il est. Toutes les commandes sont soumises à une personne.
+- **Test run** — exécute le brouillon tel qu'il est. Chaque commande demande d'abord. Tant que Cover est activé, il peut répondre pour certaines d'entre elles (voir plus bas).
 - **Publish** — compile le brouillon et place dans l'Inbox une approbation de publication. Une fois approuvé, l'en-tête porte `published` et l'empreinte (hash) de la version.
-- **Run** — exécute la version publiée approuvée. Pour l'exécuter selon un calendrier ou un webhook, utilisez run a flow dans `<hub> settings › Jobs` ([HighFive et Jobs](highfive.md)).
+- **Run** — exécute la version publiée approuvée. Pour l'exécuter selon un calendrier ou un webhook, utilisez lancer un flux dans `Réglages › Pendant votre absence › Tâches planifiées` ([HighFive et Jobs](highfive.md)).
 - **Export** — exporte la version approuvée sous forme d'exécutable qui tourne sans Quilt.
 
-Choisissez une exécution dans la liste du bas : le canevas montre le chemin qu'elle a suivi et où elle en est. Chaque étape passe par les règles d’approbation de son nœud. HighFive ne répond pas à votre place à la publication d'un flux, ni aux commandes de ses étapes. La question d'une étape humaine n'a de réponse que lorsque Cover est activé, et seulement dans la limite : un choix sans effet à l'extérieur est pris seul, et l'approbation avant d'écrire à l'extérieur ou la dernière confirmation ne sont choisies que pour une étape que vous avez sélectionnée et confiée avec `Hand to Cover` (voir « Quand il répond aux questions d'un flux et publie des commandes » dans [HighFive et Jobs](highfive.md)). La liste des exécutions montre pour chacune qui l'a lancée (vous, un terminal d'agent, une planification ou un webhook du hub, un autre flux) et si Cover a répondu. Un flux qui doit aller jusqu'au bout pendant votre absence ne doit donc pas contenir d'étape humaine.
+Choisissez une exécution dans la liste du bas : le canevas montre le chemin qu'elle a suivi et où elle en est. Chaque étape passe par les règles d’approbation de son nœud. Tant que Cover est activé, il peut aussi répondre à votre place à la publication d'un flux et aux commandes des étapes d'un flux. Il vous laisse une étape qui ne peut pas être annulée, du code qu'il ne peut pas lire (du code en pipe, ou une commande qui exécute un fichier de script) et le flux d'une autre personne (sauf si vous avez choisi de laisser Cover l'accepter), et il n'approuve une étape qui écrit à l'extérieur que si vous lui avez confié cette étape. Cover ne répond à la question d'une étape de personne que dans une exécution publiée, seulement tant qu'il est activé, et seulement dans sa limite. Seul, il prend un choix qui n'écrit rien à l'extérieur. Il approuve une écriture à l'extérieur, ou donne une dernière confirmation, seulement pour une étape que vous avez choisie et confiée avec `Confier à Cover` (voir « Quand il répond aux questions d'un flux et publie des commandes » dans [HighFive et Jobs](highfive.md)). La liste des exécutions montre pour chacune qui l'a lancée (vous, un terminal d'agent, une planification ou un webhook du hub, un autre flux) et si Cover a répondu. Ne mettez pas d'étape de personne dans un flux qui doit aller jusqu'au bout pendant votre absence.
 
 ## Exécuter un autre flux pour chaque élément : l’étape flow
 
-Une étape `flow` exécute un autre flux de ce hub (un sous-flux). Quand une étape précédente transmet une liste, elle l'exécute une fois par élément, autant à la fois que demandé, et quand tous ont fini elle transmet les résultats à l'étape suivante, dans l'ordre des éléments. Redessiner 94 écrans un par un, ou noter de nombreuses exécutions côte à côte, tient en une étape.
+Une étape `flow` exécute un autre flux de ce hub (un sous-flux). Quand une étape précédente transmet une liste, l'étape `flow` exécute le sous-flux une fois par élément, autant à la fois que demandé, et quand tous ont fini elle transmet les résultats à l'étape suivante, dans l'ordre des éléments. Redessiner 94 écrans un par un, ou noter de nombreuses exécutions côte à côte, tient en une étape.
 
 Ce que vous choisissez dans l'inspecteur :
 
@@ -84,7 +84,7 @@ Ce que vous choisissez dans l'inspecteur :
 | at once | Combien d'exécutions à la fois, de 1 à la limite de ce hub |
 | when one fails | `Stop all` (plus aucune ne démarre, celles en cours s'arrêtent et cette étape échoue) ou `Go on` (toutes s'exécutent et les échecs figurent dans le résultat) |
 
-- L'étape suivante reçoit `{ items, done, failed, stopped, results }` ; `results` contient la dernière sortie de chaque enfant dans l'ordre des éléments. Pour prendre un autre chemin quand certains ont échoué, placez un `if` après et regardez `out.failed`. Un résultat de plus de 1MB ne garde que l'id de l'exécution au lieu de la sortie.
+- L'étape suivante reçoit `{ items, done, failed, stopped, results }` ; `results` contient la dernière sortie de chaque enfant dans l'ordre des éléments. Pour prendre un autre chemin quand certains ont échoué, placez un `if` après l'étape `flow` et regardez `out.failed`. Un résultat de plus de 1MB ne garde que l'id de l'exécution au lieu de la sortie.
 - Les étapes d'un enfant suivent les règles d’approbation et les approbations du flux enfant ; l'approbation du parent ne les remplace pas. Les agents des exécutions simultanées se partagent les limites de leur abonnement.
 - **Test run** exécute les brouillons des enfants comme essais. **Publish** fige dans la version publiée du parent la version de l'enfant approuvée à ce moment, et le What it runs de l'approbation de publication montre les flux appelés et leurs versions sous `Flows it calls`. La publication est refusée tant qu'un enfant n'a pas de version approuvée.
 - Un flux qui s'appelle lui-même, une boucle d'appels qui revient et des appels de plus de 3 niveaux sont refusés à l'enregistrement, et la liste des problèmes donne la même raison.
@@ -92,15 +92,27 @@ Ce que vous choisissez dans l'inspecteur :
 - Les questions et commandes des enfants d'une même exécution parente se regroupent dans l'Inbox en une ligne, `<flux parent> · N questions`, qui s'ouvre d'un clic.
 - Arrêter le parent, ou atteindre sa limite de temps, arrête les enfants en cours. Au redémarrage du hub, il reprend à partir des éléments pas encore lancés. Une étape `flow` ne peut pas être exportée avec Export.
 
-Les deux limites se trouvent dans `<hub> settings › Flows` : celle d'une étape (16 si vide) et celle de tout le hub (32 si vide). Les exécutions au-delà attendent une place, et leur étape le signale. Dans le terminal, `hubctl flow runs` affiche la même ligne et `hubctl flow children <run> [--failed]` le tableau des enfants.
+Les deux limites se trouvent dans `Réglages › Pendant votre absence › Flux` : celle d'une étape (16 si vide) et celle de tout le hub (32 si vide). Les exécutions au-delà attendent une place, et leur étape le signale. Dans le terminal, `hubctl flow runs` affiche la même ligne et `hubctl flow children <run> [--failed]` le tableau des enfants.
 
 ## Valeurs des étapes précédentes dans une commande
 
 `{{out.text}}` dans la ligne d'une commande insère une valeur de l'étape précédente. La valeur entre comme du texte : avec ou sans guillemets, elle arrive telle quelle au programme, et une commande qu'elle contient ne s'exécute pas.
 
-Là où une valeur ne pourrait être lue que comme une commande, la publication et l'exécution de test sont refusées, avec l'étape, l'endroit et la façon de l'écrire. Ce sont les accents graves, les here-documents, `${ }` et les calculs, le nom du programme exécuté, le texte que `eval`, `sh -c`, `awk`, `sed`, `sqlite3` ou `ssh` lisent comme du code, et un pipe vers un shell ou vers un programme écrit seulement par une variable. Passez la valeur en argument : `sh -c 'echo "$1"' sh {{out.text}}`.
+Là où une valeur ne pourrait être lue que comme une commande, la publication et l'exécution de test sont refusées, avec l'étape, l'endroit et la façon de l'écrire. Ce sont :
 
-Certaines lignes ne sont pas refusées alors que leur programme peut exécuter la valeur : un programme qui lit ses propres arguments comme du code (`make NAME={{out.text}}`, un script qui utilise `eval`, `sh -c 'eval "$1"' sh {{out.text}}`) et une image dont la valeur nomme le programme (`docker run image {{out.text}}`). N'y mettez pas de texte venu de l'extérieur. Sur un nœud joint par ssh dont le shell de connexion est csh ou tcsh, ce qui suit un saut de ligne dans une valeur s'exécute comme une commande, quelle que soit la ligne : changez le shell de ce compte, ou n'y envoyez pas de valeur avec un saut de ligne.
+- les accents graves, les here-documents, `${ }` et les calculs
+- le nom du programme exécuté
+- le texte que `eval`, `sh -c`, `awk`, `sed`, `sqlite3` ou `ssh` lisent comme du code
+- un pipe vers un shell ou vers un programme désigné seulement par une variable
+
+Passez la valeur en argument : `sh -c 'echo "$1"' sh {{out.text}}`.
+
+Certaines lignes ne sont pas refusées alors que leur programme peut exécuter la valeur :
+
+- un programme qui lit ses propres arguments comme du code (`make NAME={{out.text}}`, un script à vous qui utilise `eval`, `sh -c 'eval "$1"' sh {{out.text}}`)
+- une image dont la valeur nomme le programme (`docker run image {{out.text}}`)
+
+N'y mettez pas de texte venu de l'extérieur. Sur un nœud joint par ssh dont le shell de connexion est csh ou tcsh, ce qui suit un saut de ligne dans une valeur s'exécute comme une commande, quelle que soit la ligne : changez le shell de ce compte, ou n'y envoyez pas de telles valeurs.
 
 Une valeur peut faire jusqu'à 128 Ko sur cet ordinateur, 64 Ko dans un nœud ou un conteneur et 31 Ko sous Windows. Au-delà, elle n'est pas coupée : l'étape échoue et dit pourquoi. Lisez les grandes valeurs sur stdin. Une valeur qui commence par `-` peut être lue comme une option ; mettez `--` devant si le programme l'accepte.
 
@@ -109,7 +121,7 @@ Une valeur peut faire jusqu'à 128 Ko sur cet ordinateur, 64 Ko dans un nœud ou
 L'inspecteur d'une étape de commande et d'une étape pipe a deux champs pour choisir où l'étape s'exécute.
 
 - **Sur quel ordinateur** — cet ordinateur, ou un autre ordinateur de ce hub. Un ordinateur en lecture seule est affiché désactivé, car aucune commande n'y tourne.
-- **Quel degré d'isolation** — trois choix, de la séparation la plus faible à la plus forte.
+- **Degré d’isolation** — trois choix, de la séparation la plus faible à la plus forte.
   - **Local** — s'exécute sur cet ordinateur lui-même. Sur cet ordinateur, elle peut aussi s'exécuter dans un nœud de dossier.
   - **Conteneur** — s'exécute dans un nœud conteneur de cet ordinateur. Un conteneur marqué modèle (Template) donne une copie neuve à chaque exécution, supprimée quand l'exécution réussit et gardée 24 heures quand elle échoue. Un pipe peut aussi utiliser le conteneur propre du flux.
   - **Machine virtuelle** — s'exécute dans un nœud machine virtuelle de cet ordinateur. La règle du modèle est la même que pour un conteneur.
@@ -118,13 +130,13 @@ Sur un autre ordinateur, seul Local est proposé. Un pipe s'exécute sur cet ord
 
 ## Sur une machine neuve à chaque exécution : fresh
 
-Une étape qui tourne dans un nœud (une étape agent, une étape command qui tourne `in a node`, une étape pipe dont le lieu est un nœud) affiche **A fresh copy for each run** dans l’inspecteur quand ce nœud est un modèle. Activez-le : chaque exécution reçoit sa propre copie du nœud, partagée par ses étapes fresh. Deux exécutions simultanées ont deux machines, leurs fichiers ne se mélangent donc jamais ; les enfants d’un sous-flux (étape flow) sont aussi des exécutions, chaque élément a donc sa copie.
+Quand un nœud est un modèle, une étape qui y tourne affiche **A fresh copy for each run** dans l’inspecteur. Cela vaut pour une étape agent, une étape command et une étape pipe dont le lieu est un nœud. Activez-le : chaque exécution reçoit sa propre copie du nœud, partagée par les étapes fresh de cette exécution. Deux exécutions simultanées ont deux machines, leurs fichiers ne se mélangent donc jamais ; les enfants d’un sous-flux (étape flow) sont aussi des exécutions, chaque élément a donc sa copie.
 
 - L’approbation de publication montre dans What it runs une ligne `Fresh machines` : quels modèles sont copiés, et combien au plus à la fois.
 - La copie d’une exécution réussie est supprimée aussitôt ; celle d’une exécution échouée est gardée 24 heures pour que vous puissiez regarder dedans (→ Template dans [Nœuds](pieces.md)).
 - Une étape marquée fresh sur un nœud qui n’est pas un modèle tourne sur le nœud lui-même, et le résumé de publication le dit.
 
-**Un pipe dans un nœud.** Choisissez `a node` comme lieu d’une étape pipe et désignez le nœud : le pipe est construit et exécuté dans ce nœud avec ses propres outils (un venv pour python, node_modules pour node, go build pour go). La même version n’est pas reconstruite. S’il manque le runtime dans le nœud, l’étape échoue avec par exemple `python3 is not in piece <nœud>`. Une étape pipe qui tourne dans un nœud est laissée hors d’un Export.
+**Un pipe dans un nœud.** Choisissez le nœud dans `Sur quel ordinateur`, `Degré d’isolation` et `Dans quoi` d’une étape pipe, et le pipe est construit et exécuté dans ce nœud avec ses propres outils (un venv pour python, node_modules pour node, go build pour go). La même version n’est pas reconstruite. S’il manque le runtime dans le nœud, l’étape échoue avec par exemple `python3 is not in node <nœud>`. Une étape pipe qui tourne dans un nœud est laissée hors d’un Export.
 
 ## Partager avec un hub relié : Share…
 
@@ -145,6 +157,6 @@ Un flux envoyé par un autre hub arrive dans l'Inbox comme ligne `flow`. Même s
   - `Fill it in myself` : ouvre l'écran de réception, où vous remplissez vous-même les champs arrivés vides. Les champs préremplis parce que les noms correspondent sont marqués `check needed`. Si un flux du même nom existe déjà, vous le mettez en place sous un autre nom ou comme nouveau brouillon de ce flux.
 - **Decline** — ferme sans rien garder. Sans décision dans la journée, il se ferme de lui-même.
 
-Pour vérifier ce qu'un terminal a mis en place, regardez le tableau de la ligne (ce qui a été rempli et comment), puis choisissez `Approve`, `Send back…` (le renvoie au même terminal avec une note), `Fill it in myself` ou `Later`. Quel que soit le chemin, seul un brouillon est mis en place : il ne s'exécute qu'après l'approbation de publication de ce hub, et chaque étape suit les règles d’approbation de ce hub. HighFive ne répond pas aux propositions de flux.
+Pour vérifier ce qu'un terminal a mis en place, regardez le tableau de la ligne (ce qui a été rempli et comment), puis choisissez `Approve`, `Send back…` (le renvoie au même terminal avec une note), `Fill it in myself` ou `Later`. Quel que soit le chemin, seul un brouillon est mis en place : il ne s'exécute qu'après l'approbation de publication de ce hub, et chaque étape suit les règles d’approbation de ce hub. Tant que Cover est activé, il peut mettre en place de lui-même une proposition comme brouillon quand elle vient de votre propre ordinateur (ou de celui d'une autre personne, si vous avez choisi de laisser Cover l'accepter), qu'il ne reste rien à remplir et qu'aucun flux de ce nom n'existe encore ici. Il vous laisse les autres.
 
 Dans le terminal, `hubctl flow offers` montre les propositions en attente, et `offers accept <id> --map <fichier>` et `offers decline <id> --note <texte>` en décident.

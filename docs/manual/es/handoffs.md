@@ -22,18 +22,18 @@ El trabajo que pasa una sesión se reúne en la pestaña **Handed out** y en la 
 
 ### Primero: abrir este hub
 
-Para que otro hub pueda llegar, los dos hubs tienen que escuchar en la red privada. Si pulsas `let other devices in` en el grupo Other devices de `This device › Install and update`, el hub escucha en la dirección de Tailscale de esta máquina y se reinicia una vez. Una máquina sin Tailscale, y Reach, que cambia cómo se llega al hub, están en [Móviles y dispositivos](phone.md).
+Para que un hub pueda llegar a otro, los dos hubs tienen que escuchar en la red privada. Si pulsas `dejar entrar a otros dispositivos` en el grupo Otros dispositivos de `Ajustes › Instalación, actualización y copia`, el hub escucha en la dirección de Tailscale de esta máquina y se reinicia una vez. Para una máquina sin Tailscale, y para Reach, que cambia cómo se llega al hub, consulta [Móviles y dispositivos](phone.md).
 
 ### Buscar, elegir, pedir y obtener permiso
 
-Abre la cuarta parada de `This device › Setup`, **Other devices & hubs**, y elige `Connect a hub`. Todas las entradas para conectar abren esta misma parada: `Connect a hub` en la paleta de comandos, el `+` del panel Hubs, el mismo botón en la cabecera de `This device › Hubs here` y de `<hub> settings › Connections`, `This device › Connect to a hub` y connection en la franja inferior de la pantalla la abren con esa rama ya elegida. Abierta desde una de ellas, empieza en Choose (se salta Find), su cabecera dice `Setup · station 4 of 4 · opened from <that place>`, y el botón para volver (`Back to <that place>`) regresa allí. La pantalla de conexión está dentro de Choose, en esa parada, y la línea `Connected now: …` debajo señala lo que ya está conectado, en `<hub> settings › Incoming: connected here`. En el móvil no se puede elegir esta rama; la conexión se hace en la máquina donde está el hub.
+Abre la cuarta parada de `Ajustes › Inicio`, **Otros dispositivos y hubs**, y elige `Conectar otro hub`. Todas las entradas para conectar abren esta misma parada con esa rama ya elegida. Las entradas son `Conectar un hub` en la paleta de comandos, el `+` del panel Hubs, el mismo botón en la cabecera de `Ajustes › Dispositivos y otros hubs › Hubs que abre esta app` y de `Ajustes › Dispositivos y otros hubs`, `Ajustes › Dispositivos y otros hubs › Conectar a un hub` y conexión en la franja inferior de la pantalla. Cuando abres la parada desde uno de esos sitios, su cabecera dice `Setup · estación 4 de 4 · abierto desde <ese lugar>`, y el botón para volver (`Volver a <ese lugar>`) te devuelve a ese lugar. La pantalla tiene cuatro pasos: Buscar, Comprobar quién, Permisos y Probar. Lo que ya está conectado está en `Ajustes › Dispositivos y otros hubs › Otros hubs`. En el móvil no se puede elegir esta rama; conecta desde una máquina que tenga un hub.
 
-1. **Buscar.** El hub pregunta a las máquinas de la red privada si Quilt responde. Cada fila muestra la máquina, el sistema operativo, la versión de Quilt y el estado (`answers`, `no answer`, `offline`, `connected`, `this machine`). Si la red no es Tailscale, escribe las direcciones en `addresses to ask`.
-2. **Elegir.** Pulsa `connect` y elige de quién es esa máquina (`Mine` o `Someone else's`) y qué permitir.
-   - **Full trust, both ways**: cada lado lee las sesiones, el Inbox y el registro del otro, el trabajo enviado se ejecuta al instante, y usa las terminales, los archivos, los nodos y los ajustes. La máquina de otra persona no recibe nodos ni ajustes.
-   - **Send work, ask first**: cada lado solo puede pasar trabajo a las sesiones del otro, y ese trabajo espera en el Inbox del otro lado hasta que lo dejen pasar. No hay pantallas ni terminales.
-3. **Pedir.** Al pulsar `ask <el otro>`, ves cuatro dígitos y el tiempo que queda. La petición entra en el Inbox del otro hub, y llega una notificación push al móvil emparejado con ese hub.
-4. **Permitir.** La persona del otro lado ve en esa fila de su Inbox quién lo pide, qué se permite en cada dirección y los cuatro dígitos, y si coinciden con los de tu pantalla, pulsa `allow`. Tu pantalla cambia a `connected`. Si lo rechaza con `deny` o nadie responde en 10 minutos, no cambia nada. Entonces la ventana de tu lado muestra lo que cada lado puede hacer: lo que el otro hub puede hacer aquí se cambia ahí mismo, y lo que este hub puede hacer allí lo decide la persona del otro lado, así que solo se muestra. `Done` guarda el cambio y cierra; `Keep the defaults` cierra con lo que se permitió.
+1. **Buscar.** El hub pregunta a las máquinas de la red privada si Quilt responde. Cada fila muestra la máquina, el sistema operativo, la versión de Quilt y, o bien un botón `Elegir`, o bien un estado (`Ya conectado`, `Sin Quilt`, `Desconectado`, `Otra clave`). Si la red no es Tailscale, escribe las direcciones en `Direcciones donde buscar`, bajo `Avanzado — una dirección que no aparece · un hub sin la app · un código de conexión`.
+2. **Elegir.** Pulsa `Elegir`, comprueba de qué hub se trata y pulsa `Siguiente`. Luego elige de quién es esa máquina (`Mío` o `De otra persona`) y, bajo `¿Cuánto?`, qué permitir.
+   - **Todo en ambos sentidos**: cada lado lee las sesiones, el Inbox y el registro del otro, el trabajo enviado se ejecuta al instante, y usa las terminales, los archivos, los nodos y los ajustes. La máquina de otra persona no recibe nodos ni ajustes.
+   - **Solo enviar trabajo**: cada lado solo puede pasar trabajo a las sesiones del otro, y ese trabajo espera en el Inbox del otro lado hasta que lo dejen pasar. No hay pantallas ni terminales.
+3. **Pedir.** Al pulsar `Preguntar a <el otro>`, aparecen cuatro dígitos y el tiempo que queda. La petición entra en el Inbox del otro hub, y llega una notificación push a los móviles emparejados con ese hub.
+4. **Permitir.** La persona del otro lado ve en esa fila de su Inbox quién lo pide, qué se permite en cada dirección y los cuatro dígitos. Si los dígitos son los mismos que en la pantalla de este lado, pulsa `Permitir`. La pantalla de este lado cambia a `Conectado con <el otro>`. Si pulsa `Decir que no`, o nadie responde en 10 minutos, no cambia nada. Entonces la ventana de este lado muestra lo que puede hacer cada lado. Los botones son `Abrir <el otro>` (o `Hecho` cuando no hay pantalla que abrir) y `Conectar otro`. Lo permitido se cambia más tarde, en la tarjeta del hub.
 
 ![Conectar otro hub con Send work, ask first: cada lado solo puede pasar trabajo a las sesiones del otro, y ese trabajo espera en el Inbox hasta que se le deja pasar.](/captures/guide/handoffs.webp)
 
@@ -41,48 +41,48 @@ Aunque sean máquinas tuyas, no se conectan sin el permiso del otro lado. No tod
 
 ### ¿Tu máquina o la de otra persona?
 
-Si eliges `Someone else's`, el grupo cambia a Send work, ask first. Si vas a dar las terminales de esta máquina a la máquina de otra persona, aparece una advertencia una vez. Significa que cualquiera que use esa máquina podrá abrir una shell en esta y ejecutar cualquier cosa como tú. Tienes que confirmarlo pulsando `give <el otro> this machine's terminals` para poder pedirlo. Cada hub guarda esta marca solo en su lado.
+Si eliges `De otra persona`, la opción cambia a Solo enviar trabajo. Si vas a dar las terminales de esta máquina a la máquina de otra persona, aparece una advertencia una vez. Significa que cualquiera que use esa máquina podrá abrir una shell en esta y ejecutar cualquier cosa como tú. Tienes que confirmarlo pulsando `dar a <el otro> los terminales de esta máquina` para poder pedirlo. Cada hub guarda la marca `De otra persona` solo en su lado.
 
 ### Elegir elemento por elemento
 
-Si despliegas `choose each item`, activas y desactivas los elementos uno a uno para cada dirección (del otro → a este, de este lado → al otro). Todos los elementos están desactivados hasta que los activas.
+Si eliges `Elegir uno a uno`, activas y desactivas los elementos uno a uno para cada dirección (del otro → a este, de este lado → al otro). Los elementos empiezan como los dejó la opción elegida antes.
 
 | Grupo | Elemento | Significado |
 |---|---|---|
 | Read | sessions | La lista de sesiones del otro y su estado |
 | | Inbox | Lo que espera entre los dos hubs |
 | | activity | La salida y el historial de conversaciones |
-| Write | send work | Pasar trabajo: `off`, `held in Inbox` (espera en el Inbox hasta que lo dejen pasar), `runs at once` (se ejecuta al instante) |
+| Write | send work | Pasar trabajo: `No se acepta`, `Espera en la bandeja de entrada` (hasta que lo dejen pasar), `Se ejecuta al momento` (se ejecuta enseguida) |
 | | terminals | La shell de esa máquina |
 | | files | Enviar archivos a esa máquina. Los archivos que envía otra persona esperan en el Inbox ([Enviar archivos](files.md)) |
 | | nodes | Crear, cambiar y ejecutar nodos, incluidas las decisiones del Inbox |
 | | settings | Los ajustes |
 
-La máquina de otra persona no recibe nodes ni settings de esta máquina, y esos dos campos están bloqueados con su motivo. Ampliar lo que el otro puede hacer en este lado le corresponde a la persona de este lado, así que desde la pantalla del otro lado solo se puede reducir.
+La máquina de otra persona no recibe nodes ni settings de esta máquina, y esos dos campos están bloqueados y muestran el motivo. Ampliar lo que el otro puede hacer en este lado le corresponde a la persona de este lado, así que desde la pantalla del otro lado solo se puede reducir.
 
 ## Después de conectar
 
-El hub conectado entra como una fila en el panel Hubs, y aparece como **tarjeta de conexión** arriba de `<hub> settings › Incoming: connected here`. La tarjeta dice cuándo y por qué vía (la misma máquina, Tailscale directo · por relé) se conectó, y tiene dos frases: "de este lado → al otro" y "del otro → a este".
+El hub conectado entra como una fila en el panel Hubs, y aparece como **tarjeta de conexión** en `Ajustes › Dispositivos y otros hubs › Otros hubs`. La tarjeta dice cuándo y por qué vía (la misma máquina, Tailscale directo o por relé) se conectó, y tiene dos frases: "de este lado → al otro" y "del otro → a este".
 
-- `change` cambia los permisos. Lo que este lado puede hacer en el otro solo se puede reducir; ampliarlo lo hace la persona del otro lado.
-- `cut off` pregunta una vez y borra, en los dos hubs, el token del otro y su lugar en el panel Hubs.
+- `Cambiar permisos…` cambia los permisos. Lo que este lado puede hacer en el otro solo se puede reducir; ampliarlo lo hace la persona del otro lado.
+- `Desconectar…` pregunta una vez y borra, en los dos hubs, el token del otro y su lugar en el panel Hubs.
 
-**Cuando cambia una dirección.** Los hubs conectados se reconocen por sus claves e intercambian las direcciones en las que se les llega cada vez que se saludan. Cuando uno cambia su perfil de red en Reach, comunica su nueva dirección a los hubs conectados al momento. Una conexión que no se encuentra en ninguna parte se queda en su tarjeta con su dirección antigua. Escribe la nueva dirección en esa tarjeta y pulsa `use this address`: el hub pregunta al que alcanzó las direcciones actuales de los demás hubs conectados y arregla también los perdidos. Si hay dos o más perdidos, una línea encima de las tarjetas lo dice; basta con arreglar uno. Una dirección que responde con otra clave no se acepta.
+**Cuando cambia una dirección.** Los hubs conectados se reconocen por sus claves. Cada vez que se saludan, intercambian las direcciones en las que se les puede llegar. Cuando uno cambia su perfil de red en Reach, comunica su nueva dirección a los hubs conectados al momento. Un hub que no se encuentra en ninguna dirección se queda en su tarjeta con su dirección antigua. Escribe la nueva dirección en esa tarjeta y pulsa `Usar esta dirección`. Entonces el hub pregunta al hub que alcanzó las direcciones actuales de los demás hubs conectados y arregla también las conexiones perdidas. Si hay dos o más perdidos, una línea encima de las tarjetas lo dice; basta con arreglar uno. Una dirección que responde con otra clave no se acepta.
 
-**Un hub conectado con Send work.** Como no se abren sus pantallas, su fila en el panel Hubs lleva `sends work only` y no se abre al pulsarla. El trabajo se envía desde el final de la lista `Send…` del Inbox (`<hub>/<sesión> · sends work only`). Se ejecuta cuando la persona de ese lado lo deja pasar, y cuando llega la respuesta, aparece en For you de este lado. Si lo rechaza, se cierra con su nota; si no llega en un día, se cierra como cancelado.
+**Un hub conectado con Send work.** Como no se abren sus pantallas, su fila en el panel Hubs lleva `sends work only` y no se abre al pulsarla. El trabajo se envía desde el final de la lista `Send…` del Inbox (`<hub>/<sesión> · sends work only`). El trabajo se ejecuta cuando la persona de ese lado lo deja pasar, o cuando lo hace su Cover: eso solo ocurre si eligió que Cover acepte lo que envían las máquinas de otras personas ([HighFive y Jobs](highfive.md)). Cuando llega la respuesta, aparece en For you de este lado. Si lo rechaza, se cierra con su nota; si no llega en un día, se cierra como cancelado.
 
 ## Por dónde llega un mensaje
 
 Adónde va el trabajo enviado a una terminal de un hub conectado depende de si esa terminal está abierta a otros hubs.
 
-- **Terminales abiertas y cerradas.** En la edición del tema (topic) de la cabecera de la terminal está el interruptor `Show in other hubs' Inbox`. Si lo activas, los otros hubs ven esa terminal con su proyecto y su tema, y lo que envían llega a esa terminal. Si lo desactivas (por defecto), los otros hubs solo ven su nombre como `closed`, y el trabajo enviado espera a una persona en el Inbox de este lado (`held`). La persona lo deja pasar a esa terminal o a otra sesión con `Let in`, o lo rechaza con `Refuse…`.
+- **Terminales abiertas y cerradas.** En la edición del tema (topic) de la cabecera de la terminal está el interruptor `Mostrar en el Inbox de otros hubs`. Si lo activas, los otros hubs ven esa terminal con su proyecto y su tema, y lo que envían llega a esa terminal. Si lo desactivas (por defecto), los otros hubs solo ven su nombre como `closed`, y el trabajo enviado espera a una persona en el Inbox de este lado (`held`). La persona lo deja pasar a esa terminal o a otra sesión con `Let in`, o lo rechaza con `Refuse…`. Cover nunca deja pasar lo que otra persona envía a una terminal cerrada.
 - **Entre tus máquinas, directo.** Lo que llega de otra máquina tuya conectada con Full trust entra directamente, incluso en una terminal cerrada.
 - **Enviar a la persona.** `<hub> — its person` en `Send…`, o el `hub_send` de un agente (con destino `<hub>/person`), no va a una sesión sino a la persona de ese hub. Aparece como una fila `message` en el Inbox del lado que recibe, y no entra en ninguna sesión hasta que esa persona elige entre `Done` (leído; el trabajo del lado que envía se cierra), `Reply…` (la respuesta va al lado que envía) y `Hand to a terminal…` (lo pasa a una terminal de ese lado).
 - **Hasta dónde ha llegado.** En el chip Agents del Inbox del lado que envía, el trabajo abierto dice dónde está ahora con frases como `on its way to <hub>`, `waits for the person on <hub>` o `delivered, not answered yet` ([Inbox](inbox.md)). Si el hub del otro lado lo rechaza, llega con el motivo al Inbox y como notificación.
 
 ## Un hub sin app, con un código
 
-Un servidor Linux sin pantalla o un hub de Windows puesto en marcha con `install.ps1` no tienen pantalla para recibir la petición. Estos hubs se conectan pegando un código en el campo plegado del final de la pantalla Connect, `a hub without the app (a server, a Windows hub)`.
+Un servidor Linux sin pantalla o un hub de Windows puesto en marcha con `install.ps1` no tienen pantalla para recibir la petición. Estos hubs se conectan pegando un código en `Hub sin la app`, dentro del plegable `Avanzado — una dirección que no aparece · un hub sin la app · un código de conexión`, al final de la pantalla Connect.
 
 | Hub | En ese lado | Código |
 |---|---|---|

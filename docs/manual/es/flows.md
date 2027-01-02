@@ -24,7 +24,7 @@ Usa un flujo cuando un trabajo pasa por los mismos pasos cada vez: lo dibujas un
 
 - Trabajo de una sola vez — es más rápido decírselo a un agente.
 - Exploración cuyo siguiente paso no se puede saber de antemano (depuración, pensar un diseño) — encaja mejor una sesión de agente.
-- Ejecutar ramas distintas a la vez dentro de una ejecución y pasarse cosas entre ellas — no está soportado. Solo se ejecuta a la vez elemento por elemento.
+- Ejecutar ramas distintas a la vez dentro de una ejecución y pasarse cosas entre ellas — no está soportado. Solo las ejecuciones de los elementos de una lista pueden ir a la vez.
 - Trabajo que no tolera que cambie el formato de la definición — sigue en beta.
 
 | Ejemplo | Cómo dibujarlo |
@@ -45,10 +45,10 @@ Si no hay ningún flujo, la pantalla Flows muestra un ejemplo. La persona escrib
 
 ## Dibujar
 
-**Flows** en la barra de iconos abre un panel con, por cada hub, una fila hacia la pantalla Flows, y esa fila la abre. Si no hay flujos, empiezas de una de estas dos formas.
+**Flows** en la barra de iconos abre un panel con una fila por cada hub. Pulsa una fila para abrir la pantalla Flows de ese hub. Si no hay flujos, empiezas de una de estas formas, o con `Start from this`, más arriba.
 
 - **New flow…**: escribes con palabras normales lo que quieres hacer y el [modelo auxiliar](highfive.md) dibuja un borrador en el lienzo. Los pasos son Find → Choose → Changes → Check. Al modelo auxiliar solo le llegan, junto con tus palabras, los nombres de los nodos y las sesiones; no se le envían valores secretos ni tokens. Si no hay modelo auxiliar, empiezas con un lienzo vacío.
-- **new flow**: solo le das un nombre a un lienzo vacío y lo dibujas tú.
+- **Blank flow**: solo le das un nombre a un lienzo vacío y lo dibujas tú.
 
 El botón de añadir paso del lienzo abre los tipos de paso.
 
@@ -63,16 +63,16 @@ El paso elegido se edita en el panel de la derecha. `Save` escribe el borrador e
 
 ## Probar, publicar y ejecutar
 
-- **Test run**: ejecuta el borrador tal como está. Todos los comandos se le preguntan a una persona.
+- **Test run**: ejecuta el borrador tal como está. Cada comando pregunta primero. Con Cover activado, Cover puede responder algunos (más abajo).
 - **Publish**: compila el borrador y pone en el Inbox una aprobación de publicación. Cuando se aprueba, la cabecera muestra `published` y el hash de la versión.
-- **Run**: ejecuta la versión publicada y aprobada. Para ejecutarlo según un horario o un webhook, usa run a flow en `<hub> settings › Jobs` ([HighFive y Jobs](highfive.md)).
+- **Run**: ejecuta la versión publicada y aprobada. Para ejecutarlo según un horario o un webhook, usa ejecutar un flujo en `Ajustes › Mientras no estás › Tareas programadas` ([HighFive y Jobs](highfive.md)).
 - **Export**: exporta la versión aprobada como un ejecutable que funciona sin Quilt.
 
-Si eliges una ejecución en la lista de abajo, el lienzo muestra el camino que recorrió esa ejecución y dónde está ahora. Cada paso pasa por las reglas de aprobación de su nodo. HighFive no responde por ti a la publicación de un flujo ni a los comandos de sus pasos. La pregunta de un paso de persona solo se responde cuando Cover está activado y dentro del límite: una opción sin efecto fuera la elige solo, y la aprobación antes de escribir fuera o la confirmación final solo las elige en un paso que escogiste y confiaste con `Hand to Cover` (véase «Cuándo responde preguntas de flujos y publica órdenes» en [HighFive y Jobs](highfive.md)). La lista de ejecuciones muestra de cada una quién la inició (tú, un terminal de agente, una programación o un webhook del hub, otro flujo) y si Cover respondió. No pongas pasos de persona en un flujo que tenga que ejecutarse hasta el final mientras no estás.
+Si eliges una ejecución en la lista de abajo, el lienzo muestra el camino que recorrió esa ejecución y dónde está ahora. Cada paso pasa por las reglas de aprobación de su nodo. Con Cover activado, también puede responder por ti a la publicación de un flujo y a los comandos de sus pasos. Te deja a ti un paso que no se puede deshacer, código que no puede leer (código en tubería, o un comando que ejecuta un archivo de script) y el flujo de otra persona (salvo que hayas elegido que Cover lo acepte), y solo aprueba un paso que escribe fuera cuando le confiaste ese paso. Cover responde la pregunta de un paso de persona solo en una ejecución publicada, solo mientras está activado y solo dentro de su límite. Por sí solo elige una opción que no escribe nada fuera. Aprueba una escritura fuera, o da una confirmación final, solo en un paso que escogiste y confiaste con `Confiar a Cover` (véase «Cuándo responde preguntas de flujos y publica órdenes» en [HighFive y Jobs](highfive.md)). La lista de ejecuciones muestra de cada una quién la inició (tú, un terminal de agente, una programación o un webhook del hub, otro flujo) y si Cover respondió. No pongas pasos de persona en un flujo que tenga que ejecutarse hasta el final mientras no estás.
 
 ## Ejecutar otro flujo por cada elemento: el paso flow
 
-Un paso `flow` ejecuta otro flujo de este hub (un subflujo). Cuando un paso anterior pasa una lista, lo ejecuta una vez por elemento, tantos a la vez como se indique, y cuando todos terminan pasa los resultados al paso siguiente, en el orden de los elementos. Volver a dibujar 94 pantallas una a una, o calificar muchas ejecuciones en paralelo, cabe en un paso.
+Un paso `flow` ejecuta otro flujo de este hub (un subflujo). Cuando un paso anterior pasa una lista, el paso `flow` ejecuta el subflujo una vez por elemento, tantos a la vez como se indique, y cuando todos terminan pasa los resultados al paso siguiente, en el orden de los elementos. Volver a dibujar 94 pantallas una a una, o calificar muchas ejecuciones en paralelo, cabe en un paso.
 
 Lo que eliges en el inspector:
 
@@ -84,7 +84,7 @@ Lo que eliges en el inspector:
 | at once | Cuántas ejecuciones van a la vez, de 1 al límite de este hub |
 | when one fails | `Stop all` (no se inician más, se detienen las que corren y este paso falla) o `Go on` (se ejecutan todas y los fallos van en el resultado) |
 
-- El paso siguiente recibe `{ items, done, failed, stopped, results }`; `results` guarda la última salida de cada hijo en el orden de los elementos. Para tomar otro camino cuando alguno falló, pon un `if` detrás y mira `out.failed`. Un resultado de más de 1MB guarda solo el id de la ejecución en lugar de la salida.
+- El paso siguiente recibe `{ items, done, failed, stopped, results }`; `results` guarda la última salida de cada hijo en el orden de los elementos. Para tomar otro camino cuando alguno falló, pon un `if` detrás del paso `flow` y mira `out.failed`. Un resultado de más de 1MB guarda solo el id de la ejecución en lugar de la salida.
 - Los pasos de un hijo siguen las reglas de aprobación y las aprobaciones del flujo hijo; la aprobación del padre no las sustituye. Los agentes de ejecuciones simultáneas comparten los límites de su suscripción.
 - **Test run** ejecuta los borradores de los hijos como prueba. **Publish** fija en la versión publicada del padre la versión del hijo aprobada en ese momento, y el What it runs de la aprobación de publicación muestra los flujos que llama y sus versiones bajo `Flows it calls`. Si un hijo no tiene versión aprobada, la publicación se rechaza.
 - Un flujo que se llama a sí mismo, un ciclo de llamadas que vuelve y las llamadas de más de 3 niveles se rechazan al guardar, y la lista de problemas da el mismo motivo.
@@ -92,15 +92,27 @@ Lo que eliges en el inspector:
 - Las preguntas y comandos de los hijos de una ejecución padre se juntan en el Inbox en una línea, `<flujo padre> · N questions`, que se abre al pulsarla.
 - Detener el padre, o el límite de tiempo del padre, detiene los hijos que corren. Cuando el hub vuelve a arrancar, sigue desde los elementos aún no iniciados. Un paso `flow` no se puede exportar con Export.
 
-Los dos límites están en `<hub> settings › Flows`: el de un paso (16 si está vacío) y el de todo el hub (32 si está vacío). Las ejecuciones que pasan del límite esperan a que haya sitio, y su paso lo indica. En la terminal, `hubctl flow runs` muestra la misma línea y `hubctl flow children <run> [--failed]` la tabla de los hijos.
+Los dos límites están en `Ajustes › Mientras no estás › Flujos`: el de un paso (16 si está vacío) y el de todo el hub (32 si está vacío). Las ejecuciones que pasan del límite esperan a que haya sitio, y su paso lo indica. En la terminal, `hubctl flow runs` muestra la misma línea y `hubctl flow children <run> [--failed]` la tabla de los hijos.
 
 ## Valores de pasos anteriores en un comando
 
 `{{out.text}}` en la línea de un comando inserta un valor del paso anterior. El valor entra como texto: con o sin comillas, llega al programa tal cual, y un comando que contenga no se ejecuta.
 
-Si en un lugar el valor solo puede leerse como un comando, la publicación y la ejecución de prueba se rechazan, e indican el paso, el lugar y cómo escribirlo. Son las comillas invertidas, los here-document, `${ }` y las cuentas, el nombre del programa que se ejecuta, el texto que `eval`, `sh -c`, `awk`, `sed`, `sqlite3` o `ssh` leen como código, y una tubería hacia un shell o hacia un programa escrito solo con una variable. Pasa el valor como argumento: `sh -c 'echo "$1"' sh {{out.text}}`.
+Si en un lugar el valor solo puede leerse como un comando, la publicación y la ejecución de prueba se rechazan, e indican el paso, el lugar y cómo escribirlo. Son:
 
-Algunas líneas no se rechazan aunque su programa pueda ejecutar el valor: un programa que lee sus propios argumentos como código (`make NAME={{out.text}}`, un script que usa `eval`, `sh -c 'eval "$1"' sh {{out.text}}`) y una imagen cuyo programa nombra el valor (`docker run image {{out.text}}`). No pongas ahí texto que venga de fuera. En un nodo al que se llega por ssh y cuyo shell de inicio de sesión es csh o tcsh, lo que sigue a un salto de línea en un valor se ejecuta como comando, en cualquier línea: cambia el shell de esa cuenta o no envíes valores con saltos de línea.
+- las comillas invertidas, los here-document, `${ }` y las cuentas
+- el nombre del programa que se ejecuta
+- el texto que `eval`, `sh -c`, `awk`, `sed`, `sqlite3` o `ssh` leen como código
+- una tubería hacia un shell, o hacia un programa escrito solo con una variable
+
+Pasa el valor como argumento: `sh -c 'echo "$1"' sh {{out.text}}`.
+
+Algunas líneas no se rechazan aunque su programa pueda ejecutar el valor:
+
+- un programa que lee sus propios argumentos como código (`make NAME={{out.text}}`, un script tuyo que usa `eval`, `sh -c 'eval "$1"' sh {{out.text}}`)
+- una imagen cuyo programa nombra el valor (`docker run image {{out.text}}`)
+
+No pongas ahí texto que venga de fuera. En un nodo al que se llega por ssh y cuyo shell de inicio de sesión es csh o tcsh, lo que sigue a un salto de línea en un valor se ejecuta como comando, en cualquier línea: cambia el shell de esa cuenta o no envíes ahí esos valores.
 
 Un valor puede tener hasta 128 KB en este equipo, 64 KB en un nodo o un contenedor y 31 KB en Windows. Si es mayor no se recorta: el paso falla y dice por qué. Lee los valores grandes por stdin. Un valor que empieza por `-` puede leerse como una opción; pon `--` delante si el programa lo admite.
 
@@ -109,7 +121,7 @@ Un valor puede tener hasta 128 KB en este equipo, 64 KB en un nodo o un contened
 El inspector de un paso de comando y de un paso pipe tiene dos campos para elegir dónde se ejecuta el paso.
 
 - **En qué equipo** — este equipo, u otro equipo de este hub. Un equipo de solo ver aparece desactivado, porque allí no se ejecuta ningún comando.
-- **Cuánto aislamiento** — tres opciones, de la separación más débil a la más fuerte.
+- **Qué tan aislado** — tres opciones, de la separación más débil a la más fuerte.
   - **Local** — se ejecuta en ese propio equipo. En este equipo también puede ejecutarse en un nodo de carpeta.
   - **Contenedor** — se ejecuta en un nodo de contenedor de este equipo. Un contenedor marcado como plantilla (Template) da una copia nueva a cada ejecución, que se borra cuando la ejecución tiene éxito y se conserva 24 horas cuando falla. Un pipe también puede usar el contenedor propio del flujo.
   - **Máquina virtual** — se ejecuta en un nodo de máquina virtual de este equipo. La regla de la plantilla es la misma que para un contenedor.
@@ -118,13 +130,13 @@ En otro equipo solo se ofrece Local. Un pipe se ejecuta solo en este equipo. Los
 
 ## En una máquina nueva para cada ejecución: fresh
 
-Un paso que corre en un nodo (un paso agent, un paso command que corre `in a node`, un paso pipe cuyo lugar es un nodo) muestra **A fresh copy for each run** en el inspector cuando ese nodo es una plantilla. Actívalo y cada ejecución recibe su propia copia del nodo, compartida por los pasos fresh de esa ejecución. Dos ejecuciones a la vez tienen dos máquinas, así que sus archivos nunca se mezclan; los hijos de un subflujo (paso flow) también son ejecuciones, así que cada elemento tiene su copia.
+Cuando un nodo es una plantilla, un paso que corre en él muestra **A fresh copy for each run** en el inspector. Esto vale para un paso agent, un paso command y un paso pipe cuyo lugar es un nodo. Actívalo y cada ejecución recibe su propia copia del nodo, compartida por los pasos fresh de esa ejecución. Dos ejecuciones a la vez tienen dos máquinas, así que sus archivos nunca se mezclan; los hijos de un subflujo (paso flow) también son ejecuciones, así que cada elemento tiene su copia.
 
 - La aprobación de publicación muestra en What it runs una línea `Fresh machines`: qué plantillas se copian y cuántas como mucho a la vez.
 - La copia de una ejecución que sale bien se borra en el acto; la de una que falla se guarda 24 horas para que puedas mirar dentro (→ Template en [Nodos](pieces.md)).
 - Un paso marcado fresh en un nodo que no es plantilla corre en el propio nodo, y el resumen de publicación lo dice.
 
-**Un pipe en un nodo.** Elige `a node` como lugar de un paso pipe y escoge el nodo: el pipe se construye y corre dentro de ese nodo con sus propias herramientas (un venv para python, node_modules para node, go build para go). La misma versión no se vuelve a construir. Si al nodo le falta el runtime, el paso falla con, por ejemplo, `python3 is not in piece <nodo>`. Un paso pipe que corre en un nodo queda fuera de un Export.
+**Un pipe en un nodo.** Elige el nodo en `En qué equipo`, `Qué tan aislado` y `En cuál` de un paso pipe, y el pipe se construye y corre dentro de ese nodo con sus propias herramientas (un venv para python, node_modules para node, go build para go). La misma versión no se vuelve a construir. Si al nodo le falta el runtime, el paso falla con, por ejemplo, `python3 is not in node <nodo>`. Un paso pipe que corre en un nodo queda fuera de un Export.
 
 ## Compartir con un hub conectado: Share…
 
@@ -138,13 +150,13 @@ Los flujos que llama un paso `flow` no van con él: `Share…` los nombra primer
 
 ## Colocar un flujo recibido
 
-Un flujo que envía otro hub aparece en el Inbox como una fila `flow`. Aunque lo envíe otra máquina tuya con Full trust, siempre espera a una persona, y no se escribe nada en la carpeta del hub hasta que lo colocas. La fila muestra quién lo envió y por qué conexión, el flujo y la versión, si aquí hay un flujo con el mismo nombre, el número de campos que llegaron vacíos y What it runs, en el mismo orden que la aprobación de publicación. El código de un pipe se lee al desplegarlo.
+Un flujo que envía otro hub aparece en el Inbox como una fila `flow`. Aunque lo envíe otra máquina tuya con Full trust, siempre espera primero en el Inbox, y no se escribe nada en la carpeta del hub hasta que lo colocas. La fila muestra quién lo envió y por qué conexión, el flujo y la versión, si aquí hay un flujo con el mismo nombre, el número de campos que llegaron vacíos y What it runs, en el mismo orden que la aprobación de publicación. El código de un pipe se lee al desplegarlo.
 
 - **Accept**: se abre el panel **Place … with a terminal**, donde eliges cómo colocarlo.
   - Encargárselo a una terminal de este hub: eliges la terminal adecuada y su motivo, el prompt (que puedes editar) y cómo termina (`Let me check before it's saved`, por defecto, hace que lo colocado vuelva al Inbox para que lo revises; o `Save as draft directly`, con el que la terminal lo guarda directamente como borrador), y pulsas `Send to <terminal>`. El agente de la terminal rellena los valores que llegaron vacíos para que encajen con esta máquina, y los valores secretos no se los inventa: te los pregunta. No se pueden elegir terminales de otros hubs.
   - `Fill it in myself`: abre la pantalla de recepción y rellenas tú los campos que llegaron vacíos. Los campos que se rellenaron de antemano porque coincidía el nombre llevan la marca `check needed`. Si hay un flujo con el mismo nombre, lo colocas con otro nombre o como un borrador nuevo de ese flujo.
 - **Decline**: lo cierra sin dejar nada. Si no se decide en un día, se cierra solo.
 
-Para revisar lo que colocó una terminal, mira la tabla de la fila (qué rellenó y cómo) y elige entre `Approve`, `Send back…` (lo devuelve a la misma terminal con una nota), `Fill it in myself` y `Later`. Sea cual sea el camino, lo que se coloca es solo un borrador: tiene que pasar por la aprobación de publicación de este hub para ejecutarse, y cada paso sigue las reglas de aprobación de este hub. HighFive no responde a las propuestas de flujos.
+Para revisar lo que colocó una terminal, mira la tabla de la fila (qué rellenó y cómo) y elige entre `Approve`, `Send back…` (lo devuelve a la misma terminal con una nota), `Fill it in myself` y `Later`. Sea cual sea el camino, lo que se coloca es solo un borrador: tiene que pasar por la aprobación de publicación de este hub para ejecutarse, y cada paso sigue las reglas de aprobación de este hub. Con Cover activado, puede colocar por sí solo una propuesta como borrador cuando viene de tu propio equipo (o del de otra persona, si elegiste que Cover la acepte), no queda nada por rellenar y aún no hay aquí un flujo con ese nombre. Las demás te las deja a ti.
 
 En la terminal, `hubctl flow offers` muestra las propuestas que esperan, y `offers accept <id> --map <archivo>` y `offers decline <id> --note <texto>` las deciden.

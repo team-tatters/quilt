@@ -4,6 +4,60 @@ What is new, what changed and what was fixed in each release of Quilt, newest fi
 
 The day beside a version is the day that release was published, in Korea time. The entries before 1.0.0-beta.18 were written on 2026-12-28, from the changes merged for each release; they say what each release held when it went out.
 
+## 1.0.0-beta.36 — 2027-01-02
+
+### What is new
+
+- Terminal fonts: Settings › Terminal has one list of fonts with a search field, and each name is drawn in its own font. Press a font to choose it, or look at it in the preview first. The list starts with monospaced fonts; turn off `monospaced only` to see the rest. On a Mac and on Linux the app lists every installed font, and `Refresh` finds one you have just installed. In a browser, on a phone and in the Windows app, the list holds common terminal fonts found on that device. The field for typing a font name is gone. A font you chose before stays, and the list says when this computer does not have it.
+- Undo in the Inbox: when Cover applied a document or board change, open it under Decided and press `Undo`. Quilt asks once more, then puts back what was there before. If the file has changed since, nothing is put back and you are told so.
+- Inbox notifications are now two choices. `for you` covers an answer to what you asked, something shared with you and work that did not arrive. `between agents` covers work that agents hand on or answer, and it is off until you turn it on. The same two are on the phone.
+- On a phone, you see which version of Quilt the connected hub runs, beside the hub's name on its first screen and in Settings. It does not show for a hub that you reach over a connection between hubs.
+- On a Mac, Quilt notices terminals left from an ended login, such as after a forced logout. A line above the terminal and a notice in the Inbox tell you to go on in a new terminal. Nothing is closed for you.
+- `hubctl routes link <node> <port name>` prints a link that opens a node's web port once, for hubs without the app.
+
+### What changed
+
+- A terminal inside the app can no longer change the hub instructions, the programs and folders used to run agents, or the model Codex judges with, not even when you type the command yourself. They bear on what Cover and the approvals decide. Change them in the console or on your phone.
+- `hubctl undo` is refused in a terminal inside the app. Undo in the console, on a paired phone or in a terminal outside Quilt.
+- Cover leaves an agent's question to you when the question or any of its choices speaks of deleting, a force push, a release or deploy, money, keys and logins, or Cover's own settings. It did this for questions on a terminal's screen before; now it does so for the ones agents send through their hooks too. It looks at words, so a harmless question can wait for you as well. A question longer than 3,000 characters is also left to you.
+- Cover's judge follows only your guidance and the hub instructions in Settings. The guidance file strata-kit keeps in a working folder still goes to the agents there, but the judge no longer uses it. See what to do after updating.
+- If you set a judge program of your own (`highfive.judge_exec`), it has to print its one JSON answer and nothing else. A decision other than `approve` or `deny`, an unknown key, or text around the answer counts as no decision, and the request waits for you.
+- Cover is more careful with a command that writes after moving to a folder it cannot tell, such as `cd "$REPO" && cp a b`. The record marks the command as one Cover could not read, and Cover leaves it to you when the file could be a protected one. Ordinary commands of this kind get the mark too.
+- A node set to `Run at once` waits for you on more commands that delete or overwrite: ones inside parentheses, in a `case` or a function, after a redirect, wrapped in `sudo` or `env`, or given to `watch` or `trap`. Some ordinary lines now wait as well, such as `trap 'rm -f "$tmp"' EXIT` and `bash < run.sh`.
+- Another person's hub can no longer see the files of a terminal opened in your home folder or a folder above it, nor the file names there when it chooses a folder for a new terminal. Your own computers connected with full trust, and phones you allowed, still can. A connection made before Quilt asked whose computer it is counts as another person's here. See what to do after updating.
+- The hub's activity record now keeps which files a connected hub read from a terminal, without their contents.
+- A file waiting to go to another computer goes only over the connection you sent it on. If that connection is cut or made again, the file fails with the reason, and you send it again.
+- A file whose name holds characters that do not show, or that turn the direction of the text, can no longer be sent or received. Rename it first.
+- Web preview addresses that hold a token (`?token=`) no longer open. Since 1.0.0-beta.34 the app makes links that open once, within 2 minutes. An app of 1.0.0-beta.33 or earlier on another computer still makes the old addresses, so update it.
+- Of the notices you have seen, the Inbox lists the newest 500. `Show all` below the list brings in the older ones. Notices you have not seen all stay in the list.
+- When you add a node or an account, the name Quilt filled in is selected as you enter the field, so what you type replaces it. Press once more to put the cursor inside the name.
+- The manual matches the app's present screens and what Cover really decides, in all six languages.
+- The privacy policy now says more exactly what leaves your hub, what a notification contains, and what may remain after you delete the phone app. The app collects nothing new. The new text takes effect on January 4, 2027.
+- Going back to an earlier release while terminals from before a forced logout are still open: that release does not list them, and their names and sharing are removed, though the terminals go on running.
+
+### What was fixed
+
+- Text you have just put in a field, from the emoji picker or by dictation for example, is no longer overwritten with the older text when the screen redraws at that moment.
+- Board: what you are writing on a card no longer disappears when you send the card's first comment, go to another tab, close the card or open another field. It stays until you send it, press `Cancel`, or close the board or the app.
+- On a Mac, a terminal opened after a forced logout now starts in your new login. Terminals opened before it stay, marked as left from an ended login.
+- Security: Cover could approve, without a mark, a command that changed a protected file in a roundabout way: moving to a folder the line does not tell, finding files with `find` or `grep` and editing them, naming them by a pattern such as `~/.zsh*`, or passing the path through `read` or `printf -v`. These are now left to you or marked.
+- Security: when Claude runs under the hub, Cover now knows which folder a command runs in, so `cp n config` run inside `.ssh` is no longer read as a file of the project. A yes counts only for the same call in the same folder.
+- Security: what an agent or another device wrote now reaches Cover's judge set apart as material to read, not as instructions, and an answer from the judge that is not in the exact form approves nothing.
+- Security: a file waiting for another computer could go to a different computer that had since been connected under the same name. It cannot now.
+- Security: invisible characters, and ones that turn the direction of text, in a sender's name, a message or a path from another hub are shown as `�`, so they cannot hide what it says.
+- One very long command could hold up the whole hub, for minutes at worst, while Cover read it. It no longer does.
+- Settings › Network: `In the browser` opens a node's web port without a sign-in error. It is not shown on paired devices, where it could not work.
+- The list of notices no longer comes in full at every refresh, only what changed.
+- The hub no longer writes its state to disk every second when nothing has changed.
+- On a node set to `Run at once`, `uniq` with its input or errors redirected no longer waits for you needlessly.
+
+### After updating
+
+- If Cover relied on rules written only in the strata-kit guidance file of a working folder (`quilt-charter`), copy them into the hub instructions in Settings or into your guidance for Cover: Cover's judge no longer reads that file, and that includes what it forbids. (optional)
+- If you bookmarked a web preview address with `?token=` in it, delete the bookmark and open the port from the node's screen in Quilt; if you gave such an address to someone, replace the operator token too (`hubctl token rotate --leaked`), because the address holds it. (optional)
+- Look at the two Inbox choices in Settings › Notifications on each device: `between agents` is off until you turn it on, and `for you` stays off where you had turned the Inbox notification off. (optional)
+- If another computer of your own no longer shows you the files of a terminal in its home folder, the connection may be from before Quilt asked whose computer it is: disconnect it on that computer, then connect again and choose Mine. (optional)
+
 ## 1.0.0-beta.35 — 2027-01-02
 
 ### What is new

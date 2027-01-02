@@ -16,7 +16,7 @@ Les documents sont rangés dans des collections. Il en existe deux types.
 - **Point at a folder** — désigne un dossier Markdown que vous possédez. Les fichiers restent là où ils sont.
 - **Upload here** — le hub conserve les fichiers que vous téléversez.
 
-Sur un ordinateur, quatre étapes créent une collection : choisir le dossier et un nom (lettres minuscules non accentuées, chiffres, tirets), choisir qui la lit, créer l'index, puis l'essayer, ce qui se termine par un document ouvert. Un hub sans documents affiche ces étapes tout de suite ; sinon, appuyez sur « Ajouter une collection ». « Modifier », au-dessus des documents de la collection choisie, reprend les mêmes étapes pour changer de dossier ou de lecteurs. Les documents de l'ancien dossier disparaissent des recherches, et les autres hubs ne lisent le nouveau que si vous les choisissez à nouveau. Sur un téléphone, `+ new collection`, dans l'onglet Manage, demande le nom et le type.
+Sur un ordinateur, quatre étapes créent une collection : choisir le dossier et un nom (lettres minuscules non accentuées, chiffres, tirets), choisir qui la lit, créer l'index, puis l'essayer, ce qui se termine par un document ouvert. Un hub sans documents affiche ces étapes tout de suite ; sinon, appuyez sur `Ajouter une collection`. `Modifier`, au-dessus des documents de la collection choisie, reprend les mêmes étapes pour changer de dossier ou de lecteurs. Les documents de l'ancien dossier disparaissent des recherches, et les autres hubs ne lisent le nouveau que si vous les choisissez à nouveau. Sur un téléphone, `+ new collection`, dans l'onglet Manage, demande le nom et le type.
 
 Les lignes du panneau de gauche indiquent le nombre de documents de chaque collection. Au-dessus des documents de la collection choisie, une ligne indique leur nombre, qui la lit, le type et la méthode de recherche. Quilt n'a pas d'indexeur à part. Par défaut, c'est plain scan, qui parcourt les documents à chaque recherche sans index ; si vous indiquez un moteur de recherche (la commande d'un serveur MCP qui trouve les documents) dans les réglages de la collection, c'est ce moteur qui cherche.
 
@@ -43,7 +43,7 @@ Dans une collection téléversée, vous téléversez des documents, les renommez
 |---|---|
 | Markdown, texte | `.md` `.markdown` `.mdx` `.txt` |
 | Texte de données | `.json` `.xml` `.yml` `.yaml` `.conf` `.log` `.sql` |
-| Documents | PDF, Word (`.docx`), PowerPoint (`.pptx`), livre numérique (`.epub`), page web (`.html`), e-mail (`.eml`) |
+| Documents | PDF, Word (`.docx`), PowerPoint (`.pptx`), livre numérique (`.epub`), page web (`.html`, `.htm`), e-mail (`.eml`) |
 | Tableaux | `.csv` `.tsv` `.xlsx` `.xlsm` |
 | Images | `.png` `.jpg` `.jpeg` `.webp`. Elles ne sont pas indexées pour la recherche, mais s'affichent à leur place quand un document Markdown les référence |
 | zip | Entre avec ses dossiers. Seuls les types acceptés qu'il contient entrent ; le reste est ignoré |
@@ -57,12 +57,12 @@ Vous pouvez laisser un autre hub du même Mac chercher et lire l'une de vos coll
 - **Où le mettre en place.** Dans Manage du hub propriétaire, choisissez une collection : la carte Sharing s'y trouve. Choisissez un autre hub de ce Mac et appuyez sur `share`. La carte affiche sur une ligne chaque hub qui la lit, et `stop sharing` sur une ligne retire le partage. La ligne au-dessus des documents de la collection dit aussi quels hubs la lisent.
 - **Le côté qui reçoit.** Dans Documents du hub qui reçoit, elle apparaît sous le nom `<collection>@<propriétaire>` avec `shared by <propriétaire>`. La personne et les sessions de ce hub (l'agent par défaut, les sessions des nœuds, la session réservée aux documents) la cherchent et la lisent.
 - **Lecture seule.** Côté réception, les propositions, les téléversements et les changements de réglages sont tous bloqués. Les modifications se font dans le hub propriétaire. L'original est unique et c'est le propriétaire qui l'a.
-- **Ce qui reste masqué.** Les documents que le propriétaire garde chez lui avec les chemins à masquer de la collection et avec never dans `_meta/share.yaml` n'apparaissent pas côté réception, car ce qui y est lu part vers le modèle avec le compte du hub qui reçoit.
+- **Ce qui reste masqué.** Les documents que le propriétaire garde chez lui avec les chemins à masquer de la collection ou marque never dans `_meta/share.yaml` n'apparaissent pas côté réception, car ce qui y est lu part vers le modèle avec le compte du hub qui reçoit.
 - **Seulement sur ce Mac.** Seules la personne et les sessions du hub qui reçoit voient la collection partagée. Les hubs connectés d'autres machines ne l'atteignent pas, même en passant par le hub qui reçoit.
 - **Retirer le partage.** Si le partage est retiré, ou si le propriétaire désactive ou retire la collection, elle disparaît aussitôt côté réception. Un partage reste dans les réglages du propriétaire et continue après un redémarrage du hub.
 - **Depuis le terminal.** `hubctl kb share-read <collection> <hub>`, `hubctl kb unshare-read <collection> <hub>`.
 
-Deux choses à savoir. Le premier hub d'une machine est enregistré sous le nom de ses réglages : le renommer coupe les partages faits sous l'ancien nom ; retirez-les chez le propriétaire et partagez à nouveau. Et la ligne sur les collections partagées dans les instructions d'une session est celle du moment où la session a démarré. Un changement de partage s'hub tout de suite à la recherche et à la lecture, mais le texte des instructions ne change qu'au redémarrage de la session.
+Deux choses à savoir. Le premier hub d'une machine est enregistré sous le nom de ses réglages : le renommer coupe les partages faits sous l'ancien nom ; retirez-les chez le propriétaire et partagez à nouveau. Et la ligne sur les collections partagées dans les instructions d'une session est celle du moment où la session a démarré. Un changement de partage s'applique tout de suite à la recherche et à la lecture, mais le texte des instructions ne change qu'au redémarrage de la session.
 
 ## Proposals : les propositions des sessions
 
@@ -80,8 +80,8 @@ Sur un hub qui n'a que Codex, Ask et la lecture des pages d'un PDF restent désa
 
 Le hub embarque les documents de Quilt : ce manuel (six langues), un guide pour les agents (quel outil appeler pour chaque tâche et dans quel ordre, les flux, les nœuds, une référence de tous les outils), le journal des changements de chaque version et la spécification du hub. Rien à installer, et les documents sont toujours ceux de la version du hub. Quand le hub démarre pour la première fois dans une nouvelle version, il les indexe dans quilt.db (environ une seconde).
 
-- **Les agents** les cherchent et les lisent avec l'outil `hub_docs`. Les agents par défaut, les agents des nœuds et ceux des terminaux rattachés au hub l'ont tous, et leurs instructions portent une ligne qui leur dit de chercher avec hub_docs comment Quilt fait une chose. Demandez par exemple « un flux qui attend mon approbation » : l'agent lit d'abord l'étape d'approbation par la personne dans le guide des flux, puis le construit.
-- **Vous** voyez la même chose dans un terminal avec `hubctl docs` : `hubctl docs` les liste, `hubctl docs --search flux approbation` cherche, `hubctl docs flows#the-person-approval-step` lit cette section.
+- **Les agents** les cherchent et les lisent avec l'outil `hub_docs`. Les agents par défaut, les agents des nœuds et ceux des terminaux rattachés au hub ont tous `hub_docs`, et leurs instructions portent une ligne qui leur dit de chercher avec `hub_docs` comment Quilt fait une chose. Demandez par exemple « un flux qui attend mon approbation » : l'agent lit d'abord l'étape d'approbation par la personne dans le guide des flux, puis le construit.
+- **Vous** voyez la même chose dans un terminal : `hubctl docs` les liste, `hubctl docs --search flow approval` cherche, `hubctl docs flows#the-person-approval-step` lit cette section.
 - Sans langue donnée, il répond dans la langue du hub (`hub.roster`), puis en anglais. Les mots de deux caractères ou moins sont cherchés sans l'index, et il le signale.
-- Les agents qui travaillent depuis le téléphone ou la console d'un hub connecté reçoivent les mêmes documents. Un hub connecté a besoin de Read sessions pour lire les documents de ce hub.
+- Les agents qui travaillent depuis le téléphone ou la console d'un hub connecté reçoivent les mêmes documents. Un hub connecté a besoin de la permission `Liste des sessions` pour lire les documents de ce hub.
 - La recherche de documents n'utilise aucun service ni modèle extérieur.

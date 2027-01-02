@@ -47,14 +47,14 @@ El detalle, y lo que necesitan otros sistemas operativos, está en [Instalar, ac
 
 ## Actualizar
 
-La app busca versiones nuevas por sí sola. Cuando hay una, This device, abajo en la barra lateral, lleva una marca; pulsa `download and restart` en This device › Install and update y la app la descarga y se reinicia. Si la app trae un hub más nuevo, el Overview muestra una línea `update the hub`, y el hub solo cambia cuando la pulsas.
+La app busca versiones nuevas por sí sola. Cuando hay una, This device, abajo en la barra lateral, lleva una marca; pulsa `download and restart` en This device › Install and update y la app la descarga y se reinicia. Si la app trae un hub más nuevo, la app instalada actualiza por sí sola el hub de este equipo al arrancar, y el Summary dice cómo fue. Donde no puede, como con un hub que ejecutas a mano, el Summary muestra una línea `update the hub`, y el hub cambia cuando lo actualizas allí.
 
 ## Archivos de cada versión
 
 | Archivo | Para qué sirve |
 |---|---|
 | `Quilt.dmg` | Primera instalación |
-| `Quilt.app.tar.gz`, `Quilt.app.tar.gz.sig` | La actualización que la app descarga por sí sola, y su firma |
+| `Quilt.app.tar.gz`, `Quilt.app.tar.gz.sig` | La actualización que la app descarga cuando pulsas `download and restart`, y su firma |
 | `latest.json` | La información de la última versión, que la app consulta |
 | `quilt-pieces-<platform>.tar.gz`, `.minisig` | Los programas de nodo para máquinas Linux y Windows que la app no trae, y sus firmas |
 

@@ -18,7 +18,7 @@ A flow (beta) is a graph of steps the hub runs in order: agents, people, short c
 ## What it cannot do
 
 - Run different branches at once inside one run and pass things between them. Only a flow step's items run at once.
-- Run without the person: a published version runs only after the person approves the publish, and every step goes through its node's approval rules. HighFive never answers a flow's publish or a step's command. Cover answers a person step's question only inside its limits: a way with no outside effect, or a step the person handed to Cover, after five minutes' notice.
+- Run without the person: a published version runs only after its publish is approved, and every step goes through its node's approval rules. While Cover is on, it may approve a publish or a step's command, but not a step that cannot be undone, code it cannot read, or a step that writes outside unless the person handed it over. Cover answers a person step's question only inside its limits: a way with no outside effect, or a step the person handed to Cover, after five minutes' notice.
 - Be written by an MCP tool. A flow is saved from the console or with `hubctl flow save` on the hub's machine.
 - Call itself, loop back through other flows, or nest calls more than 3 deep: refused on save.
 
